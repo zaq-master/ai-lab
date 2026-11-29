@@ -111,6 +111,14 @@ def strip_expired(md, today=None):
         gone = expired(tag, today)
         started = r"<!--\s*started:" + re.escape(tag) + r"[^>]*-->\n((?:.+\n?)*)\n*"
         md = re.sub(started, (lambda m: m.group(1) + "\n") if ongoing(tag, today) else "", md)
+        # <!-- before:TAG -->＋次の段落 … 開始前だけ出す（「次のセールは〇日〜」の1行など。開催中・終了後は消す）2026-11-29追加
+        before = r"<!--\s*before:" + re.escape(tag) + r"[^>]*-->\n((?:.+\n?)*)\n*"
+        first = STARTS.get(tag)
+        _now = today or jst_now()
+        if isinstance(_now, datetime.date) and not isinstance(_now, datetime.datetime):
+            _now = datetime.datetime.combine(_now, datetime.time(23, 59, 59))
+        pre = (not gone) and (not first or _now < datetime.datetime.fromisoformat(first))
+        md = re.sub(before, (lambda m: m.group(1) + "\n") if pre else "", md)
         ended = r"<!--\s*ended:" + re.escape(tag) + r"[^>]*-->\n((?:.+\n?)*)\n*"
         md = re.sub(ended, (lambda m: m.group(1) + "\n") if gone else "", md)
         if gone:
