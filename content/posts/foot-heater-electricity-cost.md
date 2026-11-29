@@ -158,6 +158,9 @@ A. 座っている体全体を温めたいなら、足元暖房より電気ブ�
 <!-- blackfriday-2026-11（11/25 01:59まで表示・過ぎたらbuildで消える） -->
 11/19（木）20:00〜11/25（水）1:59 の楽天ブラックフライデーで冬の家電をまとめて検討するなら、何にいくらまで使うかを先に決める[ブラックフライデーの買い物メモ](rakuten-blackfriday-memo.html)もどうぞ。
 
+<!-- supersale-2026-12（12/11 01:59まで表示・過ぎたらbuildで消える。2026-11-29 16時追加） -->
+楽天スーパーSALE（12/4（金）20:00〜12/11（金）1:59）で冬の家電を検討するなら、何にいくらまで使うかを先に決める[スーパーSALEの買い物メモ（広告リンクあり）](rakuten-supersale-fuyu-memo.html)もどうぞ。
+
 冬の電気代・寒さ対策の記事とツールは、悩み別に[冬の電気代まとめ](fuyu-denkidai-matome.html)で一覧にしています。
 
 出典（2026-11-18確認）：アイリスオーヤマ公式「[ホットマット ベーシックタイプ](https://www.irisohyama.co.jp/products/electrical-appliances/seasonal-appliances/for-feet-heating-appliances/hot-mat/hot-mat-basic-type)」／パナソニック公式「[DF-59 仕様](https://panasonic.jp/danbo/products/DF-59/spec.html)」／アイリスオーヤマ公式「[ぐるポカ パネルヒーター APH-R12A 発売のお知らせ](https://www.irisohyama.co.jp/news/2024/?date=0819_2)」／山善公式「[ひざ掛け付きパネルヒーター YPP-182HK](https://book.yamazen.co.jp/product/detail/I00008536)」／アイリスオーヤマ公式「[デスクパネルヒーター APH-16B](https://www.irisohyama.co.jp/products/electrical-appliances/seasonal-appliances/for-feet-heating-appliances/desk-heater/desk-panel-heater/)」／パナソニック公式「[DC-PKD4 仕様](https://panasonic.jp/danbo/products/DC-PKD4/spec.html)」／NITE「[電気暖房機器やゆたんぽ、カイロ等による事故の防止](https://www.nite.go.jp/data/000058769.pdf)」

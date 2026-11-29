@@ -161,6 +161,9 @@ A. 計算に使う電気料金の単価（22円/kWh、31円/kWh など）や、�
 <!-- blackfriday-2026-11（11/25 01:59まで表示・過ぎたらbuildで消える） -->
 11/19（木）20:00〜11/25（水）1:59 の楽天ブラックフライデーで冬の家電をまとめて検討するなら、何にいくらまで使うかを先に決める[ブラックフライデーの買い物メモ](rakuten-blackfriday-memo.html)もどうぞ。
 
+<!-- supersale-2026-12（12/11 01:59まで表示・過ぎたらbuildで消える。2026-11-29 16時追加） -->
+楽天スーパーSALE（12/4（金）20:00〜12/11（金）1:59）で冬の家電を検討するなら、何にいくらまで使うかを先に決める[スーパーSALEの買い物メモ（広告リンクあり）](rakuten-supersale-fuyu-memo.html)もどうぞ。
+
 冬の暖房・加湿・電気代の記事とツールは、悩み別に[冬の電気代まとめ](fuyu-denkidai-matome.html)で一覧にしています。
 
 出典：[パナソニック 電気カーペット・暖房器具 比較表](https://panasonic.jp/danbo/comparison.html)／[パナソニック DC-2NK 仕様](https://panasonic.jp/danbo/products/DC-2NK/spec.html)／[パナソニック DC-3NK 仕様](https://panasonic.jp/danbo/products/DC-3NK/spec.html)／[パナソニック「ホットカーペットの電気代はいくら？」](https://panasonic.jp/life/housework/100166.html)／[パナソニック 電気カーペット NKシリーズ](https://panasonic.jp/danbo/DC-NK.html)／[パナソニック DC-2NKB1 仕様](https://panasonic.jp/danbo/products/DC-2NKB1/spec.html)／[パナソニック DC-2LJ1 仕様](https://panasonic.jp/danbo/products/DC-2LJ1/spec.html)／[アイリスオーヤマ ホットカーペット ベーシック](https://www.irisohyama.co.jp/products/electrical-appliances/seasonal-appliances/for-feet-heating-appliances/hot-carpet/hot-carpet-basic)／[山善 ホットカーペット YZC-109FL・169FL・209FL・309FL 取扱説明書（PDF）](https://yamazenbizcom.jp/client_info/YAMAZEN/itemimage/manual/1440627.pdf)（比較表・選び方チェック・Q&Aの追加分は2026-11-20確認）
