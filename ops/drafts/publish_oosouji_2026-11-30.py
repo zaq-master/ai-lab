@@ -6,10 +6,12 @@
   python3 build.py && python3 ops/tests/content_guard.py && python3 ops/tests/mobile_check.py && python3 ops/check_affiliate.py
 差し込み位置の文が「ちょうど1か所」でなければ何も書かずに止まる（二重実行・文の変更を防ぐ）。
 日本時間の今日が 2026-11-30 より前なら何も書かずに止まる（早すぎる公開の防止。試しのときだけ --allow-early。2026-11-25 03:00 監査対応）。
+2026-11-30 04:06 追加：公開日の当日でも日本時間 11:00 より前なら止まる（11時の回以外での実行を防ぐ。11/30 03:10 深掘りの要判断への対応）。
 """
 import datetime, pathlib, re, sys
 
 PUBLISH_DATE = datetime.date(2026, 11, 30)
+PUBLISH_AT = datetime.datetime(2026, 11, 30, 11, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=9)))
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 P = ROOT / "content/posts"
 SRC = ROOT / "ops/drafts/article_oosouji-matome_draft.md"
@@ -47,6 +49,9 @@ def jst_today():
 def main():
     if jst_today() < PUBLISH_DATE and "--allow-early" not in sys.argv:
         sys.exit(f"止めた：今日（日本時間 {jst_today()}）は公開日 {PUBLISH_DATE} より前です（試しのときだけ --allow-early）")
+    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
+    if now < PUBLISH_AT and "--allow-early" not in sys.argv:
+        sys.exit(f"止めた：日本時間 {now:%m/%d %H:%M} は公開時刻 11:00 より前です（試しのときだけ --allow-early）")
     if DST.exists():
         sys.exit("止めた：記事はもう content/posts にあります（二重実行）")
     s = SRC.read_text(encoding="utf-8")
