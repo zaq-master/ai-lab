@@ -29,6 +29,9 @@ ended_description: blackfriday-2026-11|【2026年11月19日〜25日の楽天ブ�
 【2026年11月19日〜25日の楽天ブラックフライデーは終了しました】下の選び方は次のセールでもそのまま使えます。<br>
 クリスマス・年末の贈り物を選ぶなら[相手の悩み別の早見表](telework-gadget-present-erabikata.html#_2)へ。
 
+<!-- supersale-2026-12 -->
+次の楽天スーパーSALEは12/4（金）20:00〜。日程と買う前のメモは[楽天スーパーSALE前の冬ガジェット買い物メモ](rakuten-supersale-fuyu-memo.html)へ。
+
 <!-- ended:blackfriday-2026-11 -->
 ## 次のセールまでの待ち方（3つ）
 1. **寒くて今困っている暖房は待たない**：セールを待つより、消費電力（W）で電気代を比べて早めに決める → [電気代計算ツール](denkidai-calculator.html)
