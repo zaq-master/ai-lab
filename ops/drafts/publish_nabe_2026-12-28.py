@@ -1,23 +1,23 @@
-"""12/10（木）11:00 卓上IH vs カセットコンロ（鍋1回いくら？）記事の公開スクリプト（2026-11-25 03:00 ペンネ作成・作業用コピーで通し確認済み）
+"""12/28（月）11:00 卓上IH vs カセットコンロ（鍋1回いくら？）記事の公開スクリプト（2026-11-25 03:00 ペンネ作成。11/30 AI経営会議の案Cで12/10→12/28に移動。作業用コピーで案Cの順に通し確認済み）
 
-手順書 ops/drafts/publish_steps_2026-12-10.md の 2〜4・8 をそのままスクリプトにしたもの（作りは publish_gohan_2026-12-23.py〔もと12-02〕／publish_kisei_2026-12-08.py と同じ）。
+手順書 ops/drafts/publish_steps_2026-12-28_nabe.md の 2〜4・8 をそのままスクリプトにしたもの（作りは publish_gohan_2026-12-23.py〔もと12-02〕／publish_kisei_2026-12-08.py と同じ）。
 使い方（リポジトリ直下で）：
   git pull --rebase
-  python3 ops/drafts/publish_nabe_2026-12-10.py      # 記事を移す＋下書きメモ2つ削除＋内部リンク3〜4か所（N1〜N4）
+  python3 ops/drafts/publish_nabe_2026-12-28.py      # 記事を移す＋下書きメモ2つ削除＋内部リンク4か所（N1〜N4）
   python3 build.py && python3 ops/tests/content_guard.py && python3 ops/tests/mobile_check.py && python3 ops/check_affiliate.py && python3 ops/tests/site_health.py
   → 確認後 commit & push（push前に git pull --rebase）
 
 止まる条件（止まったら何も書きかえない）：
-  - 日本時間の今日が 2026-12-10 より前（早すぎる公開を防ぐ。試しのときだけ --allow-early）
+  - 日本時間の今日が 2026-12-28 より前（早すぎる公開を防ぐ。試しのときだけ --allow-early）
   - 記事がもう content/posts にある（二重実行）
-  - 下書きの date が 2026-12-10 でない
+  - 下書きの date が 2026-12-28 でない
   - メモ（先頭の「下書きメモ」と末尾の「公開前に確認すること」）を消した後に残るコメントが
     「<!-- products: takujo-ih,cassette-konro -->」1個でない／メモの文字が残っている
   - 【PR】・「おすすめの探し方（PR）」・「AI（電脳アリス）が作成」・実機レビューでない旨 が無い
   - 文中リンク先（3記事）が無い／商品枠 takujo-ih・cassette-konro が KEYWORDS か products.json（リンク入り）に無い
   - 内部リンクの差し込み位置の行が各記事で「行全体が一致してちょうど1行」でない、またはすでにリンク済み
 N4（ご飯の保温vs冷凍の記事）は、その記事が content/posts に無ければ N4 だけ飛ばす。
-  2026-11-25 ご飯記事は12/23公開に移ったので、12/10 時点では N4 は飛ばすのが正常。12/23 の publish_gohan_2026-12-23.py が同じ1段落をご飯記事に入れる。
+  案C（鍋12/28）ではご飯記事が12/23に先に公開されるので、12/28 時点では N4 が入るのが正常（publish_gohan_2026-12-23.py は鍋記事が無いので N4 を飛ばしている）。
 KEYWORDS の追加・make_links の実行は不要（2つの枠とも 11/24 に登録・リンク入り済み）なので、make_links.py・products.json は書きかえない。
 リンク追加だけなので、リンク元の各記事の `updated` は変えない。
 """
@@ -28,7 +28,7 @@ P = ROOT / "content/posts"
 SRC = ROOT / "ops/drafts/article_nabe-ih-vs-cassette_draft.md"
 DST = P / "nabe-ih-vs-cassette-denkidai.md"
 SLUG = "nabe-ih-vs-cassette-denkidai"
-PUBLISH_DATE = datetime.date(2026, 12, 10)
+PUBLISH_DATE = datetime.date(2026, 12, 28)
 L = f"[卓上IHとカセットコンロ、鍋1回いくら？]({SLUG}.html)"
 PRODUCTS = "<!-- products: takujo-ih,cassette-konro -->"
 PRODUCT_KEYS = ["takujo-ih", "cassette-konro"]
@@ -59,7 +59,7 @@ EDITS = [
      "after",
      f"- 冬の鍋で卓上IHとカセットコンロの1回分を比べるなら → {L}",
      True),
-    # N4 ご飯の保温vs冷凍（12/23公開に移動）：まとめの最後の段落の直後に空行＋1段落。記事が無ければ飛ばす（12/10時点では無いのが正常）
+    # N4 ご飯の保温vs冷凍（12/23公開に移動）：まとめの最後の段落の直後に空行＋1段落。記事が無ければ飛ばす（案Cの12/28時点では有るのが正常）
     (GOHAN,
      "お湯を沸かす家電でも同じように「時間でかかるか、回数でかかるか」で差が出ます。[電気ケトルと電気ポットの電気代比較](denki-kettle-vs-pot-denkidai.html) もあわせてどうぞ。冬の家電全体の電気代は [冬の電気代まとめ](fuyu-denkidai-matome.html) にまとめています。",
      "after",
@@ -88,8 +88,8 @@ def main():
     if DST.exists():
         sys.exit("止めた：記事はもう content/posts にあります（二重実行）")
     s = SRC.read_text(encoding="utf-8")
-    if not re.search(r"^date: 2026-12-10$", s, flags=re.M):
-        sys.exit("止めた：下書きの date が 2026-12-10 ではない")
+    if not re.search(r"^date: 2026-12-28$", s, flags=re.M):
+        sys.exit("止めた：下書きの date が 2026-12-28 ではない")
     # 下書きメモ（先頭）と「公開前に確認すること」（末尾）の2つを消す。products の目印は残す
     s = re.sub(r"\n?<!-- (下書きメモ|公開前に確認).*?-->\n?", "\n", s, flags=re.S)
     s = re.sub(r"\n{3,}", "\n\n", s).rstrip("\n") + "\n"
@@ -138,7 +138,7 @@ def main():
         sys.exit(f"止めた：書き込み中にエラー（元に戻しました）：{e}")
     msg = f"OK：記事1本（{DST.name}）＋内部リンク{len(new)}か所（{'・'.join(new)}）。下書き（ops/drafts）は残しています"
     if skipped:
-        msg += f"\n注意：{'・'.join(skipped)} が無いので N4 は飛ばしました（ご飯記事は12/23公開。N4 は publish_gohan_2026-12-23.py が入れるので手作業は不要）"
+        msg += f"\n注意：{'・'.join(skipped)} が無いので N4 は飛ばしました（案Cではご飯記事は12/23に公開済みのはず。無い理由を確認し、ご飯記事を後で出すなら publish_gohan_2026-12-23.py が同じ1段落を入れる）"
     print(msg)
 
 
