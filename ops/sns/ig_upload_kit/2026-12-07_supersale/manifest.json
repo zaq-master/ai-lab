@@ -1,0 +1,16 @@
+{
+ "folder": "2026-12-07_supersale",
+ "width": 1080,
+ "height": 1350,
+ "chunk": 40000,
+ "files": [
+  {
+   "nn": "01",
+   "name": "01.jpg",
+   "quality": 84,
+   "bytes": 151001,
+   "b64_len": 201336,
+   "parts": 6
+  }
+ ]
+}
