@@ -29,6 +29,7 @@ Y1・Y2 のリンク元2記事（telework-gadget-present-erabikata・desk-qol-gu
 本文は12/10公開を前提にした書き方をしていない（「刷る日の目安」は日本郵便の12/20受付開始・12/27目安の日付だけ）ので、12/2でもそのまま使える。
 """
 import datetime, json, pathlib, re, subprocess, sys
+sys.exit("止めた：12/2前倒し版は不採用（2026-11-30 AI経営会議 第5回で12/10公開に決定）。publish_nenga_2026-12-10.py を使う")
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 P = ROOT / "content/posts"

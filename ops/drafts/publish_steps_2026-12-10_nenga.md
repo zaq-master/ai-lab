@@ -1,6 +1,8 @@
 # 年賀状を家のプリンターで刷ると1枚いくら？ 記事 公開手順（2026-11-25 ペンネ 作業用コピーで案Cの順に通し確認済み）
 
-**公開日は11/30のAI経営会議で決める**（ops/meetings/prep_2026-11-30_december_slots.md）
+**✅ 公開日は 12/10（木）11:00 に決定**（11/30 AI経営会議 第5回 決定②＝案C。ops/meetings/2026-11-30.md）。案B・案Aは使わない。12/2前倒し版（publish_nenga_2026-12-02.py）は**不採用・実行しない**
+
+- 締切との関係：日本郵便の年賀状の受付（引受）開始は**12/20（日）**、元日に届ける目安は**12/27（日）まで**（よくある質問140）。12/10公開＝受付開始の10日前・目安の17日前
 
 | 案 | 公開日 | 実行するコマンド |
 |---|---|---|
@@ -21,7 +23,11 @@
 4. `python3 build.py` → `python3 ops/tests/content_guard.py`・`python3 ops/tests/mobile_check.py`・`python3 ops/check_affiliate.py`・`python3 ops/tests/site_health.py`
 5. 確認後 commit & push（push前に `git pull --rebase`）。**ops/make_links.py と content/products.json も一緒に commit**
 
-## 期待値（案Cの順の試し。2026-11-25）
+## 期待値（11/30 18:06 再試し：今の main＝39本 → 帰省12/8 → 年賀状12/10 の順。作業用コピー）
+- 帰省のあと 40本 → **＋この記事 41本**。printer-ink のボタン（もしも）1個が入る（make_links：filled 1・空き0）。content_guard OK・check_affiliate OK・site_health 問題0件（公開ページ44）。冒頭【PR】・実機レビューではない旨あり
+- 本番で今日（11/30）実行すると日付チェックで止まることも確認
+
+## 期待値（旧：2026-11-25 の試し。参考）
 - 12/8 帰省まで 39本・166個 → **＋この記事 40本・167個（楽天ボタン+1）**。content_guard OK・check_affiliate OK
 - 案Bの 12/9 の場合も、この時点の本数・ボタン数は同じ（12/10 鍋の前に入るだけ）
 - 冒頭【PR】・見出し「年賀状が刷れるプリンターの探し方 PR」・「AI（電脳アリス）が…まとめた記事」「実機レビューではありません」あり
