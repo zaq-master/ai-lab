@@ -1,0 +1,16 @@
+{
+ "folder": "2026-12-13_desk-qol",
+ "width": 1080,
+ "height": 1350,
+ "chunk": 40000,
+ "files": [
+  {
+   "nn": "01",
+   "name": "01.jpg",
+   "quality": 78,
+   "bytes": 148393,
+   "b64_len": 197860,
+   "parts": 5
+  }
+ ]
+}

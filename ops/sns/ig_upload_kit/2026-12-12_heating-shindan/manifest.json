@@ -1,0 +1,16 @@
+{
+ "folder": "2026-12-12_heating-shindan",
+ "width": 1080,
+ "height": 1350,
+ "chunk": 40000,
+ "files": [
+  {
+   "nn": "01",
+   "name": "01.jpg",
+   "quality": 78,
+   "bytes": 147962,
+   "b64_len": 197284,
+   "parts": 5
+  }
+ ]
+}
