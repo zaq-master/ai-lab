@@ -1,0 +1,16 @@
+{
+ "folder": "2026-12-14_yutanpo",
+ "width": 1080,
+ "height": 1350,
+ "chunk": 40000,
+ "files": [
+  {
+   "nn": "01",
+   "name": "01.jpg",
+   "quality": 84,
+   "bytes": 146456,
+   "b64_len": 195276,
+   "parts": 5
+  }
+ ]
+}
