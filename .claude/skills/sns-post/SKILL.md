@@ -33,6 +33,12 @@ description: X・Instagramの投稿と予約投稿、返信、もしもの商品
 - キャプションはJSの貼り付けイベント（ClipboardEvent）で入れない：画面上は入って文字数も出るが、**保存されず空のまま公開される**（11/11・11/12で発生）。入力欄を実際にクリックして computer の type で打つ
 - 「シェア」「完了」も find/read_page の ref でクリックする。公開後は投稿の「…→編集」でキャプション欄が埋まっているか確認（公開ページの文字は読めないことがある）
 
+## IGの日時指定（予約）と画像の渡し方（2026-12-02 判明・4件成功）
+- 画像：IGのページからは github.io の画像を取得できない（CSP）。render.py と同じHTMLをIGのタブ内で innerHTML→XMLSerializer→SVG foreignObject→canvas で描き、File にして `input[type=file]`（multiple かつ video/mp4 を含む欄だけ）に DataTransfer で入れる。描いた画像は一度画面に重ねて目で確認してから外す
+- 切り取りは左下のボタン→「4:5」。キャプションは入力欄をクリックして type、空白を除いた文字数と文字コードの合計を原稿（Python）と照合
+- 予約：キャプションの後、ハッシュタグ候補を閉じてから下へスクロール→「コンテンツを日時指定」をオン→日付はカレンダーで選ぶ→時刻は Hours 欄に JS で focus して ↑↓キー（数字の入力は効かない）、Tab で Minutes→↓で00→右上「投稿日時を指定」→「日時指定されました」を待つ。確認は https://www.instagram.com/scheduled_content/
+- X予約：日時の選択欄は form_input、「確認する」は data-testid=scheduledConfirmationPrimaryAction、「予約設定」は入力欄の全文一致を確かめた後 JS で dialog 内の tweetButton をクリックすると確実（ref でのクリックは外れることがある）
+
 ## 記録
 ops/drafts/当日.md の下書きを使ったら✅。投稿URLを ops/log に残し、Slackに報告
 - 投稿した実文（予約・プロフィール文・IGキャプションも含む）は、下書きと違っても一字一句そのまま ops/drafts/当日.md の「投稿の記録」欄に貼り、URL・時刻を添える。画像は、投稿した画像のファイル名を同じ記録欄に書く（リポジトリのストックから投稿した場合はそのパス、例：media/… や ops/drafts/ig_stock_…。PC回にブラウザのタブ内で作った画像はリポジトリに移せないので「タブ内で作成・未保存」と書く）
