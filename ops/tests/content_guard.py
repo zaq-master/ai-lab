@@ -279,6 +279,9 @@ def selftest():
     expect("目印の段落の中（2行続き）", check("x", fm + f"\n<!-- {tag}（期限） -->\n開催中（{mo}/{da} {hm_s}まで）\n続きの行 {mo}月{da}日\n"), False)
     expect("目印の段落の後の別段落は検出", check("x", fm + f"\n<!-- {tag} -->\n期限つきの文\n\n{mo}/{da}までの話\n"), True)
     expect("started: の段落・HTMLコメント内", check("x", fm + f"\n<!-- started:{tag} -->\n開催中です（{mo}/{da}まで）\n\n<!-- メモ\n開催中の回のみ {mo}/{da}\n-->\n"), False)
+    expect("before: の段落の中", check("x", fm + f"\n<!-- before:{tag}（開始前だけ） -->\n{mo}/{da} {hm_s}まで\n"), False)
+    expect("before: の段落の後の別段落は検出", check("x", fm + f"\n<!-- before:{tag} -->\n開始前の文\n\n{mo}/{da}までの話\n"), True)
+    expect("before:別の名前（未登録のタグ）は目印にならない", check("x", fm + f"\n<!-- before:nosuch-tag -->\n{mo}/{da}までの話\n"), True)
     expect("ended_description で差し替わる description", check("x", f"---\ntitle: t\ndescription: セール（{mo}/{da}まで）\nended_description: {tag}|終了しました\n---\n本文\n"), False)
     expect("似た数字（{0}/{1}0・1{2}）は誤検知しない".format(mo, da, hm_s), check("x", fm + f"\n{mo}/{da}0 と 1{hm_s} と {mo}/{da}5\n" if hm else fm + f"\n{mo}/{da}0\n"), False)
 
