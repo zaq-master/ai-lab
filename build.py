@@ -411,6 +411,8 @@ GIFT = ("posts/telework-gadget-present-erabikata.html#_2", "クリスマス・�
 # 前回：マラソン（posts/rakuten-marathon-fuyu-kaden-list.html、〜2026-11-11T01:59）
 # 4つ目の要素（任意）＝表示する最終日（JST、この日まで先頭に出す。過ぎたら次のビルドで自動的に消える）
 TOOLS = [
+    ("posts/rakuten-supersale-point-calculator.html", "楽天スーパーSALE 買いまわり計算（非公式）",
+     "何ショップで何倍か・あと何ショップかの目安。条件は楽天公式で確認", "2026-12-11T01:59"),
     ("posts/rakuten-marathon-point-calculator.html", "楽天お買い物マラソン 買いまわり計算（非公式）",
      "何店舗で何倍か・あと何店舗かの目安。条件は楽天公式で確認", "2026-11-11T01:59"),
     ("posts/denkidai-calculator.html", "電気代計算", "W数と時間で1日・1ヶ月・ひと冬の目安"),
