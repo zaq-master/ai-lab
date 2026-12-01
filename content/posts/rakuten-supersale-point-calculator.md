@@ -48,7 +48,7 @@ ended_description: supersale-2026-12|【2026年12月4日〜11日の楽天スー�
 
 ## 買いまわりポイント計算ツール
 
-<style>#mcalc table{display:table;width:100%}#mcalc th,#mcalc td{white-space:normal;padding:6px 4px;font-size:.85rem}#mcalc input.n,#mcalc input.a{box-sizing:border-box;min-width:0}#mcalc input.n{width:100%}#mcalc td.j{white-space:nowrap}</style>
+<style>#mcalc table{display:table;width:100%}#mcalc th,#mcalc td{white-space:normal;padding:6px 4px;font-size:.85rem}#mcalc input.n,#mcalc input.a{box-sizing:border-box;min-width:0}#mcalc input.n{width:100%}#mcalc td.j{white-space:nowrap}@media(max-width:480px){#mcalc th:first-child,#mcalc td:first-child{min-width:5.5em}#mcalc input.a{width:4.6em!important}#mcalc button.x{padding:4px 7px}#mcalc th,#mcalc td{padding:6px 2px}}</style>
 <div id="mcalc" style="border:1px solid #ddd;border-radius:12px;padding:16px;background:#fafafa">
 <p style="margin:0 0 8px;font-size:.92em">ショップごとに、そのショップで買う<b>合計金額（税込・クーポン適用後・送料を除いた商品代金）</b>を入れてください。同じショップの複数回の注文は1行にまとめます。</p>
 <div style="overflow-x:auto"><table style="width:100%"><thead><tr><th>ショップ（メモ）</th><th>金額（税込・円）</th><th>8%</th><th>判定</th><th></th></tr></thead><tbody id="mrows"></tbody></table></div>
