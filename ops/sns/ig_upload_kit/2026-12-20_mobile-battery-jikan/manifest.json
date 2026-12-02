@@ -1,0 +1,16 @@
+{
+ "folder": "2026-12-20_mobile-battery-jikan",
+ "width": 1080,
+ "height": 1350,
+ "chunk": 40000,
+ "files": [
+  {
+   "nn": "01",
+   "name": "01.jpg",
+   "quality": 84,
+   "bytes": 143714,
+   "b64_len": 191620,
+   "parts": 5
+  }
+ ]
+}
