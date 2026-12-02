@@ -70,8 +70,8 @@ jobs:
             before=$(git rev-parse HEAD)
             python3 build.py
             # 既にあるOGP画像は戻す（このサーバーとAIの回でフォントの描き方が少し違い、毎回全画像が書き換わるため。11/18 初回の手動実行で発見）
-            # ただしBFメモ・スーパーSALEメモの画像だけは残す（開催中・終了でタイトルの「｜」より前が変わり、画像の文字も変える必要があるため。11/18 試しビルドで発見、SSは11/29追加）
-            git checkout -q -- docs/og ':(exclude)docs/og/rakuten-blackfriday-memo.png' ':(exclude)docs/og/rakuten-supersale-fuyu-memo.png'
+            # ただしBFメモ・スーパーSALEメモの画像だけは残す（開催中・終了でタイトルの「｜」より前が変わり、画像の文字も変える必要があるため。11/18 試しビルドで発見、SSは11/29追加、SS買いまわり計算は12/2 23時追加）
+            git checkout -q -- docs/og ':(exclude)docs/og/rakuten-blackfriday-memo.png' ':(exclude)docs/og/rakuten-supersale-fuyu-memo.png' ':(exclude)docs/og/rakuten-supersale-point-calculator.png'
             git add -A docs
             if git diff --cached --quiet; then
               echo "変化なし。commit しません。"
