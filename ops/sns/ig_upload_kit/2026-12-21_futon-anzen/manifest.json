@@ -1,0 +1,16 @@
+{
+ "folder": "2026-12-21_futon-anzen",
+ "width": 1080,
+ "height": 1350,
+ "chunk": 40000,
+ "files": [
+  {
+   "nn": "01",
+   "name": "01.jpg",
+   "quality": 80,
+   "bytes": 150114,
+   "b64_len": 200152,
+   "parts": 6
+  }
+ ]
+}
