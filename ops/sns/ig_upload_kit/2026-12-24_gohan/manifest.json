@@ -1,0 +1,16 @@
+{
+ "folder": "2026-12-24_gohan",
+ "width": 1080,
+ "height": 1350,
+ "chunk": 40000,
+ "files": [
+  {
+   "nn": "01",
+   "name": "01.jpg",
+   "quality": 78,
+   "bytes": 148356,
+   "b64_len": 197808,
+   "parts": 5
+  }
+ ]
+}
