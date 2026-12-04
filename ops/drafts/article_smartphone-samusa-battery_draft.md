@@ -1,7 +1,7 @@
 ---
-title: 寒い部屋・屋外でスマホの電池が急に減るのはなぜ？｜iPhone・Pixel・AQUOSの公式の動作温度と対策
+title: 寒いとスマホの電池が急に減るのはなぜ？｜iPhone・Pixelの動作温度と対策
 date: 2026-12-16
-description: 冬の屋外や暖房のない部屋で、スマホの電池が急に減ったり電源が切れたりするのはなぜか。Apple・Google・シャープの公式ページに書かれた動作温度と「温度が戻れば元に戻る」という説明を、早見表とQ&Aで整理しました。
+description: 寒い屋外や部屋でスマホの電池が急に減る・電源が切れるのはなぜ？iPhone・Pixel・AQUOSの公式の動作温度と、暖かい場所で元に戻るかを早見表とQ&Aで整理。
 category: 充電・電源
 ---
 <!-- 下書きメモ（未公開）。公開は ops/drafts/publish_samusa_2026-12-16.py で content/posts/smartphone-samusa-battery.md に移す（このコメントは自動で消える）。
