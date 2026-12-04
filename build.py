@@ -111,6 +111,14 @@ def strip_expired(md, today=None):
         gone = expired(tag, today)
         started = r"<!--\s*started:" + re.escape(tag) + r"[^>]*-->\n((?:.+\n?)*)\n*"
         md = re.sub(started, (lambda m: m.group(1) + "\n") if ongoing(tag, today) else "", md)
+        # <!-- lastday:TAG -->＋次の段落 … 開催中かつ「期限の前日0:00〜期限」だけ出す（「今日が最終日です」の1行など）2026-12-04 10:10深掘りで追加
+        lastday = r"<!--\s*lastday:" + re.escape(tag) + r"[^>]*-->\n((?:.+\n?)*)\n*"
+        _ln = today or jst_now()
+        if isinstance(_ln, datetime.date) and not isinstance(_ln, datetime.datetime):
+            _ln = datetime.datetime.combine(_ln, datetime.time(23, 59, 59))
+        _end = datetime.datetime.fromisoformat(EXPIRE[tag]) if "T" in EXPIRE[tag] else None
+        is_last = bool(_end) and ongoing(tag, _ln) and _ln >= datetime.datetime.combine(_end.date() - datetime.timedelta(days=1), datetime.time(0, 0))
+        md = re.sub(lastday, (lambda m: m.group(1) + "\n") if is_last else "", md)
         # <!-- before:TAG -->＋次の段落 … 開始前だけ出す（「次のセールは〇日〜」の1行など。開催中・終了後は消す）2026-11-29追加
         before = r"<!--\s*before:" + re.escape(tag) + r"[^>]*-->\n((?:.+\n?)*)\n*"
         first = STARTS.get(tag)

@@ -7,7 +7,7 @@
 チェック項目
 ① 期限の直書き（経緯：ops/audit/2026-11-20_1000_bf_end_test.md）
    build.py の EXPIRE の終了日時（例 11/25・11月25日・1:59）や「開催中」が、期限つきの目印
-   （<!-- TAG -->／<!-- started:TAG -->／<!-- ended:TAG -->／<!-- before:TAG --> ＋直後の段落。build.py の strip_expired と同じ範囲）の
+   （<!-- TAG -->／<!-- started:TAG -->／<!-- ended:TAG -->／<!-- before:TAG -->／<!-- lastday:TAG --> ＋直後の段落。build.py の strip_expired と同じ範囲）の
    外に書かれていたら警告。終了後もページに残ってしまうため。
    許すもの：HTMLコメントの中／front matter の started_*・ended_*／ended_title・ended_description があるときの
    title・description（期限後に差し替わる）／終了告知（<!-- ended:TAG -->）がある記事か、期限が過ぎたあとの、
@@ -94,7 +94,7 @@ def guarded_lines(body_lines):
     """strip_expired と同じ範囲：目印コメントの行＋直後の空行でない行の連続（＝消える／出し分けられる段落）"""
     out = set()
     tags = "|".join(re.escape(t) for t in EXPIRE)
-    mark = re.compile(r"<!--\s*(?:started:|ended:|before:)?(?:" + tags + r")[^>]*-->\s*$")
+    mark = re.compile(r"<!--\s*(?:started:|ended:|before:|lastday:)?(?:" + tags + r")[^>]*-->\s*$")
     i = 0
     while i < len(body_lines):
         if mark.search(body_lines[i]):
