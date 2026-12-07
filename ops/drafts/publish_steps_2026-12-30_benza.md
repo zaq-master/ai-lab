@@ -13,6 +13,7 @@
 ## 手順
 1. `git pull --rebase`
 2. 公開前の宿題（スクリプトではやらない）：資源エネルギー庁「無理のない省エネ節約（風呂・トイレ）」を開き、貯湯式の年間 **34.90／26.40／13.80kWh** が同じか確認（違えば下書きの数字と表を直してから実行）
+   - ✅ 12/8 04:05 照合済み：/bathtoilet/index.html で 34.90／26.40／13.80kWh・貯湯式・中→弱・周囲温度11/18/26℃ すべて一致（下書きの修正なし）。12/30の回は再確認不要（任意）
 3. 上の表のコマンドを実行。スクリプトがやること：
    - 下書き（ops/drafts/article_benza-denkidai_draft.md）→ content/posts/benza-denkidai.md。front matter の**前**にある下書きメモを消し、先頭を `---` にする。`<!-- products: benza-cover -->` 1個だけ残す
    - 新しい商品枠：ops/make_links.py の KEYWORDS に `"benza-cover": "便座カバー 洗える",`、content/products.json に `"benza-cover": {"label": "洗える便座カバー", "html": ""}` を足し、make_links を実行（ログイン不要）
