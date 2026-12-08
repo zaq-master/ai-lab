@@ -77,6 +77,7 @@ category: 季節家電
 | 部屋が乾燥する | [加湿器の電気代](humidifier-electricity-cost-telework.html)／[加湿量 計算ツール](kashitsu-ryo-calculator.html) |
 | 冬の部屋干しで除湿機を使う | [除湿機の電気代（方式別・1回あたりの計算例）](fuyu-heyaboshi-joshitsuki-denkidai.html) |
 | エアコンの切り忘れ・帰宅前の暖房 | [スマートリモコンの選び方](smart-remote-guide.html) ほか |
+| 帰省で家を空ける前に消し忘れを防ぎたい | [帰省中の電気の消し忘れをスマホで確認](kisei-rusu-smartplug.html) |
 | 在宅でお湯を何度も沸かす（ケトルとポット） | [電気ケトルと電気ポットの電気代はどっちが安い？](denki-kettle-vs-pot-denkidai.html) |
 | 実際に何kWh使ったか知りたい | [スマートプラグの選び方](smart-plug-guide.html) |
 
