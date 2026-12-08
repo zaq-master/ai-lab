@@ -5,7 +5,7 @@
 - 公開予定：1月上旬（例 2027-01-05前後）。date は公開日に書きかえる。ファイル名案 content/posts/nonfryer-denkidai.md
 - 公開直前に、下の出典4ページの消費電力（W）をもう一度開いて照合（販売終了・型番変更があれば差しかえ。確認できない機種は表から消す）
 - 本文の「2026年12月確認」は、公開日に再確認したらその日付に直す
-- 商品枠 non-fryer は未登録。公開時に「公開時TODO（make_links）」の1行を ops/make_links.py の KEYWORDS へ追加し、content/products.json に {"non-fryer": {"label": "ノンフライヤー", "html": ""}} を足してから python3 ops/make_links.py → build。追加しないなら products 行と【PR】表記を消す
+- 商品枠 non-fryer：ops/make_links.py の KEYWORDS には 2026-12-08 に追加済み（products.json に枠がない間は何も起きない）。公開時は content/products.json に {"non-fryer": {"label": "ノンフライヤー", "html": ""}} を足してから python3 ops/make_links.py → build。追加しないなら products 行と【PR】表記を消す
 - 政府の電気代支援（1月・2月使用分 4.5円/kWh 値引き）の段落は fuyu-denkidai-matome.html#shien-2027 の内容に合わせてある。公開時にリンク先の記述と一致しているか確認
 - python3 build.py → python3 ops/tests/content_guard.py → python3 ops/tests/mobile_check.py を通してから commit
 - （案の）オーブントースター・ホットプレート・低温調理器の記事が先に出ていたら、関連記事に相互リンクを追加
@@ -155,7 +155,7 @@ A. 電気代は「W×分」なので、W数と使う時間がわかれば同じ�
 - 不採用：フィリップス HD9220/27 取説（230V表記・1400W/1425Wの2値）https://www.documents.philips.com/assets/20220506/28a840c40de94f4ab3d7ae8d00cecd1c.pdf ／アイリス FVX-D3B（1410W、複合機のためフライヤー時のW数か不明）
 
 ■ 公開時TODO（make_links）
-ops/make_links.py の KEYWORDS に次の1行を追加（make_links.py は今は編集していない）：
+ops/make_links.py の KEYWORDS には次の1行を追加済み（2026-12-08、公開ページへの影響なしを確認）：
     "non-fryer": "ノンフライヤー 電気",
 → content/products.json に "non-fryer": {"label": "ノンフライヤー", "html": ""} を追加 → python3 ops/make_links.py → python3 build.py
 -->

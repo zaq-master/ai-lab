@@ -62,6 +62,10 @@ KEYWORDS = {
     "takujo-ih": "卓上IHコンロ",
     "cassette-konro": "カセットコンロ",
     "led-illumination": "LEDイルミネーション 室内 USB",
+    # 1月公開予定の下書き用（2026-12-08 準備。products.json に枠を足すまでは何も起きない）
+    "touketsu-heater": "凍結防止ヒーター 水道管 サーモスタット",
+    "desk-heater": "デスクヒーター パネル 足元",
+    "non-fryer": "ノンフライヤー 電気",
 }
 
 

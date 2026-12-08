@@ -5,7 +5,7 @@
 - 公開予定：1月上旬（例 2027-01-06前後、寒波の予報が出る前）。date は公開日に書きかえる。ファイル名案 content/posts/touketsu-heater-denkidai.md
 - 公開直前に、下の出典（カクダイ公式の商品情報ページ3つ、水道局・自治体ページ3つ）をもう一度開いて照合。カクダイ 698-01 シリーズは公式に「在庫がなくなり次第販売終了」とあるため、販売終了になっていたら「W数の読み方の例」として残すか、表から消すかを決める
 - 本文の「2026年12月確認」は、公開日に再確認したらその日付に直す
-- 商品枠 touketsu-heater は未登録。公開時に「公開時TODO（make_links）」の1行を ops/make_links.py の KEYWORDS へ追加し、content/products.json に {"touketsu-heater": {"label": "凍結防止ヒーター", "html": ""}} を足してから python3 ops/make_links.py → build。追加しないなら products 行と【PR】表記を消す
+- 商品枠 touketsu-heater：ops/make_links.py の KEYWORDS には 2026-12-08 に追加済み（products.json に枠がない間は何も起きない）。公開時は content/products.json に {"touketsu-heater": {"label": "凍結防止ヒーター", "html": ""}} を足してから python3 ops/make_links.py → build。追加しないなら products 行と【PR】表記を消す
 - 政府の電気代支援（1月・2月使用分 4.5円/kWh 値引き）の段落は fuyu-denkidai-matome.html#shien-2027 の内容に合わせてある。公開時にリンク先の記述と一致しているか確認
 - python3 build.py → python3 ops/tests/content_guard.py → python3 ops/tests/mobile_check.py を通してから commit
 - kisei-rusu-smartplug（12/8公開予定）が公開済みか確認してから内部リンクを残す。公開後、kisei-rusu-smartplug・fuyu-denkidai-matome からこの記事へのリンクを1本ずつ追加（相互リンク）
@@ -186,7 +186,7 @@ A. 主に「単価」「通電時間」「長さ（W数）」の前提の違い�
 - 不採用：GAONA GA-KE001/003/005/006/019（W数の記載なし・販売終了）、GA-KE010（13W、販売終了）、八光電機 D型（販売店 AS ONE 掲載のカタログPDF https://aimg.as-1.co.jp/c/69/4646/76/69464672cat.pdf のみで確認。公式 hakko.co.jp は開けず）
 
 ■ 公開時TODO（make_links）
-ops/make_links.py の KEYWORDS に次の1行を追加（make_links.py は今は編集していない）：
+ops/make_links.py の KEYWORDS には次の1行を追加済み（2026-12-08、公開ページへの影響なしを確認）：
     "touketsu-heater": "凍結防止ヒーター 水道管 サーモスタット",
 → content/products.json に "touketsu-heater": {"label": "凍結防止ヒーター", "html": ""} を追加 → python3 ops/make_links.py → python3 build.py
 -->
