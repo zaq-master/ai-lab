@@ -73,3 +73,33 @@ python3 build.py && python3 ops/tests/content_guard.py && python3 ops/tests/mobi
 - 靴乾燥機・カーボン：下書きの例はどちらも 1/13 → 同じ日に重ねない
 - 公開日には下書きメモの「公開前TODO」（出典ページの開き直し・確認日の更新・支援の段落と fuyu-denkidai-matome#shien-2027 の一致）を手で済ませてから実行する。スクリプトはこれを確かめられない
 - カーボンは、脱衣所ヒーターの下書き（datsuijo）と内容が重なる心配が監査で出ている。そちらを先に出すなら相互リンクを手で足す
+
+## 6本目：窓用ヒーター（2026-12-09 ペンネ追記・作業用コピーで通し確認済み）
+- スクリプト：`ops/drafts/publish_mado-heater-denkidai_jan.py`（共通部分 jan_publish_lib.py は**変更なし**。止まる条件は上と同じ）
+- 下書き：`ops/drafts/article_mado-heater-denkidai_draft.md`（カンサ監査 ops/audit/2026-12-09_1910_kansa.md のNGは修正済み）
+- 商品枠：mado-heater「窓下ヒーター ウインドーラジエーター」（KEYWORDS に無いので**スクリプトが1行追加**・products.json に「窓下ヒーター」の枠を追加 → make_links）
+- 逆リンク2か所（12月・1月のほかのスクリプトが触る行とは別の行）：
+  - 窓の断熱シート（mado-danetsu-sheet-chintai-ketsuro）：「## 注意点」の「- 窓の対策だけで寒さが取れないときは、…」の直後に1行
+  - 窓の結露対策（telework-ketsuro-taisaku-roten）：「賃貸で「どれなら元に戻せるか」…」の段落の直後に空行＋1段落
+  - どちらも電気代の計算を案内するだけ（暖かい・結露が減る等の効果は書かない）
+- 公開日：未決定（計画回が決める）。決定メモ ops/drafts/jan_decisions_memo_2026-12-09_19.md の案Xなら **1/21（木）**、または 1/25〜29 の週
+
+**実行（公開日の当日、リポジトリ直下で）**
+```
+git pull --rebase
+python3 ops/drafts/publish_mado-heater-denkidai_jan.py --date 2027-01-21 --check   # 確認だけ（前日までに）
+python3 ops/drafts/publish_mado-heater-denkidai_jan.py --date 2027-01-21           # 本番（当日だけ動く）
+python3 build.py && python3 ops/tests/content_guard.py && python3 ops/tests/mobile_check.py && python3 ops/check_affiliate.py && python3 ops/tests/site_health.py
+```
+→ 全部OKなら、記事・ops/make_links.py・content/products.json・逆リンク先の記事2本を一緒に commit（push前に `git pull --rebase`）
+
+**戻し方**（上の5本と同じ）
+- commit 前にチェックでNG：`git checkout -- content ops/make_links.py && git clean -fd content/posts` → `git status` で変更0を確認 → `python3 build.py`
+- push 後に問題：`git revert <その公開のcommit>` → `python3 build.py` → `git pull --rebase` → push
+
+**公開日の前に手で済ませること（スクリプトでは確かめられない）**：下書き末尾メモの公開前TODO 2・3（森永エンジニアリング公式が開けたらW数を照合して保留表を入れる／開けなければ機種名なしのまま）・政府広報オンライン・消費者庁の原文を開いて出典の確認日を記入
+
+**通し試しの結果（2026-12-09 19時台、作業用コピー）**：12月7本（年賀状〜便座）→ **48本・楽天ボタン189個** → 1月5本（案Xの日付：受験1/4・凍結1/7・ノンフライヤー1/12・靴1/14・カーボン1/19）→ **53本・194個** → 窓用ヒーター（1/21）→ **54本・楽天ボタン195個（+1）**
+- check_affiliate OK（使っていない枠0）・content_guard OK（54記事）・mobile_check 問題0件（57ページ×4画面）・site_health 問題0件（公開ページ57）
+- 止まることも確認：二重実行・2/1・--date なし・`--chek`
+- 本番で `--check`：6本とも確認OK（何も書きかえていない）。本番の content・build.py・make_links.py・products.json は変更なし

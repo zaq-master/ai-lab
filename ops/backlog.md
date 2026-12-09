@@ -78,4 +78,4 @@
 | テンプレ元シートの直し2件（3号の手順・1号のTOP3）→再検算（ops/products/sales_path_check_2026-11-19.md） | オーナーの販売OK後の回 | 売る前に必須 | ✅ 11/19 13:00 元シートに反映・検算（fix_2026-11-19_1300.md、監査 ops/audit/2026-11-19_1300_audit.md） |
 | 加湿器2機種の照合は 11/19 10時もクラウドから取得できず。内蔵ブラウザで仕様ページを照合 | 次のPC回 | 公式ページがクラウド不可 | 未 |
 
-- 【17:05追加】12/10 12:00 アフィリ回：make_links に "yutanpo": "湯たんぽ" 枠を足し、neru-danbou-denkidai-calculator（結論の後）と denki-moufu-kotatsu-denkidai-telework に1個ずつ置く（PR表記・数字は変えない）。理由：湯たんぽが計算で最安なのに押す先が0。既存の「湯たんぽ 充電式」枠は使用0本で記事の型と合わない
+- ~~【17:05追加】12/10 12:00 アフィリ回：make_links に "yutanpo": "湯たんぽ" 枠を足し、neru-danbou-denkidai-calculator（結論の後）と denki-moufu-kotatsu-denkidai-telework に1個ずつ置く（PR表記・数字は変えない）。理由：湯たんぽが計算で最安なのに押す先が0。既存の「湯たんぽ 充電式」枠は使用0本で記事の型と合わない~~ → ✅ 不要（19:10深掘りで判明：2記事とも湯たんぽボタンは遅くとも12/8から置き済み。17:05の「0個」は日本語grepを文字設定なしで数えた数え間違い。ボタン数は ops/check_affiliate.py で数え、grepには LC_ALL=C.UTF-8 を付ける。ops/drafts/yutanpo_button_steps_2026-12-10.md）。12:00の回は通常のSALE後導線チェックへ
