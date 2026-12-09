@@ -1,0 +1,75 @@
+# 1月公開の下書き5本：公開スクリプトと手順（2026-12-09 ペンネ・作業用コピーで通し確認済み）
+
+本番の content/posts・build.py・make_links.py・products.json はまだ何も変えていない。下書きの本文も触っていない。
+
+## ✅ スマホの表のはみ出し（7つ）は 2026-12-09 13時台に直した
+- 6つは金額のマスを数字だけにして表の上に単位の1行、ノンフライヤーのレシピ表は2つに分けた（数字は変えていない）。記録：ops/drafts/jan_mobile_fix_2026-12-09.md
+- 直した後、作業用コピーで5本公開 → mobile_check・content_guard・check_affiliate・site_health すべて問題0（監査：ops/audit/2026-12-09_1310_kansa_jan_scripts.md）
+- **まだ決まっていないこと（スクリプトでは止まらない）**：①カーボンの日立旧2機種の商品枠の位置 ②受験生「1月1日〜15日の15日間」の表（公開日より前の日を含む）→ 計画回が決めてから公開日を入れる
+
+## スクリプト（5本＋共通部分）
+| 記事 | スクリプト | 商品枠（KEYWORDS のキーワード） | 逆リンク（相手の記事に1か所） |
+|---|---|---|---|
+| 凍結防止ヒーター | `ops/drafts/publish_touketsu-heater-denkidai_jan.py` | touketsu-heater（登録済み） | 帰省の消し忘れ（kisei-rusu-smartplug） |
+| 受験生の勉強部屋 | `ops/drafts/publish_juken-desk-heater-denkidai_jan.py` | desk-heater（登録済み） | 足元暖房（foot-heater-electricity-cost） |
+| ノンフライヤー | `ops/drafts/publish_nonfryer-denkidai_jan.py` | non-fryer（登録済み） | ケトルとポット（denki-kettle-vs-pot-denkidai） |
+| 靴乾燥機 | `ops/drafts/publish_kutsu-kansouki-denkidai_jan.py` | kutsu-kansouki「靴乾燥機 タイマー」（**スクリプトが追加**） | 冬の部屋干し（fuyu-heyaboshi-joshitsuki-denkidai） |
+| カーボン・ハロゲン | `ops/drafts/publish_carbon-heater-denkidai_jan.py` | carbon-heater「カーボンヒーター 首振り」（**スクリプトが追加**） | 暖房比較ツール（heater-denkidai-hikaku） |
+
+共通部分は `ops/drafts/jan_publish_lib.py`（これだけ実行しても何もしない。5本のスクリプトと同じフォルダに置いたままにする）。
+逆リンクの位置は、12月の公開スクリプト（年賀状〜便座）が触る行とは別の行にした。
+
+## 使い方（公開日の当日、リポジトリ直下で）
+```
+git pull --rebase
+python3 ops/drafts/publish_<記事名>_jan.py --date 2027-01-XX --check   # 確認だけ（何も書きかえない。前日までに使える）
+python3 ops/drafts/publish_<記事名>_jan.py --date 2027-01-XX           # 本番
+python3 build.py && python3 ops/tests/content_guard.py && python3 ops/tests/mobile_check.py && python3 ops/check_affiliate.py && python3 ops/tests/site_health.py
+```
+→ 全部OKなら commit & push（push前に `git pull --rebase`）。**記事・make_links.py・products.json・逆リンク先の記事を一緒に commit**。
+
+**チェックで落ちたときの戻し方**
+- commit 前（build 後のチェックで1つでもNG）：`git checkout -- content ops/make_links.py && git clean -fd content/posts` のあと `git status` で変更0を確認 → `python3 build.py` で元の状態を作り直す。直してからスクリプトをやり直す
+- push 後に公開ページで問題が見つかった：`git revert <その公開のcommit>` → `python3 build.py` → `git pull --rebase` → push。消すのではなく取り消しの commit を足す
+
+スクリプトがやること：下書き → content/posts/<記事名>.md（先頭と末尾のメモを消し、products の目印1個だけ残す。date を公開日に）→ KEYWORDS に無ければ1行足す → products.json に枠を足す → make_links 実行（ログイン不要）→ 逆リンク1か所。
+
+## 止まる条件（止まったら何も書きかえない）
+- `--date` が無い（**必須**）／形がおかしい／2027-01-01〜2027-01-31 の外
+- **受験生の記事だけ 2027-01-15 まで**（共通テスト本試験 1/16 の前日。それより後は「試験前」の記事として遅い）
+- 日本時間の今日が公開日より前（試しのときだけ `--allow-early`）
+- 日本時間の今日が公開日より**後**（過去の日付で出さない。受験生の1/15締切のすり抜け防止。2026-12-09 カンサ追加）
+- 知らない引数がある（`--chek` などの打ち間違いを本番扱いにしない。2026-12-09 カンサ追加）
+- 記事がもう content/posts にある（二重実行）
+- 下書きのどこかに「要判断」が残っている（メモの中でも止める。**決めたら注記ごと消す**）
+- メモを消した後の本文に TODO・要確認・FIXME・仮置き・未確定・【メモ】・★ や、products 以外のコメントが残っている
+- メモの文字（ペンネ・カンサ・ops/・make_links など）が本文に残っている
+- 【PR】・「おすすめの探し方（PR）」・pr-osusume の目印・「AI（電脳アリス）が」・「実機で測った記録ではありません」のどれかが無い
+- 本文に楽天・もしもの直書きURL
+- 文中リンク先の記事（`#shien-2027` などの目印も）が無い
+- 商品枠が KEYWORDS に**別のキーワードで**登録済み（上書きしない）
+- make_links の後に正しいリンク（a_id=5877487・同じキーワード）が入らない → make_links.py・products.json・記事を全部元に戻す
+- 逆リンクの位置の行が見つからないときは**止めずに飛ばし**、手で足す文を表示する（記事の公開は止めない）
+- 本文の確認日が「2026年12月確認」「2026-12-09確認」のままなら、OKのあとに注意を表示（止めない）
+
+止まることは作業用コピーで全部確かめた：日付なし・範囲外（12/31・2/1・形違い）・早すぎ・要判断・本文のTODO・本文途中のコメント・別キーワード登録・リンク先なし・【PR】なし・make_links 失敗（元に戻ることも確認）・二重実行。
+
+## 通し試しの結果（2026-12-09、作業用コピー）
+**案1：12月の公開スクリプト7本を先に全部当てた状態**（年賀状12/10→ゆたんぽ→寒さ→冷蔵庫→ご飯→鍋→便座12/30）
+- 12月分のあと：**48本・楽天ボタン189個**。そこへ1月5本（仮日付：受験1/5、凍結1/8、ノンフライヤー1/13、靴1/16、カーボン1/20）
+- → **53本・楽天ボタン194個（+5）**。content_guard OK（53記事）・check_affiliate OK（使っていない枠0）・site_health 問題0件（公開ページ56）
+- mobile_check：**7件（上の表のはみ出し）**。それ以外の問題なし
+
+**案2：今の main（41本）にそのまま1月5本**
+- → **46本・楽天ボタン184個**。content_guard・check_affiliate・site_health OK、mobile_check は同じ7件
+
+- 試しの途中で別のペンネが靴乾燥機・カーボンの下書きを直したので、直した後の版でも `--check` が5本ともOK、mobile_check も同じ7件だった
+- 公開日の前日までに `--check` をもう一度通す（下書きはまだ直る可能性がある）
+
+## 公開日を決めるときの注意（計画回が決める）
+- 1日1本ずつ（同じ日に2本出すなら、2本目は1本目の commit・push のあとに実行）。どの順でも通ることは確認済み（逆リンクの相手が重ならない）
+- 受験生：**1/15まで**（下書きの例は1/4）。表の「1月1日〜15日の15日間」は公開日を過ぎた日を含む → 例のままにするか直すかは要判断のまま（下書きの監査ファイル）
+- 凍結防止：寒波の予報が出る前（下書きの例は1/6）
+- 靴乾燥機・カーボン：下書きの例はどちらも 1/13 → 同じ日に重ねない
+- 公開日には下書きメモの「公開前TODO」（出典ページの開き直し・確認日の更新・支援の段落と fuyu-denkidai-matome#shien-2027 の一致）を手で済ませてから実行する。スクリプトはこれを確かめられない
+- カーボンは、脱衣所ヒーターの下書き（datsuijo）と内容が重なる心配が監査で出ている。そちらを先に出すなら相互リンクを手で足す
