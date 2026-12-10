@@ -4,7 +4,9 @@
 - 公開時はこの先頭コメントと末尾のコメント（出典一覧・未確認事項・公開前TODO・検算メモ）を必ず削除（1行目が --- でないと build.py が front matter を読めない）
 - 【重要】今回、メーカー公式ページで型番とW数を照合できた機種は 0。森永エンジニアリング公式（morieng.co.jp）が 2026-12-09 時点で全ページ森永乳業側の案内ページへ転送され、開けなかった。
   → 本文は「機種名なし・W数別の計算」で成立する形にしてある。公式で照合できたら、末尾「保留：機種別の表」を本文の早見表の後ろに入れる
-- 詳細は末尾の「公開前TODO」
+- 【2026-12-10 ペンネ再照合】WebSearchで公式を再探索。検索に出た公式PDF（morieng.co.jp/document/machine/publicfiles/NWH_c.pdf?202403）も mnt.morinagamilk.co.jp/morieng/index.html へ302転送され、転送先は取得許可待ちで開けず → 公式照合は今回も 0機種（公式未確認）。本文は機種名なしのまま（未確認の数字は増やしていない）
+- 【2026-12-10】本文の出典行にあった内部メモ「（確認日は公開前の原文照合で記入）」が公開記事に出てしまうため削除。政府広報・消費者庁の原文も今回取得許可待ちで開けず → 公開日に原文を開けたら出典行の末尾に「（YYYY-MM-DD確認）」を足す
+- 詳細は末尾の「公開前TODO」・ops/drafts/mado_heater_ready_2026-12-10.md
 -->
 ---
 title: 窓用ヒーター（窓下ヒーター）の電気代は1か月いくら？W数×時間で計算
@@ -104,7 +106,7 @@ A. 主に「単価」と「1日に何時間使うか」の前提の違いです�
 ## まとめ
 窓用ヒーターの電気代は「W数×時間」で決まり、31円/kWhで100Wなら1時間 約3.1円、1日8時間×30日で 約744円、24時間つけっぱなしなら 約2,232円が目安です。長い時間つけやすい器具なので、**1か月分で計算してから**選ぶのがおすすめです。まずは候補の型番のW数を確かめて、早見表に当てはめてみてください。冬の電気代全体の見直しは[冬の電気代まとめ](fuyu-denkidai-matome.html)にまとめています。
 
-出典（確認日は公開前の原文照合で記入）：[政府広報オンライン「省エネのポイントを部屋別にご紹介！」](https://www.gov-online.go.jp/article/202211/entry-9903.html)／[消費者庁 子ども安全メール Vol.701 電気ストーブを安全に使いましょう](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20261120/)／目安単価：[日立の家電品 よくあるご質問](https://kadenfan.hitachi.co.jp/support/rei/q_a/a115.html)
+出典：[政府広報オンライン「省エネのポイントを部屋別にご紹介！」](https://www.gov-online.go.jp/article/202211/entry-9903.html)／[消費者庁 子ども安全メール Vol.701 電気ストーブを安全に使いましょう](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20261120/)／目安単価：[日立の家電品 よくあるご質問](https://kadenfan.hitachi.co.jp/support/rei/q_a/a115.html)
 
 ## 関連記事
 - [窓の断熱シートは賃貸でも使える？](mado-danetsu-sheet-chintai-ketsuro.html)

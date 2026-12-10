@@ -2,7 +2,7 @@
 下書きメモ（ペンネ／2026-12-08 深掘り）※公開しない。content/posts には置かない
 
 ■ 公開前TODO
-- 公開予定：1月上旬（例 2027-01-05前後）。date は公開日に書きかえる。ファイル名案 content/posts/nonfryer-denkidai.md
+- 公開予定：2027-01-12（火）（12/10計画回で決定・案X）。ファイル名案 content/posts/nonfryer-denkidai.md
 - 公開直前に、下の出典4ページの消費電力（W）をもう一度開いて照合（販売終了・型番変更があれば差しかえ。確認できない機種は表から消す）
 - 本文の「2026年12月確認」は、公開日に再確認したらその日付に直す
 - 商品枠 non-fryer：ops/make_links.py の KEYWORDS には 2026-12-08 に追加済み（products.json に枠がない間は何も起きない）。公開時は content/products.json に {"non-fryer": {"label": "ノンフライヤー", "html": ""}} を足してから python3 ops/make_links.py → build。追加しないなら products 行と【PR】表記を消す
@@ -28,7 +28,7 @@
 -->
 ---
 title: ノンフライヤー1回の電気代はいくら？4機種のW数で計算
-date: 2027-01-05
+date: 2027-01-12
 description: ノンフライヤーの電気代は、20分の調理で1回約10〜13円（最大消費電力のまま動いた上限の目安、31円/kWh）。ニトリ・シロカ・アイリスの公表W数で、予熱こみの1回分と1か月の目安を早見表にしました。
 category: 季節家電
 ---

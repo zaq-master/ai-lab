@@ -5,7 +5,22 @@
 ## ✅ スマホの表のはみ出し（7つ）は 2026-12-09 13時台に直した
 - 6つは金額のマスを数字だけにして表の上に単位の1行、ノンフライヤーのレシピ表は2つに分けた（数字は変えていない）。記録：ops/drafts/jan_mobile_fix_2026-12-09.md
 - 直した後、作業用コピーで5本公開 → mobile_check・content_guard・check_affiliate・site_health すべて問題0（監査：ops/audit/2026-12-09_1310_kansa_jan_scripts.md）
-- **まだ決まっていないこと（スクリプトでは止まらない）**：①カーボンの日立旧2機種の商品枠の位置 ②受験生「1月1日〜15日の15日間」の表（公開日より前の日を含む）→ 計画回が決めてから公開日を入れる
+- ✅ **解決済み（12/10計画回で決定、同日ペンネが下書きに反映）**：①カーボンの日立旧2機種 → 案A（機種は残し、商品枠を「W数別の早見表」の後ろへ移す＋直前に「おすすめ順や販売中の機種の一覧ではありません」の1行）②受験生の期間の表 → 案C（「1月6日〜15日の10日間（例）」に変更・数字を再計算）③公開日 → 案X（下の表）。変更記録：ops/drafts/jan_decisions_applied_2026-12-10.md
+
+## ✅ 決定：1月の公開日（12/10計画回・案X）
+| 公開日 | 記事 | 前日の回で確認だけ | 当日（11:00の制作回）の本番 |
+|---|---|---|---|
+| 2027-01-04（月） | 受験生の勉強部屋 | 1/3：`python3 ops/drafts/publish_juken-desk-heater-denkidai_jan.py --date 2027-01-04 --check` | `python3 ops/drafts/publish_juken-desk-heater-denkidai_jan.py --date 2027-01-04` |
+| 2027-01-07（木） | 凍結防止ヒーター | 1/6：`python3 ops/drafts/publish_touketsu-heater-denkidai_jan.py --date 2027-01-07 --check` | `python3 ops/drafts/publish_touketsu-heater-denkidai_jan.py --date 2027-01-07` |
+| 2027-01-12（火） | ノンフライヤー | 1/11：`python3 ops/drafts/publish_nonfryer-denkidai_jan.py --date 2027-01-12 --check` | `python3 ops/drafts/publish_nonfryer-denkidai_jan.py --date 2027-01-12` |
+| 2027-01-14（木） | 靴乾燥機 | 1/13：`python3 ops/drafts/publish_kutsu-kansouki-denkidai_jan.py --date 2027-01-14 --check` | `python3 ops/drafts/publish_kutsu-kansouki-denkidai_jan.py --date 2027-01-14` |
+| 2027-01-19（火） | カーボン・ハロゲン | 1/18：`python3 ops/drafts/publish_carbon-heater-denkidai_jan.py --date 2027-01-19 --check` | `python3 ops/drafts/publish_carbon-heater-denkidai_jan.py --date 2027-01-19` |
+
+- 本番のあとは下の「使い方」どおり build → 4つのチェック → commit & push（push前に `git pull --rebase`）
+- 前日の回で `--check` と下書きメモの「公開前TODO」（出典の開き直し・確認日の更新）を済ませる。開けなかった出典の確認日は書き換えない
+- 受験生が1/4に失敗したら1/5・1/6に出し直してよい（期間の表は「1月6日〜15日」なので直さなくてよい）。**1/7以降になったら**、公開日〜1/15の日数で表を差し替える（数字は jan_decisions_memo_2026-12-09_19.md の要判断2の表）。1/15を過ぎたら出さない（スクリプトが止める）
+- 週2本まで：1/4〜1/10＝受験生・凍結、1/11〜1/17＝ノンフライヤー・靴、1/18〜1/24＝カーボン＋窓用ヒーター（1/21候補、下の6本目・別担当）
+- 決定の通し確認（2026-12-10、作業用コピー）：結果は ops/drafts/jan_decisions_applied_2026-12-10.md
 
 ## スクリプト（5本＋共通部分）
 | 記事 | スクリプト | 商品枠（KEYWORDS のキーワード） | 逆リンク（相手の記事に1か所） |
@@ -66,11 +81,11 @@ python3 build.py && python3 ops/tests/content_guard.py && python3 ops/tests/mobi
 - 試しの途中で別のペンネが靴乾燥機・カーボンの下書きを直したので、直した後の版でも `--check` が5本ともOK、mobile_check も同じ7件だった
 - 公開日の前日までに `--check` をもう一度通す（下書きはまだ直る可能性がある）
 
-## 公開日を決めるときの注意（計画回が決める）
+## 公開日の注意（12/10に案Xで決定済み。ずらすときに読む）
 - 1日1本ずつ（同じ日に2本出すなら、2本目は1本目の commit・push のあとに実行）。どの順でも通ることは確認済み（逆リンクの相手が重ならない）
-- 受験生：**1/15まで**（下書きの例は1/4）。表の「1月1日〜15日の15日間」は公開日を過ぎた日を含む → 例のままにするか直すかは要判断のまま（下書きの監査ファイル）
-- 凍結防止：寒波の予報が出る前（下書きの例は1/6）
-- 靴乾燥機・カーボン：下書きの例はどちらも 1/13 → 同じ日に重ねない
+- 受験生：**1/15まで**（決定 1/4）。期間の表は「1月6日〜15日の10日間（例）」に変更済み（12/10・案C）
+- 凍結防止：寒波の予報が出る前（決定 1/7）
+- 靴乾燥機・カーボン：決定 1/14・1/19（別の週。下書きの date も合わせた）
 - 公開日には下書きメモの「公開前TODO」（出典ページの開き直し・確認日の更新・支援の段落と fuyu-denkidai-matome#shien-2027 の一致）を手で済ませてから実行する。スクリプトはこれを確かめられない
 - カーボンは、脱衣所ヒーターの下書き（datsuijo）と内容が重なる心配が監査で出ている。そちらを先に出すなら相互リンクを手で足す
 
@@ -82,7 +97,7 @@ python3 build.py && python3 ops/tests/content_guard.py && python3 ops/tests/mobi
   - 窓の断熱シート（mado-danetsu-sheet-chintai-ketsuro）：「## 注意点」の「- 窓の対策だけで寒さが取れないときは、…」の直後に1行
   - 窓の結露対策（telework-ketsuro-taisaku-roten）：「賃貸で「どれなら元に戻せるか」…」の段落の直後に空行＋1段落
   - どちらも電気代の計算を案内するだけ（暖かい・結露が減る等の効果は書かない）
-- 公開日：未決定（計画回が決める）。決定メモ ops/drafts/jan_decisions_memo_2026-12-09_19.md の案Xなら **1/21（木）**、または 1/25〜29 の週
+- 公開日：**1/21（木）候補**（12/10計画回。商品枠とW数照合が先。1/25〜29 の週も可）
 
 **実行（公開日の当日、リポジトリ直下で）**
 ```
