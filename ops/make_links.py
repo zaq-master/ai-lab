@@ -66,6 +66,7 @@ KEYWORDS = {
     "touketsu-heater": "凍結防止ヒーター 水道管 サーモスタット",
     "desk-heater": "デスクヒーター パネル 足元",
     "non-fryer": "ノンフライヤー 電気",
+    "printer-ink": "プリンター 年賀状",
 }
 
 
