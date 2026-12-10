@@ -97,7 +97,7 @@ category: 季節家電
 
 ※「記載なし」は、下の出典ページ・取扱説明書でその機能の記載を確認できなかったという意味です。YMK-F43PはYMK-MF41と共通の取扱説明書です。
 
-出典（2026-11-17確認）：アイリスオーヤマ公式「[電気毛布 ひざ掛け 商品ページ](https://www.irisohyama.co.jp/products/electrical-appliances/seasonal-appliances/electric-blanket/for-rug/electric-blankets-rug)」（手洗いOK・ダニ退治も可能、温度調整は無段階）、山善「[YKTPD-15 取扱説明書（PDF）](https://yamazenbizcom.jp/client_info/YAMAZEN/itemimage/manual/R7H50.pdf)」、山善「[YMK-F43P／YMK-MF41 取扱説明書（PDF）](https://yamazenbizcom.jp/client_info/YAMAZEN/itemimage/manual/XP703.pdf)」。**実機で試したものではなく、公式の記載を並べたもの**で、おすすめ順ではありません。価格はセール中に変わるため載せていません。販売ページで確認してください。
+出典（2026-11-17確認）：アイリスオーヤマ公式「[電気毛布 ひざ掛け 商品ページ](https://www.irisohyama.co.jp/products/electrical-appliances/seasonal-appliances/electric-blanket/for-rug/electric-blankets-rug)」（手洗いOK・ダニ退治も可能、温度調整は無段階）、山善「[YKTPD-15 取扱説明書（PDF）](https://yamazenbizcom.jp/client_info/YAMAZEN/itemimage/manual/R7H50.pdf)」、山善「[YMK-F43P／YMK-MF41 取扱説明書（PDF）](https://yamazenbizcom.jp/client_info/YAMAZEN/itemimage/manual/XP703.pdf)」。**実機で試したものではなく、公式の記載を並べたもの**で、おすすめ順ではありません。価格は時期やセールで変わるため載せていません。販売ページで確認してください。
 
 - **ダニ退治の電気代の目安**：YMK-F43Pの取扱説明書の手順（「強」で約3時間）で、定格75Wが3時間ずっと出続けたと仮定すると、75 ÷ 1000 × 3 × 31 ＝ **約7.0円**（上限の目安）
 - **自動OFFの例**：YKTPD-15は2時間で切れるので、15Wなら1回あたり 15 ÷ 1000 × 2 × 31 ＝ **約0.9円**で止まります（そのあと使うときは電源を入れ直す）

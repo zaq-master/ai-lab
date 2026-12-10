@@ -54,3 +54,9 @@ ss_switch_handoff.md・年賀状記事の公開関連のファイルには触れ
 5. 1月以降：大掃除・帰省の言い回し（低）。
 
 ※直したあとは `python3 build.py` → `python3 ops/tests/content_guard.py` → `python3 ops/tests/mobile_check.py` で確認（site-article の公開前チェック）。
+
+## 12/10 23:05 自走回で対応
+- ✅ telework-gadget-present-erabikata:173「12月は配送が混みやすい」→「年末年始など、配送が混みやすい時期があります」
+- ✅ 同:192〜193（12/26以降に出るQ）→「贈り物を届けたい日に間に合わせるには…」、本文も「年末年始などは配送が混みやすいので」
+- ✅ denki-blanket-denkidai-1jikan:100「価格はセール中に変わるため」→「価格は時期やセールで変わるため」
+- 残り：LEDイルミ ended_title（12/26以降）、大掃除・ロボット掃除機の「年末」（1月以降）、支援3月分（1月上旬）
