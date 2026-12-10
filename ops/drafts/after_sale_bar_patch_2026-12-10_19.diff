@@ -1,0 +1,32 @@
+diff --git a/build.py b/build.py
+index da793b9..318648e 100644
+--- a/build.py
++++ b/build.py
+@@ -134,6 +134,19 @@ def strip_expired(md, today=None):
+     return md
+ 
+ 
++def after_line(md, slug, now=None):
++    """SALE 終了後〜AFTER の表示最終日（＝合間）だけ、<!-- SALE_ON のタグ -->＋特集へのリンク段落（記事末の「SALEの買い物メモ」1行）を、
++    同じ位置の AFTER への1行（日付・倍率なし）に差し替える。特集ページ自身・合間の外は何もしない（strip_expired が従来どおり消す）。
++    検索から来た人の記事末の入口が終了後に0本になるため（2026-12-10 19時深掘り ペンネ）。"""
++    target = AFTER[0].split("/")[-1]
++    gap = until_passed(SALE[3], now) and not until_passed(AFTER[3], now)
++    if not gap or slug == target.rsplit(".", 1)[0] or not (ROOT / "content" / "posts" / (target.rsplit(".", 1)[0] + ".md")).exists():
++        return md
++    pat = r"<!--\s*" + re.escape(SALE_ON[0]) + r"[^>]*-->\n((?:.+\n?)*)\n*"
++    line = f'<p class="after-bar"><a href="{target}">{html.escape(AFTER[1])}</a></p>\n\n'
++    return re.sub(pat, lambda m: line if re.search(r"\]\(" + re.escape(target) + r"\)", m.group(1)) else m.group(0), md)
++
++
+ def ended_description(meta, today=None):
+     """front matter の ended_description: TAG|文 … 期限が過ぎたら description（一覧カード・検索結果の説明）を差し替える。
+     同じ形で ended_title（期限後のタイトル）、started_description／started_title（開催中だけ）も使える。URL（slug）は変わらない。"""
+@@ -181,6 +194,7 @@ def parse(p):
+     meta = ended_description(meta)
+     # <!-- draft-template ... --> は追記用の型（編集者向けメモ）。公開HTMLには一切出さない（2026-11-16 BF更新メモ用に追加）
+     src = re.sub(r"<!--\s*draft-template\b.*?-->\n?", "", m.group(2), flags=re.S)
++    src = after_line(src, p.stem)
+     body = markdown.markdown(strip_expired(src), extensions=["tables", "toc"])
+     body = re.sub(r"<td((?:\s(?![^>]*\bclass=)[^>]*)?)>(.*?)</td>", short_cell, body, flags=re.S)
+     body = re.sub(r"<!--\s*sheet-cta\s*-->", sheet_cta, body)
