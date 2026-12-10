@@ -150,7 +150,7 @@ calc();
 
 ポイントより大事なのは「買ったあとの電気代」です。
 
-- [楽天スーパーSALEで冬ガジェットを買う前の買い物メモ](rakuten-supersale-fuyu-memo.html)：買う・買わないの決め方と、用途別の候補
+- [冬ガジェットを買う前の買い物メモ（次のセールでも使える）【PR】](rakuten-supersale-fuyu-memo.html)：買う・買わないの決め方と、用途別の候補
 - [家電の電気代計算ツール](denkidai-calculator.html)：消費電力（W）と時間から1ヶ月・ひと冬の目安
 - [暖房器具の電気代 比較ツール](heater-denkidai-hikaku.html)：エアコン・セラミックヒーター・こたつなどの差額
 - [部屋の加湿量 計算ツール](kashitsu-ryo-calculator.html)
