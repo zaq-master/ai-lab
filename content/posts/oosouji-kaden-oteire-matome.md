@@ -136,6 +136,8 @@ A. 結露の量しだいです。吸える量には上限があるため（例�
 
 冬の電気代の記事一覧は[冬の電気代まとめ](fuyu-denkidai-matome.html)、何から対策するか迷ったら[冬の寒さ対策診断（5問）](winter-heating-shindan.html)へ。
 
+年末の準備はほかにも：[年賀状を家のプリンターで刷ると1枚いくら？](nenga-ink-dai.html)／[帰省中の電気の消し忘れをスマホで確認](kisei-rusu-smartplug.html)
+
 ## 出典
 - [三菱電機 霧ヶ峰「教えて！エアコンのこと」資料（PDF、2023年12月5日発表）](https://www.mitsubishielectric.co.jp/home/kirigamine/special/oshiete/pdf/231205.pdf)（約12%悪化・温度差・ブラシ・洗剤量・吹きかけ・分解・プロの頻度。2026-11-23確認）
 - [パナソニック「エアコンのフィルター掃除の方法」](https://panasonic.jp/life/air/170106.html)（2週間に1度・表面→裏面・中性洗剤・無香料・陰干し・洗浄スプレー・CS-F401D2の注記。2026-11-23確認）

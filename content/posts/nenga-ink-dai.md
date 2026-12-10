@@ -113,6 +113,8 @@ A. かかります。キヤノンTS8730の例では、宛名面は1枚あたり1
 
 関連記事：[家電の電気代計算ツール](denkidai-calculator.html)（W数と時間から出す、同じ「式で出す」型の記事）／[在宅ワークの人へのプレゼント、ガジェットの選び方](telework-gadget-present-erabikata.html)／[在宅ワークのデスク環境を快適にするガジェット7カテゴリ](desk-qol-guide.html)
 
+年末の準備はこちらも：[年末の大掃除で家電のお手入れ3つ](oosouji-kaden-oteire-matome.html)／[帰省中の電気の消し忘れをスマホで確認](kisei-rusu-smartplug.html)
+
 **出典**（2026年11月25日確認。キヤノン・はがき料金のページは2026年12月8日に再確認）
 
 - [日本郵便「2027（令和9）年用年賀はがきの券種一覧」](https://files.japanpost.jp/assets/34d9d11432734cfaa759e78fe395b688/4b27121b92f94b64b5f3c50bca70dac7/20260831_02_07.pdf)
