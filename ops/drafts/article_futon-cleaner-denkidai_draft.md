@@ -5,7 +5,7 @@
 公開前TODO・出典一覧・検算結果・未確認一覧は、この下書きの末尾にまとめた
 -->
 ---
-title: 布団クリーナーの電気代は1回いくら？花粉の時期の掃除をW数×分数で計算
+title: 布団クリーナーの電気代は1回いくら？W数×分数で計算
 date: 2027-02-06
 description: 布団クリーナーの電気代を「W数×掃除の分数」で計算。400Wで10分なら1回約2.1円、600Wで10分なら約3.1円（31円/kWh）。メーカー公表値の早見表、週1〜3回の1か月目安、布団乾燥機との比べ方つき。
 category: 季節家電
@@ -83,11 +83,9 @@ category: 季節家電
 | 700W | 1.8 | 3.6 | 5.4 | 7.2 | 10.9 |
 
 ## 花粉の時期と布団の掃除
-環境省の「花粉症環境保健マニュアル」は、スギやヒノキの花粉は**春が中心**で、秋にも少量飛ぶことがあるとしています。飛び始める時期は地域やその冬の気温で変わるため、お住まいの地域の花粉情報で確認してください。
+環境省の「花粉症環境保健マニュアル」は、スギやヒノキの花粉は**春が中心**で、秋にも少量飛ぶことがあるとしています。同じマニュアルによると、飛び始める時期はその冬（初冬期・厳冬期）の気温で変わります。お住まいの地域の花粉情報もあわせて確認してください。
 
 同じマニュアルは、室内に入った花粉は床やカーテンなどに残るとして、**掃除をこまめにすること**と、カーテンを定期的に洗濯することをすすめています。布団クリーナーで花粉がどれだけ取れるかは、この記事では確認していません（電気代だけを計算しています）。
-
-アイリスオーヤマの強力ふとんクリーナーの紹介ページ（IC-FAC3・IC-FAC2）は「ハウスダスト除去率約98％以上」と表示し、注記で「ELISA法において、ダニのふんや死骸などからなるアレル物質を含むテストダストをマットレスに散布し、吸引前後にクリーナーの重量及びテストダストのアレル物質含有率を測定」という試験条件を示しています。メーカーの試験条件での数値で、ご家庭の布団で同じ結果になるとは限りません。
 
 ## 布団乾燥機とは電気代をどう比べる？
 どちらも「W×時間」で比べられます。
@@ -108,7 +106,7 @@ category: 季節家電
 A. この記事で確認した公式ページ・カタログには、かける時間の目安は書かれていませんでした。取扱説明書の使い方に従ってください。電気代は、使った分数を上の表に当てはめて見てください。
 
 **Q. 布団クリーナーで花粉やダニは減る？**
-A. この記事では効果を確認していないため、断定しません。メーカーが試験条件つきで表示している数値は、その条件での結果です。花粉の時期の対策は、環境省のマニュアルや医療機関の案内も確認してください。
+A. この記事では効果を確認していないため、断定しません。メーカーが効果の数値を表示している場合は、試験条件（何を使って測ったか）を確認してください。花粉の時期の対策は、環境省のマニュアルや医療機関の案内も確認してください。
 
 **Q. 他のサイトの電気代と数字が合わないのはなぜ？**
 A. 主に「単価」「使う分数」「W数」の前提の違いです。この記事は31円/kWhで、表示W数のまま動き続けた場合（上限寄り）で計算しています。
@@ -121,7 +119,7 @@ A. 主に「単価」「使う分数」「W数」の前提の違いです。こ�
 ## まとめ
 布団クリーナーの電気代は「W数×掃除の分数」で決まり、400Wで10分なら1回約2.1円、600Wで10分なら約3.1円（31円/kWh、上限寄りの目安）。週2回・10分ずつ使っても、この記事の例では月 約13.6〜24.8円です。手元の機種は、本体のW数と使う分数をW数別の表に当てはめてみてください。
 
-出典（2026-12-10確認）：[アイリスオーヤマ ふとんクリーナー IC-FAC3](https://www.irisohyama.co.jp/products/electrical-appliances/home-appliances/vacuum-cleaner/cleaner-futon/cleaner-bed-with-cord-fac3)／[アイリスオーヤマ ふとんクリーナー KIC-FAC3](https://www.irisohyama.co.jp/products/electrical-appliances/home-appliances/vacuum-cleaner/cleaner-futon/cleaner-bed-with-cord-kfac3)／[アイリスオーヤマ 布団クリーナー FCA-13-C](https://www.irisohyama.co.jp/products/electrical-appliances/home-appliances/vacuum-cleaner/cleaner-futon/cleaner-bed-with-cord-fca13)／[アイリスオーヤマ 布団クリーナーハイパワー FCA-22H-C](https://www.irisohyama.co.jp/products/electrical-appliances/home-appliances/vacuum-cleaner/cleaner-futon/cleaner-bed-with-cord-fca22h)／[アイリスオーヤマ 強力ふとんクリーナー 紹介ページ](https://www.irisohyama.co.jp/futon_cleaner/high-power/)／[アクア ふとんクリーナー AQC-FT10R・AQC-FT1R カタログ（PDF）](https://aqua-has.com/wp-content/uploads/2024/07/AQC_FT10R_1R.pdf)／環境省 花粉症環境保健マニュアル（[主な花粉と飛散時期](https://www.env.go.jp/chemi/anzen/kafun/manual/2_chpt2.pdf)・[花粉症の予防と治療](https://www.env.go.jp/chemi/anzen/kafun/manual/3_chpt3-1.pdf)）
+出典（2026-12-10確認）：[アイリスオーヤマ ふとんクリーナー IC-FAC3](https://www.irisohyama.co.jp/products/electrical-appliances/home-appliances/vacuum-cleaner/cleaner-futon/cleaner-bed-with-cord-fac3)／[アイリスオーヤマ ふとんクリーナー KIC-FAC3](https://www.irisohyama.co.jp/products/electrical-appliances/home-appliances/vacuum-cleaner/cleaner-futon/cleaner-bed-with-cord-kfac3)／[アイリスオーヤマ 布団クリーナー FCA-13-C](https://www.irisohyama.co.jp/products/electrical-appliances/home-appliances/vacuum-cleaner/cleaner-futon/cleaner-bed-with-cord-fca13)／[アイリスオーヤマ 布団クリーナーハイパワー FCA-22H-C](https://www.irisohyama.co.jp/products/electrical-appliances/home-appliances/vacuum-cleaner/cleaner-futon/cleaner-bed-with-cord-fca22h)／[アクア ふとんクリーナー AQC-FT10R・AQC-FT1R カタログ（PDF）](https://aqua-has.com/wp-content/uploads/2024/07/AQC_FT10R_1R.pdf)／環境省 花粉症環境保健マニュアル（[主な花粉と飛散時期](https://www.env.go.jp/chemi/anzen/kafun/manual/2_chpt2.pdf)・[花粉症の予防と治療](https://www.env.go.jp/chemi/anzen/kafun/manual/3_chpt3-1.pdf)）
 
 ## 関連記事
 - [布団乾燥機の電気代は1回いくら？](futon-kansouki-denkidai.html)
@@ -136,7 +134,7 @@ A. 主に「単価」「使う分数」「W数」の前提の違いです。こ�
 - アイリスオーヤマ KIC-FAC3：消費電力400W〜430W（※使用環境、ダストカップのたまり具合によって異なります）、コード4m、1.6kg、サイクロン方式 → https://www.irisohyama.co.jp/products/electrical-appliances/home-appliances/vacuum-cleaner/cleaner-futon/cleaner-bed-with-cord-kfac3
 - アイリスオーヤマ FCA-13-C：消費電力400W、「ACタイプ」、コード4m、1.6kg、サイクロン方式 → https://www.irisohyama.co.jp/products/electrical-appliances/home-appliances/vacuum-cleaner/cleaner-futon/cleaner-bed-with-cord-fca13
 - アイリスオーヤマ FCA-22H-C：消費電力600W、AC100V、コード4m、重量2.2kg → https://www.irisohyama.co.jp/products/electrical-appliances/home-appliances/vacuum-cleaner/cleaner-futon/cleaner-bed-with-cord-fca22h （※取得結果が「2026-10-23 の保存コピー」だった。公開前に開き直す）
-- アイリスオーヤマ 強力ふとんクリーナー紹介ページ：IC-FAC3・IC-FAC2 とも400W、「ハウスダスト除去率約98％以上※」注記＝「ELISA法において、ダニのふんや死骸などからなるアレル物質を含むテストダストをマットレスに散布し、吸引前後にクリーナーの重量及びテストダストのアレル物質含有率を測定。」、掃除時間の目安の記載なし → https://www.irisohyama.co.jp/futon_cleaner/high-power/
+- アイリスオーヤマ 強力ふとんクリーナー紹介ページ：IC-FAC3・IC-FAC2 とも400W、「ハウスダスト除去率約98％以上※」注記＝「ELISA法において、ダニのふんや死骸などからなるアレル物質を含むテストダストをマットレスに散布し、吸引前後にクリーナーの重量及びテストダストのアレル物質含有率を測定。」、掃除時間の目安の記載なし → https://www.irisohyama.co.jp/futon_cleaner/high-power/ （2026-12-10 監査後：本文では使わない。98％の段落と出典リンクを削除）
 - アクア AQC-FT10R：400W、AC100V、コード3.5m／AQC-FT1R：330W、コード3.5m。カタログ（2024年8月現在）。ダニ・花粉の除去の記述はあるが試験条件の注記なし（注記※3はUV除菌99.9%のみ）→ 本文では効果を引用していない → https://aqua-has.com/wp-content/uploads/2024/07/AQC_FT10R_1R.pdf
 - 環境省 花粉症環境保健マニュアル Ⅱ：「スギやヒノキは春が中心で、秋にも少量の花粉が飛散することがあります。」地域別の具体的な月日の記載なし → https://www.env.go.jp/chemi/anzen/kafun/manual/2_chpt2.pdf
 - 同 Ⅲ：「流入した花粉は床やカーテンなどに多数残存していますので、掃除を励行し、カーテンは定期的に洗濯してください。」飛散開始は初冬期・厳冬期の気温で変わる。布団の干し方・布団への掃除機の記述はなし → https://www.env.go.jp/chemi/anzen/kafun/manual/3_chpt3-1.pdf
@@ -170,7 +168,7 @@ A. 主に「単価」「使う分数」「W数」の前提の違いです。こ�
 
 ■ 未確認一覧
 - 布団クリーナーを「1回何分」かけるかのメーカー目安（今回読んだ公式ページ・カタログには無し）→ 本文は仮の分数で表示。取扱説明書に目安があれば追記候補
-- 「ハウスダスト除去率約98％以上」が IC-FAC3・IC-FAC2 のどちらの試験か（紹介ページは2機種をまとめて掲載）→ 本文は「紹介ページ（IC-FAC3・IC-FAC2）」とだけ書いた。公開前に取扱説明書・個別ページで確認、分からなければこの段落ごと削ってもよい
+- 「ハウスダスト除去率約98％以上」→ 2026-12-10 カンサ監査を受けて本文から段落ごと削除（試験はダニ由来のアレル物質で花粉ではなく、花粉の節に置くと花粉も取れると読まれるため。どの機種の試験かも不明）。再掲しない
 - FCA-22H-C の仕様（保存コピー 2026-10-23 での取得）
 - スギ花粉の地域別の飛散開始時期（環境省マニュアルに具体的な月日なし）→ 本文に月日は書いていない。書くなら気象庁・環境省など公的機関の本文で確認してから（今回は未調査）
 - 運転中の実際の消費電力（表示W数との差）、タイマーの有無
