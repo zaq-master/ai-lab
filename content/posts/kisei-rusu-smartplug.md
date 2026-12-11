@@ -103,7 +103,11 @@ Natureの公式ブログでも、Wi-Fiやサーバーの障害で遠隔操作や
 
 飛行機で帰省する人は、モバイルバッテリーの持ち込みルールも出発前に確認を：[飛行機のモバイルバッテリー新ルール](hikouki-mobile-battery.html)。冬の電気代・寒さ対策の記事は[冬の電気代まとめ](fuyu-denkidai-matome.html)で一覧にしています。
 
+<!-- nenmatsu-2026（12/31まで表示。1/1以降は下の段落：年賀状の時期が過ぎるため。2026-12-11 20時） -->
 出発前の準備はこちらも：[大掃除で家電のお手入れ3つ](oosouji-kaden-oteire-matome.html)／[年賀状を家のプリンターで刷ると1枚いくら？](nenga-ink-dai.html)
+
+<!-- ended:nenmatsu-2026 -->
+家電のお手入れはこちらも：[大掃除で家電のお手入れ3つ](oosouji-kaden-oteire-matome.html)
 
 ### 出典（2026年11月23日確認）
 - [SwitchBot プラグミニ（JP）製品ページ](https://www.switchbot.jp/products/switchbot-plug-mini)
