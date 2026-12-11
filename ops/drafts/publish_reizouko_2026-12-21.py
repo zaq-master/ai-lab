@@ -44,7 +44,7 @@ EDITS = [
     ("fuyu-denkidai-matome.md",
      "| 冬の部屋干しで除湿機を使う | [除湿機の電気代（方式別・1回あたりの計算例）](fuyu-heyaboshi-joshitsuki-denkidai.html) |",
      "after",
-     f"| 年末の買いだめで冷蔵庫がパンパン | {L} |",
+     f"| まとめ買いで冷蔵庫がパンパン | {L} |",
      True),
     # R2 電気代計算ツール：よくある質問「待機電力やつけっぱなしの家電も計算できる？」の答えの直後に空行＋1段落
     #   （G3＝👉ケトルの行、N2＝関連記事の最後の行 とは別の場所）
@@ -88,8 +88,10 @@ def main():
     s = re.sub(r"\n?<!-- (下書きメモ|公開前に確認).*?-->\n?", "\n", s, flags=re.S)
     s = re.sub(r"\n{3,}", "\n\n", s).rstrip("\n") + "\n"
     s = s.replace("---\n\n**【PR】", "---\n**【PR】", 1)  # front matter 直後の空行を元どおり詰める
-    if s.count("<!--") != 1 or s.count(PRODUCTS) != 1:
-        sys.exit(f"止めた：残ったコメントが想定外（{s.count('<!--')}個。products の1個だけのはず）")
+    # 年末の言い回しの切替の目印（build.py の EXPIRE「nenmatsu-2026」＝12/31まで／1/1から）は残す（2026-12-11 19:30 ペンネ）
+    n_switch = len(re.findall(r"<!-- (?:ended:)?nenmatsu-2026[^>]*-->", s))
+    if s.count("<!--") - n_switch != 1 or s.count(PRODUCTS) != 1 or n_switch != 4:
+        sys.exit(f"止めた：残ったコメントが想定外（{s.count('<!--')}個。products の1個＋年末切替の目印4個のはず）")
     left = [w for w in MEMO_WORDS if w in s]
     if left:
         sys.exit(f"止めた：メモの文字が本文に残っている：{left}")

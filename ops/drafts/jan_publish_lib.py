@@ -31,7 +31,7 @@ FIRST, LAST = datetime.date(2027, 1, 1), datetime.date(2027, 1, 31)
 HOLD_WORDS = ("要判断", "TODO", "ToDo", "todo", "要確認", "FIXME", "XXX", "仮置き", "未確定", "【メモ】", "★")
 MEMO_WORDS = ("下書きメモ", "ペンネ", "カンサ", "content/posts", "ops/", "check_affiliate", "make_links", "products.json", "未登録", "出典一覧", "検算")
 NEED = ("【PR】", "おすすめの探し方（PR）", '<div id="pr-osusume"></div>', "AI（電脳アリス）が", "実機で測った記録ではありません")
-OLD_CHECKED = re.compile(r"2026年12月確認|2026-12-\d\d確認")
+OLD_CHECKED = re.compile(r"2026年1[12]月確認|2026-1[12]-\d\d確認")  # 11月も含める（窓用ヒーターの「2026-11-04確認」を見落とさない。注意の表示だけで止めない。2026-12-11 19:30 ペンネ）
 
 
 def jst_today():
