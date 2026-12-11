@@ -21,6 +21,7 @@ on:
     # クリスマス特集2026（xmas-2026）の終了 12/26 09:59 JST の直後（2026-11-22 10時深掘りで追加）
     - cron: "5 1 26 12 *"    # 12/26 10:05 JST
     - cron: "35 1 26 12 *"   # 12/26 10:35 JST（念のため）
+    - cron: "15 2-4 26 12 *"   # 12/26 11:15・12:15・13:15 JST（予備。2026-12-11 追加：LEDイルミ・プレゼント記事のタイトル切替もこの時刻）
     # 楽天スーパーSALE（supersale-2026-12）12/4 20:00〜12/11 01:59 JST の切替（2026-11-29 ビルド追加。BFと同じ型）
     - cron: "5 11 4 12 *"    # 12/4 20:05 JST（SS開始の直後）
     - cron: "35 11 4 12 *"   # 12/4 20:35 JST（念のため）
@@ -31,9 +32,10 @@ on:
     - cron: "5 17 10 12 *"   # 12/11 02:05 JST（SS終了の直後。UTCでは前日12/10）
     - cron: "35 17 10 12 *"  # 12/11 02:35 JST（念のため）
     - cron: "15 18-20 10 12 *"  # 12/11 03:15・04:15・05:15 JST（予備）
-    # 合間の案内（AFTER）の表示最終日 12/31 の翌日（2026-11-29 ビルド追加）
+    # 合間の案内（AFTER）の表示最終日 12/31 の翌日（2026-11-29 ビルド追加）。年末の言い回し（nenmatsu-2026、12/31 23:59まで）の切替も同じ時刻（2026-12-11 追加）
     - cron: "5 15 31 12 *"   # 2027-01-01 00:05 JST（UTCでは12/31）
     - cron: "35 15 31 12 *"  # 2027-01-01 00:35 JST（念のため）
+    - cron: "15 16-18 31 12 *"  # 2027-01-01 01:15・02:15・03:15 JST（予備。2026-12-11 追加）
   workflow_dispatch:
 
 # 同時に2つ走って push がぶつからないよう1本ずつ（待機中の回は新しい回に置き換わってよい：どの回も最新の main を作り直すため）
@@ -71,8 +73,8 @@ jobs:
             before=$(git rev-parse HEAD)
             python3 build.py
             # 既にあるOGP画像は戻す（このサーバーとAIの回でフォントの描き方が少し違い、毎回全画像が書き換わるため。11/18 初回の手動実行で発見）
-            # ただしBFメモ・スーパーSALEメモの画像だけは残す（開催中・終了でタイトルの「｜」より前が変わり、画像の文字も変える必要があるため。11/18 試しビルドで発見、SSは11/29追加、SS買いまわり計算は12/2 23時追加）
-            git checkout -q -- docs/og ':(exclude)docs/og/rakuten-blackfriday-memo.png' ':(exclude)docs/og/rakuten-supersale-fuyu-memo.png' ':(exclude)docs/og/rakuten-supersale-point-calculator.png'
+            # ただしBFメモ・スーパーSALEメモの画像だけは残す（開催中・終了でタイトルの「｜」より前が変わり、画像の文字も変える必要があるため。11/18 試しビルドで発見、SSは11/29追加、SS買いまわり計算は12/2 23時追加。LEDイルミ〔12/26〕・大掃除〔1/1〕は ended_title で画像の文字も変わるため12/11追加）
+            git checkout -q -- docs/og ':(exclude)docs/og/rakuten-blackfriday-memo.png' ':(exclude)docs/og/rakuten-supersale-fuyu-memo.png' ':(exclude)docs/og/rakuten-supersale-point-calculator.png' ':(exclude)docs/og/led-illumination-denkidai.png' ':(exclude)docs/og/oosouji-kaden-oteire-matome.png'
             git add -A docs
             if git diff --cached --quiet; then
               echo "変化なし。commit しません。"

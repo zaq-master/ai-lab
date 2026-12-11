@@ -65,7 +65,8 @@ def jst_today():
 
 # 期限つき文言の目印 → 表示する最終日（JST）。過ぎたら「目印コメント＋次の1段落」を次のビルドで自動的に出さない
 # （手作業の削除が遅れても、終わったセールの案内が残らないようにする保険。元の .md は消さない）
-EXPIRE = {"marathon-2026-11": "2026-11-11T01:59", "blackfriday-2026-11": "2026-11-25T01:59", "xmas-2026": "2026-12-26T09:59", "supersale-2026-12": "2026-12-11T01:59"}  # 公式の終了 11/11(水)01:59（11/8 13時深掘りで楽天公式と照合）／BF 11/25(水)01:59（11/16 03時監査で公式キャンペーンページと照合）／クリスマス特集2026 12/26(土)09:59（11/22 楽天公式 event.rakuten.co.jp/xmas/special/point/ と照合）
+EXPIRE = {"marathon-2026-11": "2026-11-11T01:59", "blackfriday-2026-11": "2026-11-25T01:59", "xmas-2026": "2026-12-26T09:59", "supersale-2026-12": "2026-12-11T01:59", "nenmatsu-2026": "2026-12-31"}  # 公式の終了 11/11(水)01:59（11/8 13時深掘りで楽天公式と照合）／BF 11/25(水)01:59（11/16 03時監査で公式キャンペーンページと照合）／クリスマス特集2026 12/26(土)09:59（11/22 楽天公式 event.rakuten.co.jp/xmas/special/point/ と照合）
+# nenmatsu-2026＝セールではなく「年末」の言い回しの期限（12/31いっぱい。日付だけ＝その日の終わりまで。時刻を書くと content_guard が「23:59」の直書きを誤検知するため）。1/1 0:00以降のビルドで「年末の〜」を外した表示に切り替える（2026-12-11 19時深掘り ペンネ。定時ビルド 1/1 00:05 JST あり）
 
 
 # 開始時刻（JST）。<!-- started:TAG --> の段落と front matter の started_* を「開始〜EXPIRE の期限」の間だけ使う（開催中の表示）
@@ -151,8 +152,9 @@ def ended_description(meta, today=None):
     """front matter の ended_description: TAG|文 … 期限が過ぎたら description（一覧カード・検索結果の説明）を差し替える。
     同じ形で ended_title（期限後のタイトル）、started_description／started_title（開催中だけ）も使える。URL（slug）は変わらない。"""
     for key in ("title", "description"):
-        for phase, hit in (("started", ongoing), ("ended", expired)):
-            v = meta.get(f"{phase}_{key}", "")
+        # ended_title_2／ended_description_2 … 2段目の切替（例：12/26 クリスマス後 → 1/1 年明け後）。後ろの段ほど優先（2026-12-11 追加）
+        for phase, hit, sfx in (("started", ongoing, ""), ("ended", expired, ""), ("ended", expired, "_2")):
+            v = meta.get(f"{phase}_{key}{sfx}", "")
             if "|" in v:
                 tag, text = v.split("|", 1)
                 if hit(tag.strip(), today):
