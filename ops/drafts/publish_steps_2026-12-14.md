@@ -20,7 +20,7 @@
    - サイトマップ・トップ・RSS に各1件、アイキャッチSVG（docs/posts/yutanpo-vs-denki-blanket.svg）・OGP画像（docs/og/yutanpo-vs-denki-blanket.png）あり
    - 文中リンク6本（neru-danbou-denkidai-calculator・denki-blanket-denkidai-1jikan・denki-kettle-vs-pot-denkidai・futon-kansouki-denkidai・smart-plug-guide・fuyu-denkidai-matome）の先あり
    - HTMLに 下書きメモ・ペンネ・カンサ・照合・ops/・content/posts が0件（「2026-11-24」は記事本文の確認日なので出てよい）
-7. 同時に内部リンク4か所（下）。**リンク追加だけなので `updated` は変えない**
+7. 同時に内部リンク4か所（下）＋**12/11 23:05追加のY5〜Y7（ケトル・暖房比較・冬の電気代まとめ。スクリプトに組み込み済み＝手で足す作業は不要）**。**リンク追加だけなので `updated` は変えない**
 8. 確認後 commit & push（push前に `git pull --rebase`）
 
 ## 最新の期待値（2026-12-02 11:06 再通し・記事40本＝SS買いまわり計算追加後）
@@ -28,7 +28,7 @@
 - 記事 **43本**／楽天ボタン **183**／公開 **46ページ**（上の表の41・171・44は古い）
 - content_guard OK（43記事）／mobile_check 46ページ×4画面 問題0／site_health 問題0／check_affiliate OK（未使用：cassette-konro・suihanki・takujo-ih＝12/23ご飯・12/28鍋で埋まる）
 - この記事：【PR】あり（2個目は関連記事欄のSS記事の題名）・AI作成1・実機レビューでない旨あり・表6・楽天ボタン3・#pr-osusume あり・公開日2026-12-14・メモ語0
-- サイトマップ・トップ・RSS に各1件、アイキャッチSVG・OGP画像あり、Y1〜Y4の4記事からリンクあり
+- サイトマップ・トップ・RSS に各1件、アイキャッチSVG・OGP画像あり、Y1〜Y7の7記事からリンクあり
 
 ## 2026-12-03 11:07 再通し（同じ手順・作業用コピー）
 - 12/8帰省 → 12/10年賀状 → この記事 を `--allow-early` で適用：記事 **43本**／楽天ボタン **183**／公開 **46ページ** ＝12/2の期待値と一致

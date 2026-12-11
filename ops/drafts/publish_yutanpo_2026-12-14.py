@@ -3,7 +3,7 @@
 手順書 ops/drafts/publish_steps_2026-12-14.md をそのままスクリプトにしたもの（12/2 イルミ・12/8 帰省と同じ作り。ご飯は日程入替で12/23）。
 使い方（リポジトリ直下で）：
   git pull --rebase
-  python3 ops/drafts/publish_yutanpo_2026-12-14.py    # 記事を移す＋内部リンク4か所（Y1〜Y4）
+  python3 ops/drafts/publish_yutanpo_2026-12-14.py    # 記事を移す＋内部リンク7か所（Y1〜Y7）
   python3 build.py && python3 ops/tests/content_guard.py && python3 ops/tests/mobile_check.py && python3 ops/check_affiliate.py && python3 ops/tests/site_health.py
   → 確認後 commit & push（push前に git pull --rebase）
 止まる条件（止まったら何も書きかえない）：
@@ -15,7 +15,7 @@
   - 差し込み位置の文が各記事で「ちょうど1行」でない・すでにリンク済み
 KEYWORDS の追加・make_links の実行は不要（3枠とも登録済み・リンク入り。11/24 確認）なので、make_links.py は書きかえない。
 リンク追加だけなので、各記事の `updated` は変えない。
-差し込み先は寝具・暖房系の4本だけ（ご飯・帰省・大掃除・鍋のスクリプトが触る記事とは重ならない）。
+差し込み先は寝具・暖房系の4本（Y1〜Y4）＋12/11 23:05追加のケトル・暖房比較・冬の電気代まとめ（Y5〜Y7）。Y5の位置の行はご飯（12/23）G2も使うが、どちらも行を変えず直後に足すだけ。
 """
 import datetime, json, pathlib, re, sys
 
@@ -45,6 +45,20 @@ EDITS = [
     ("futon-kansouki-denkidai.md",  # Y4 「電気毛布・部屋干しとの使い分け」の箇条に1行
      "- 一晩の暖房を並べて比べたいときは[寝るときの暖房 一晩の電気代くらべ（計算ツール）](neru-danbou-denkidai-calculator.html)へ",
      f"- 電気毛布と湯たんぽ（お湯・充電式）を、メーカー公表値で1晩いくらか比べた例は{L}にあります"),
+    # 12/11 23:05 追加（13:10深掘りの案B・案C。作業用コピーで12/14〜12/30の通しを再確認済み）
+    ("denki-kettle-vs-pot-denkidai.md",  # Y5 「## 関連記事」の湯たんぽ行の直後に1行（同じ行を gohan G2 も「直後に足す」位置に使うが、行は変えないので両立）
+     "- 湯たんぽのお湯を沸かす分も含めて一晩の暖房を比べるなら → [寝るときの暖房 一晩の電気代くらべ](neru-danbou-denkidai-calculator.html)",
+     f"- 湯たんぽ（お湯・充電式）と電気毛布を、メーカー公表値で1晩いくらか比べるなら → {L}"),
+    ("heater-denkidai-hikaku.md",  # Y6 関連リンクの「寝るときの暖房…」行の直後に1行
+     "- 寝るときの暖房（電気毛布・湯たんぽ・エアコンなど）を一晩で比べるなら → [寝るときの暖房 一晩の電気代くらべ](neru-danbou-denkidai-calculator.html)",
+     f"- 電気毛布と湯たんぽ（お湯・充電式）を実際の製品の数字で比べるなら → {L}"),
+]
+
+# (ファイル, 置き換える行（行全体が一致）, 置き換え後の行) ― 12/11 23:05 追加（案A：冬の電気代まとめの表の湯たんぽ行に「／」で2本並べる）
+REPLACES = [
+    ("fuyu-denkidai-matome.md",  # Y7
+     "| 湯たんぽ | お湯を沸かす分だけ | [寝るときの暖房 一晩の電気代くらべ](neru-danbou-denkidai-calculator.html) |",
+     f"| 湯たんぽ | お湯を沸かす分だけ | [寝るときの暖房 一晩の電気代くらべ](neru-danbou-denkidai-calculator.html)／{L} |"),
 ]
 
 
@@ -58,6 +72,15 @@ def insert_after(text, anchor, add):
     if len(idx) != 1:
         return None
     lines[idx[0] + 1:idx[0] + 1] = add.split("\n")
+    return "\n".join(lines)
+
+
+def replace_line(text, old, new):
+    lines = text.split("\n")
+    idx = [i for i, x in enumerate(lines) if x == old]
+    if len(idx) != 1:
+        return None
+    lines[idx[0]] = new
     return "\n".join(lines)
 
 
@@ -88,7 +111,7 @@ def main():
     for k in PRODUCT_KEYS:
         if not re.search(rf'^\s*"{re.escape(k)}"\s*:', kw, flags=re.M) or "af.moshimo.com" not in (prods.get(k) or {}).get("html", ""):
             sys.exit(f"止めた：商品枠 {k} が KEYWORDS か products.json に無い（またはリンク空）。python3 ops/make_links.py を確認")
-    # 内部リンク4か所（先に全部確かめてから書く）
+    # 内部リンク7か所（先に全部確かめてから書く）
     new = {}
     for f, anchor, add in EDITS:
         t = (P / f).read_text(encoding="utf-8")
@@ -97,6 +120,14 @@ def main():
         r = insert_after(t, anchor, add)
         if r is None:
             sys.exit(f"止めた：{f} の位置の行が1か所ではない")
+        new[f] = r
+    for f, old, rep in REPLACES:
+        t = new.get(f) or (P / f).read_text(encoding="utf-8")
+        if SLUG in t:
+            sys.exit(f"止めた：{f} はもうこの記事にリンク済み")
+        r = replace_line(t, old, rep)
+        if r is None:
+            sys.exit(f"止めた：{f} の置き換える行が1か所ではない")
         new[f] = r
     # 書き込み（途中で失敗したら元に戻して止まる＝中途半端な状態を残さない。リンク→記事本体の順）
     orig = {f: (P / f).read_text(encoding="utf-8") for f in new}
@@ -109,7 +140,7 @@ def main():
             (P / f).write_text(t, encoding="utf-8")
         DST.unlink(missing_ok=True)
         sys.exit(f"止めた：書き込み中にエラー（元に戻しました）：{e}")
-    print(f"OK：記事1本（{SLUG}.md）＋内部リンク4か所（Y1〜Y4）。下書き（ops/drafts）は残しています")
+    print(f"OK：記事1本（{SLUG}.md）＋内部リンク7か所（Y1〜Y7）。下書き（ops/drafts）は残しています")
 
 
 if __name__ == "__main__":
