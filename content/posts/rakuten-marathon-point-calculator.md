@@ -143,12 +143,15 @@ calc();
 ポイントより大事なのは「買ったあとの電気代」です。暖房器具や加湿器を候補に入れているなら、先に次のページで確認しておくと後悔しにくくなります。
 
 - [お買い物マラソンで冬家電を買う前の「電気代で選ぶ」チェックリスト](rakuten-marathon-fuyu-kaden-list.html)：店舗数の考え方・電気代の目安・買う前に見る3点（2026年11月回）
+- [楽天ブラックフライデーの買い物メモ【PR】](rakuten-blackfriday-memo.html)：次のセールまでの待ち方と、買う前に決めておくこと（2026年11月回。選び方は次のセールでも使えます）
 - [冬の電気代まとめ（セール前チェックリストつき）](fuyu-denkidai-matome.html)：W数の確認→月の電気代→加湿量→置き場所の4ステップ
 - [家電の電気代計算ツール](denkidai-calculator.html)：消費電力（W）と時間から1ヶ月・ひと冬の目安
 - [暖房器具の電気代 比較ツール](heater-denkidai-hikaku.html)：エアコン・セラミックヒーター・こたつなどの差額
 - [エアコン暖房の電気代 計算ツール](aircon-danbou-denkidai-calculator.html)：エアコンの暖房の消費電力（W）から1日・ひと冬の目安
 - [電気毛布・ひざ掛けヒーター・こたつの電気代](denki-moufu-kotatsu-denkidai-telework.html)
 - [部屋の加湿量 計算ツール](kashitsu-ryo-calculator.html)
+
+楽天スーパーSALEの買いまわりを数えるなら、その回の条件で作った[楽天スーパーSALE 買いまわり計算（非公式）](rakuten-supersale-point-calculator.html)（2026年12月回の条件）もあります。
 
 冬家電の候補は、楽天市場の検索結果から選べます（価格・仕様は販売ページで確認してください）。
 
