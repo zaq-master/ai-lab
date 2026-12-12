@@ -162,7 +162,7 @@ python3 build.py && python3 ops/tests/content_guard.py && python3 ops/tests/mobi
 ### スクリプト
 | 記事 | スクリプト | 商品枠（KEYWORDS のキーワード） | 逆リンク（相手の記事に1か所） |
 |---|---|---|---|
-| 水槽ヒーター | `ops/drafts/publish_suisou-heater-denkidai_feb.py` | suisou-heater「水槽用ヒーター オートヒーター」（**スクリプトが追加**） | 冬の電気代まとめ（fuyu-denkidai-matome）：悩み別早見表の「クリスマスのイルミネーションの電気代を知りたい」の行の直後に表の1行「熱帯魚・メダカの水槽ヒーターの電気代を知りたい」 |
+| 水槽ヒーター | `ops/drafts/publish_suisou-heater-denkidai_feb.py` | suisou-heater「水槽用ヒーター オートヒーター」（**スクリプトが追加**） | 冬の電気代まとめ（fuyu-denkidai-matome）：悩み別早見表の「冬のイルミネーションの電気代を知りたい」の行（12/12 目印更新）の直後に表の1行「熱帯魚・メダカの水槽ヒーターの電気代を知りたい」 |
 | フットバス | `ops/drafts/publish_footbath-denkidai_feb.py` | foot-bath「フットバス 足湯 保温」（**スクリプトが追加**。既存の foot-warmer＝足温器 とは別枠） | 足元暖房（foot-heater-electricity-cost）：「## 器具タイプ別の考え方」の最後の段落「足元だけでなく下半身全体を温めたい人は…」の直後に空行＋1段落 |
 
 - 共通部分は同じ `ops/drafts/feb_publish_lib.py`（変えていない）。inline・cond は使わない（下書きに条件つきの文が無い）

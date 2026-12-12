@@ -35,6 +35,7 @@ python3 build.py && git add -A && git commit -m "HH:MM 制作：<タイトル>" 
 ```
 - 公開前チェック（commitの前、build.py の後）：`python3 ops/tests/mobile_check.py`（スマホ・PC・ダークモードの表示崩れ。終了コード1なら直してから公開）
 - 公開前チェック（同じタイミング）：`python3 ops/tests/content_guard.py`（目印の外に書いたセール期限・電気代の単価前提の書き忘れ。終了コード1なら直してから公開。2026-11-20追加）
+- 既存記事の文（リンク文字・表の行）を書き換える回は、書き換える前に `grep -lnF "<直す前の文>" ops/drafts/publish_*.py ops/drafts/publish_steps_*.md` を実行。ヒットしたら公開待ちスクリプトの「目印の行」も同じ文に直す（直さないと公開が止まるか、逆リンクが知らせなしに0になる。2026-12-12 追加：12/21分と2月の水槽ヒーター分で発生）。書き換えた後は `python3 ops/audit/marker_check.py` を実行し、「見つからない」が0件か確認（終了コード1なら直す）
 アイキャッチ・関連記事・sitemapは build.py が自動生成する。push後1〜2分で公開。
 
 ## 4. 記録
