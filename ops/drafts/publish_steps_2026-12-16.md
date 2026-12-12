@@ -1,5 +1,7 @@
 # 12/16（水）11:00 寒さでスマホの電池が減る記事 公開手順（2026-11-25 03:00 ペンネ 試しで通し確認済み）
 
+> 2026-12-12 11:05 制作回：最新main（10:10深掘りのリンク追加後）のコピーで 12/14湯たんぽ→この記事 の順に --allow-early で通し合格（44記事・content_guard OK・check_affiliate OK・site_health 公開47ページ問題0）。下書きは読み直して修正なし。mobile_check はこの通しでは未実行
+
 **1コマンドで公開：** `git pull --rebase` → `python3 ops/drafts/publish_samusa_2026-12-16.py` → 下の6のチェック → commit & push
 
 1. `git pull --rebase`
