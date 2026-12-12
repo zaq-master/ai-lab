@@ -20,6 +20,33 @@ TPL = (ROOT / "templates" / "base.html").read_text(encoding="utf-8")
 PRODUCTS = json.loads((ROOT / "content" / "products.json").read_text(encoding="utf-8"))
 
 
+# Google Search Console の所有確認（ops/site_verification.json。空なら出力は何も変わらない）
+# meta_content：HTMLタグの content 値（タグ1行まるごと貼っても content だけ取り出す）→ 全ページの <head> に入る
+# html_file：確認ファイル名 google〜.html → docs/ 直下に Google 既定の1行で出す。手順：ops/drafts/search_console_token_steps.md
+def site_verification():
+    f = ROOT / "ops" / "site_verification.json"
+    try:
+        v = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    except ValueError:
+        print(f"警告: {f.name} が読めないため所有確認は入れません")
+        return "", ""
+    meta = str(v.get("meta_content", "")).strip()
+    m = re.search(r'content\s*=\s*["\']([^"\']*)["\']', meta)
+    if m:
+        meta = m.group(1).strip()
+    name = str(v.get("html_file", "")).strip()
+    if meta and not re.fullmatch(r"[A-Za-z0-9_-]{10,128}", meta):
+        print(f"警告: meta_content の形式が不正なため入れません: {meta[:80]!r}")
+        meta = ""
+    if name and not re.fullmatch(r"google[A-Za-z0-9_-]{1,64}\.html", name):
+        print(f"警告: html_file の形式が不正なため出しません（google〜.html の形のみ）: {name[:80]!r}")
+        name = ""
+    return meta, name
+
+
+GSV_META, GSV_FILE = site_verification()
+
+
 def product_box(m):
     """<!-- products: key1,key2 --> を商品枠に置換。リンク未設定(html空)の枠は出さない。"""
     items = [PRODUCTS.get(k.strip(), {}) for k in m.group(1).split(",")]
@@ -276,6 +303,8 @@ def page(title, desc, body, path, prefix, ogtype="website", image="", jsonld=Non
         "{{year}}": str(jst_today().year),
     }.items():
         out = out.replace(k, v)
+    if GSV_META:
+        out = out.replace("</head>", f'<meta name="google-site-verification" content="{GSV_META}">\n</head>', 1)
     f = OUT / path
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(out, encoding="utf-8")
@@ -611,6 +640,9 @@ def main():
     key = CFG.get("indexnow_key", "").strip()
     if re.fullmatch(r"[A-Za-z0-9-]{8,128}", key):
         (OUT / f"{key}.txt").write_text(key, encoding="utf-8")
+    # Search Console の確認ファイル（中身は Google 既定の1行。一度置いたら消さない＝消すと確認が外れる）
+    if GSV_FILE:
+        (OUT / GSV_FILE).write_text(f"google-site-verification: {GSV_FILE}", encoding="utf-8")
     rss_feed(posts)
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {CFG['base_url']}/sitemap.xml\n")
     (OUT / "sitemap.xml").write_text(

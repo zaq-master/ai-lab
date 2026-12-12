@@ -38,6 +38,23 @@
     （AIが読めなかった時は
     スマホ通知でお知らせします）
 
+### いちばん簡単なやり方（2026-12-12 追記）
+1. 7の画面の長い1行を「コピー」
+   （`<meta name="google-site-verification" …>` の行。
+   1行まるごとでOK。公開されて平気な文字です）
+2. Slack（どのチャンネルでも可）か
+   Claudeの会話に貼って送るだけ
+3. AIがサイトに入れて公開し、
+   「置きました」と知らせます
+4. りょうがさんは手順Cへ
+   （「確認」を押す → サイトマップ欄に
+   `sitemap.xml` と入れて「送信」）
+
+※サイトマップ（記事の一覧表）は
+手で送る必要があります。
+サイトの住所が `/ai-lab/` の下にあるため、
+Googleが一覧の場所を自分で見つけられません。
+
 ### 手順B（閉じた・PCが使えない時）
 0. 7の画面に戻る道順
    ・Search Console を開く
@@ -106,6 +123,9 @@ AIが「置きました」と通知します。
 **確認前のプロパティへ戻る道順（公式で確認できた範囲）**：answer/9008080 に「choose an unverified property from your property selector」（プロパティ選択の一覧から未確認のプロパティを選ぶ）、確認方法を足すときは「Settings page for the property and click Ownership verification」（設定 → 所有権の確認）とある。戻ったときに同じタグ（トークン）が出るかは公式に記載がなく**未確認** → オーナーには「出た文字を送り直して」と案内し、AIは base.html の古いタグを新しいものに差し替える（両方残しても害はない見込みだが未確認）。日本語画面での表記（「未確認」の印など）も**未確認**。
 
 ### 3. 受け取った後のAI作業
+**2026-12-12 更新：受け口を作った**：`ops/site_verification.json` の `meta_content` にタグ1行（または content の値）、予備のファイル方式なら `html_file` にファイル名を入れて `python3 build.py` するだけで、全ページ（記事・トップ・about）の `<head>` にタグが入る／`docs/` 直下に確認ファイルが出る。base.html の手編集は不要。手順は ops/drafts/search_console_token_steps.md。下の base.html の説明は旧案。
+- robots.txt の `Sitemap:` 行は `/ai-lab/robots.txt` にあり、Googleが読むのはドメイン直下だけなので**届いていない**（ops/audit/2026-12-12_1310_index_tech.md #9）→ 下の「サイトマップ」の「robots.txt に記載済みなので経路はある」は誤り。**送信はオーナーの手作業が必須**。
+
 **タグ方式（第一候補）**
 - 足す場所：`templates/base.html` の 4〜5行目（`<meta charset="utf-8">`・`<meta name="viewport" …>`）の直後。build.py は 19行目 `TPL = (ROOT / "templates" / "base.html")` でこれを読み、`page()`（225行目）が `docs/index.html` を含む全ページを書き出すので、ホームの `<head>` に入る。**build.py 自体は変更不要**。
 - 手順：タグ1行を追加 → `python3 build.py` → `grep -c google-site-verification docs/index.html` が1以上 → `git pull --rebase` → commit → push → GitHub Pages 反映を確認（この環境は zaq-master.github.io に 403 のため、公開ページの確認は PC回の内蔵ブラウザで `view-source` か `find`）→ スマホ通知と ops/OWNER_STATUS.md に「手順Cをお願いします」。
