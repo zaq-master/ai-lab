@@ -12,9 +12,11 @@
   商品枠 kateiyou-mishin「家庭用ミシン 入園グッズ」（KEYWORDS に無いのでこのスクリプトが1行足す。products.json に枠を足して make_links を実行）、
   条件つきの1行（相手の記事が content/posts にあるときだけ関連記事に1行。無ければ何も残さない）：
     一人暮らしの家電（hitorigurashi-kaden-denkidai、2月公開予定）・布団圧縮袋（futon-asshuku-bukuro-denkidai、2/16以降公開予定）
-  逆リンク1か所（リンク追加だけなので相手の記事の updated は変えない。位置の行が無ければ飛ばして手で足す文を表示）：
+  逆リンク2か所（リンク追加だけなので相手の記事の updated は変えない。位置の行が無ければ飛ばして手で足す文を表示）：
     電気代計算ツール（denkidai-calculator）のよくある質問「USB式の小さな電飾のように…にまとめています。」の直後に空行＋1段落
       （ご飯・冷蔵庫・鍋・便座のスクリプトが触る行とは別の行）
+    布団圧縮袋の記事（futon-asshuku-bukuro-denkidai）の関連記事「- [電気代計算ツール]…」の直後に1行（2026-12-12 追加。まだ公開されていなければ飛ばす。
+      布団圧縮袋が後から出るときは、布団圧縮袋のスクリプトがミシン側にも1行足すので手で足す必要はない）
 止まる条件は ops/drafts/jan_publish_lib.py の先頭と手順書 ops/drafts/publish_steps_2027-02_feb3.md。
 """
 import datetime, pathlib, sys
@@ -41,6 +43,10 @@ CFG = dict(
          "USB式の小さな電飾のように「5V ◯A」としか書かれていない製品は、5×電流（A）がW数の目安です。イルミネーションを点灯時間・日数別に計算した例は[LEDイルミネーション・ツリーライトの電気代は？](led-illumination-denkidai.html)にまとめています。",
          "after",
          f"\n入園・入学グッズの手作りなどで使うミシンの電気代を、メーカー公表のW数と時間別に計算した例は{LINK}にまとめています。"),
+        ("futon-asshuku-bukuro-denkidai.md",  # 2026-12-12 追加：布団圧縮袋が先に出ていたら、その関連記事の「電気代計算ツール」の行の直後に1行＝相互リンク（無ければ飛ばす）
+         "- [電気代計算ツール](denkidai-calculator.html)",
+         "after",
+         f"- {LINK}"),
     ],
 )
 

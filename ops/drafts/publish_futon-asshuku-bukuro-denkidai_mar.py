@@ -11,12 +11,15 @@
 やること：下書き ops/drafts/article_futon-asshuku-bukuro-denkidai_draft.md → content/posts/futon-asshuku-bukuro-denkidai.md（先頭・末尾のメモを消し、date を公開日に）、
   商品枠 asshuku-bukuro「布団圧縮袋 掃除機」（KEYWORDS に無いのでこのスクリプトが1行足す。products.json に枠を足して make_links を実行）、
   条件つきの1行（相手の記事が content/posts にあるときだけ関連記事に1行。無ければ何も残さない）：
-    一人暮らしの家電（hitorigurashi-kaden-denkidai、2月公開予定）・布団クリーナー（futon-cleaner-denkidai、2月公開予定）
-  逆リンク2か所（リンク追加だけなので相手の記事の updated は変えない。位置の行が無ければ飛ばして手で足す文を表示）：
+    一人暮らしの家電（hitorigurashi-kaden-denkidai、2月公開予定）・布団クリーナー（futon-cleaner-denkidai、2月公開予定）・
+    ミシン（mishin-denkidai、2/9〜16頃公開予定。2026-12-12 追加＝相互リンク。ミシン側のスクリプトにも布団圧縮袋の条件つき1行がある）
+  逆リンク3か所（リンク追加だけなので相手の記事の updated は変えない。位置の行が無ければ飛ばして手で足す文を表示）：
     ロボット掃除機の記事（robot-cleaner-denkidai）のまとめの最後の段落「冬の暖房・加湿・電気代の記事とツールは…」の直後に空行＋1段落
       （一人暮らしのスクリプトが触る「1ヶ月100円前後の差…」の行、11/30 大掃除スクリプトが触った行とは別の行）
     一人暮らしの家電の記事（hitorigurashi-kaden-denkidai）の関連記事「- [ロボット掃除機の電気代はいくら？]…」の直後に1行
       （まだ公開されていなければ飛ばす。そのときは公開後に手で足す）
+    ミシンの記事（mishin-denkidai）の関連記事「- [スマートプラグの選び方]…」の直後に1行（2026-12-12 追加。まだ公開されていなければ飛ばす。
+      ミシンが後から出るときは、ミシン側のスクリプトの条件つき1行で布団圧縮袋へのリンクが入るので手で足す必要はない）
 止まる条件は ops/drafts/jan_publish_lib.py の先頭と手順書 ops/drafts/publish_steps_2027-02_feb3.md。
 """
 import datetime, pathlib, sys
@@ -37,6 +40,8 @@ CFG = dict(
          "- [一人暮らしの家電、電気代は1か月いくら？](hitorigurashi-kaden-denkidai.html)"),
         ("futon-cleaner-denkidai", None, None,
          "- [布団クリーナーの電気代は1回いくら？](futon-cleaner-denkidai.html)"),
+        ("mishin-denkidai", None, None,
+         "- [ミシンの電気代は1時間いくら？](mishin-denkidai.html)"),
     ],
     edits=[
         ("robot-cleaner-denkidai.md",
@@ -45,6 +50,10 @@ CFG = dict(
          f"\n引っ越しや衣替えで、布団圧縮袋を手持ちの掃除機で吸うときの電気代は{LINK}で計算しています。"),
         ("hitorigurashi-kaden-denkidai.md",
          "- [ロボット掃除機の電気代はいくら？](robot-cleaner-denkidai.html)",
+         "after",
+         f"- {LINK}"),
+        ("mishin-denkidai.md",  # 2026-12-12 追加：ミシンが先に出ていたら、ミシン側の関連記事の最後（スマートプラグの行）の直後に1行＝相互リンク
+         "- [スマートプラグの選び方](smart-plug-guide.html)",
          "after",
          f"- {LINK}"),
     ],
