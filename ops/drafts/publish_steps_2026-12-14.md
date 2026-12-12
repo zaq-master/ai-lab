@@ -1,5 +1,22 @@
 # 12/14（月）11:00 電気毛布と湯たんぽ（お湯・充電式）1晩いくら？ 公開手順（2026-11-25 03:00 ペンネ 試しで通し確認済み）
 
+## ★ 12/14 11:00の回への引き継ぎ（2026-12-12 23:05 最新main 3201cd2 で再通し）
+**結果**：作業用コピーで `python3 ops/drafts/publish_yutanpo_2026-12-14.py --allow-early` → 「OK：記事1本＋内部リンク7か所（Y1〜Y7）」
+- build OK／content_guard OK（**43記事**）／mobile_check **46ページ**×4画面 問題0／site_health 公開46ページ 問題0／check_affiliate OK（**183ボタン**、未使用 cassette-konro・suihanki・takujo-ih＝12/23・12/28で埋まる）
+- 記事を指すリンク元7記事・サイトマップ1件・【PR】と電脳アリス表記あり。2回目の実行は「二重実行」で止まり何も書きかえない（確認済み）
+- 変わるのは content/posts の新記事1本＋既存7記事（9行追加・1行変更）と docs/ の再生成分
+
+**当日の手順（これだけ）**
+1. `git checkout main && git pull --rebase`
+2. `python3 ops/drafts/publish_yutanpo_2026-12-14.py`（12/14当日なので `--allow-early` は付けない）
+3. `python3 build.py` → 上の4つのチェック。数字が **43本・183個・46ページ・問題0** ならOK（12/13中に他の記事が増えていれば、その分だけずれてよい。問題0が条件）
+4. `git add -A && git commit` → `git pull --rebase` → `git push`。公開後 https://zaq-master.github.io/ai-lab/posts/yutanpo-vs-denki-blanket.html が開くことを確認（数分かかる）
+
+**失敗したとき**
+- スクリプトが「止めた：…」→ 何も書きかわっていない。理由の行を読んでログに書き、手で直さず次へ（差し込み位置ずれなら下の「止まる条件」参照）
+- チェックで問題が出た（push前）→ `git checkout -- . && git clean -fd content docs` で元に戻し、ログとSlackに状況を書く
+- push後に不具合 → `git revert HEAD` → build → push で公開前に戻す
+
 **1コマンド版**：`python3 ops/drafts/publish_yutanpo_2026-12-14.py`（下の2〜4・7をそのまま実行。12/2イルミ・12/8帰省と同じ作り）
 
 1. `git pull --rebase`
