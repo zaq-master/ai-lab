@@ -85,3 +85,10 @@ category: 季節家電
 - 1杯を**約3〜4時間以上**置くなら、冷凍→レンジのほうが安い計算
 
 お湯を沸かす家電でも同じように「時間でかかるか、回数でかかるか」で差が出ます。[電気ケトルと電気ポットの電気代比較](denki-kettle-vs-pot-denkidai.html) もあわせてどうぞ。冬の家電全体の電気代は [冬の電気代まとめ](fuyu-denkidai-matome.html) にまとめています。
+
+### 出典（2026年11月23日確認）
+
+- [パナソニック 炊飯器 SR-A110D 仕様](https://panasonic.jp/suihan/products/SR-A110D/spec.html)
+- [シャープ 炊飯器 KS-HF10B 仕様](https://jp.sharp/ricecooker/products/kshf10b/spec/)
+- [パナソニック 電子レンジ NE-FL1C 仕様](https://panasonic.jp/range/products/NE-FL1C/spec.html)
+- [日立 MRO-S8E レシピ（冷凍ごはんのあたため）](https://kadenfan.hitachi.co.jp/range/recipe/mro-s8e/s/A004.html)
