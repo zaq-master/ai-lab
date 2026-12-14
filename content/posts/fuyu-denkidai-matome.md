@@ -132,7 +132,7 @@ category: 季節家電
 | 対策 | 電気を使う？ | 詳しいページ |
 |---|---|---|
 | 窓の断熱シート・すき間テープ・厚手のカーテン | 使わない | [窓の断熱シートは賃貸でも使える？](mado-danetsu-sheet-chintai-ketsuro.html)／[結露対策の「窓の冷え対策（工事なし）」の節](telework-ketsuro-taisaku-roten.html) |
-| 湯たんぽ | お湯を沸かす分だけ | [寝るときの暖房 一晩の電気代くらべ](neru-danbou-denkidai-calculator.html) |
+| 湯たんぽ | お湯を沸かす分だけ | [寝るときの暖房 一晩の電気代くらべ](neru-danbou-denkidai-calculator.html)／[電気毛布と湯たんぽ（お湯・充電式）1晩いくら？](yutanpo-vs-denki-blanket.html) |
 | 電熱ベスト＋モバイルバッテリー | バッテリーを充電する分だけ | [電熱ベストは何時間もつ？](dennetsu-vest-battery-jikan-denkidai.html)／[モバイルバッテリーで何時間もつ？計算ツール](mobile-battery-jikan-calculator.html) |
 
 - **窓まわり**：[在宅ワーク部屋の結露対策](telework-ketsuro-taisaku-roten.html)の「窓の冷え対策：賃貸でもできる『工事なし』の方法」で、断熱シート・すき間テープ・床まで届くカーテンのねらいと、賃貸で貼るときの確認ポイント（対応ガラス・はがし跡）を比べています。貼れないガラスの見分け方と原状回復の考え方は[窓の断熱シートは賃貸でも使える？](mado-danetsu-sheet-chintai-ketsuro.html)にまとめました。

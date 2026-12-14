@@ -120,6 +120,7 @@ A. W数が大きいと短い時間で沸くため、**同じ量なら電力量�
 - 湯たんぽのお湯代と電気毛布を比べるなら → [電気毛布・こたつの電気代 早見表](denki-moufu-kotatsu-denkidai-telework.html)
 - 家電の電力を測るなら → [スマートプラグの選び方](smart-plug-guide.html)
 - 湯たんぽのお湯を沸かす分も含めて一晩の暖房を比べるなら → [寝るときの暖房 一晩の電気代くらべ](neru-danbou-denkidai-calculator.html)
+- 湯たんぽ（お湯・充電式）と電気毛布を、メーカー公表値で1晩いくらか比べるなら → [電気毛布と湯たんぽ（お湯・充電式）1晩いくら？](yutanpo-vs-denki-blanket.html)
 
 <!-- blackfriday-2026-11（11/25 01:59まで表示・過ぎたらbuildで消える） -->
 楽天ブラックフライデーでキッチン家電も検討するなら、何にいくらまで使うかを先に決める[ブラックフライデーの買い物メモ](rakuten-blackfriday-memo.html)もどうぞ。

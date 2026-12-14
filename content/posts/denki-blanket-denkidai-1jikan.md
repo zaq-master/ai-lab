@@ -111,6 +111,7 @@ category: 季節家電
 - こたつ・電気毛布との比較や、W数ごとの早見表（10W〜500W）は[電気毛布・着る毛布・こたつの電気代](denki-moufu-kotatsu-denkidai-telework.html)にまとめています
 - エアコンの電気代は[エアコン暖房の電気代 計算ツール](aircon-danbou-denkidai-calculator.html)、複数の器具を並べたいときは[暖房器具の電気代 比較ツール](heater-denkidai-hikaku.html)が便利です
 - 寝る前に布団だけ温めたいなら、[布団乾燥機の電気代（あたため・乾燥・ダニ対策モード別）](futon-kansouki-denkidai.html)も参考にしてください
+- 寝るときの電気毛布を、湯たんぽ（お湯・充電式）と1晩の電気代で比べるなら → [電気毛布と湯たんぽ（お湯・充電式）1晩いくら？](yutanpo-vs-denki-blanket.html)
 
 ## 安全面の注意
 - 同じ場所が長時間肌に触れると**低温やけど**の原因になることがあります。使い方・設定は取扱説明書に従ってください
