@@ -128,7 +128,7 @@ A. 主に「単価」「運転時間」「W数（モード）」の前提の違�
 ## まとめ
 靴乾燥機の電気代は「W数×タイマー時間」で決まり、215Wで60分なら1回約6.7円、100Wで3時間なら約9.3円（31円/kWh、上限寄りの目安）。雨・雪の日だけ月10回使っても、この記事の例では月 約33〜133円です。手元の機種は、本体のW数とタイマーの時間をW数別の表に当てはめてみてください。
 
-出典（2026-12-09確認）：[アイリスオーヤマ くつ乾燥機 SD-C1](https://www.irisohyama.co.jp/kararie/shoes/product/)／[アイリスオーヤマ 脱臭くつ乾燥機 KSD-C2 取扱説明書](https://www.irisohyama.co.jp/products/manual/pdf/274499.pdf)／[アイリスオーヤマ 脱臭くつ乾燥機 SDO-C1 取扱説明書](https://www.irisohyama.co.jp/products/manual/pdf/273151.pdf)／[サンコー 片手に収まる温風式靴乾燥機（SMWASHSIV）](https://www.thanko.jp/view/item/000000004113)／[サンコー SMWASHSIV 取扱説明書](https://data.thanko.jp/download/manual/smwashsiv_man_web_01.pdf)
+出典（2026-12-09確認）：[アイリスオーヤマ くつ乾燥機 SD-C1](https://www.irisohyama.co.jp/kararie/shoes/product/)・[SD-C1 取扱説明書](https://www.irisohyama.co.jp/products/manual/pdf/273136.pdf)／[アイリスオーヤマ 脱臭くつ乾燥機 KSD-C2 取扱説明書](https://www.irisohyama.co.jp/products/manual/pdf/274499.pdf)／[アイリスオーヤマ 脱臭くつ乾燥機 SDO-C1 取扱説明書](https://www.irisohyama.co.jp/products/manual/pdf/273151.pdf)／[サンコー 片手に収まる温風式靴乾燥機（SMWASHSIV）](https://www.thanko.jp/view/item/000000004113)／[サンコー SMWASHSIV 取扱説明書](https://data.thanko.jp/download/manual/smwashsiv_man_web_01.pdf)
 
 ## 関連記事
 - [布団乾燥機の電気代は1回いくら？](futon-kansouki-denkidai.html)
