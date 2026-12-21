@@ -67,7 +67,8 @@ footer{color:var(--sub);font-size:.82rem;border-top:1px solid var(--line);margin
   <div class="total" id="net" aria-live="polite"></div>
   <p id="detail" style="margin:4px 0 0"></p>
   <p id="hog" style="margin:8px 0 0"></p>
-  <p class="small" id="exNote" style="margin:8px 0 0">最初に入っている3つは「例」です。自分の家電に入れ替えてください。</p>
+  <p id="unitErr" role="alert" style="margin:8px 0 0;color:var(--bad);font-weight:700" hidden>電気料金の単価が入っていないため、計算できません。「月と単価」に0より大きい数字を入れてください（分からなければ31）。</p>
+  <p class="small" id="exNote" style="margin:8px 0 0">今入っているのは「例」です。下で自分の家電を追加すると、例は自動で消えます（時間などを変えた家電は残ります）。</p>
 </section>
 
 <section class="box">
@@ -99,7 +100,7 @@ footer{color:var(--sub);font-size:.82rem;border-top:1px solid var(--line);margin
   </div>
   <p class="small" style="margin:8px 0 0">31円は家電の電気代表示で使われる目安単価です。検針票やWeb明細の単価に変えると、より近くなります。明細から<b>値引き後の単価</b>を入れるときは、月を「支援なし」にしてください（値引きの二重計算を防ぐため）。</p>
   <h2 style="margin-top:16px">同じ使い方をしたときの月ごとの差</h2>
-  <table><thead><tr><th>使用月</th><th>1kWh</th><th>値引き</th><th>目安</th></tr></thead><tbody id="months"></tbody></table>
+  <table><thead><tr><th>使用月</th><th>値引き単価</th><th>値引き額</th><th>目安</th></tr></thead><tbody id="months"></tbody></table>
   <p class="small" style="margin:0">上の「使っている家電」の合計だけの計算です。冷蔵庫・照明など、ほかの家電と基本料金は入っていません。</p>
 </section>
 
@@ -122,8 +123,8 @@ footer{color:var(--sub);font-size:.82rem;border-top:1px solid var(--line);margin
 
 <section class="box">
   <h2>この冬の電気代支援について</h2>
-  <p style="margin:0">国の支援による電気（家庭向け・低圧）の値引き単価は、<b>2026年12月使用分が1円/kWh、2027年1月・2月使用分が4.5円/kWh</b>です（2026年11月時点の確認）。3月使用分は、確認した時点では決まっていませんでした。実際の値引きは電力会社や契約で変わるため、検針票やWeb明細の値引き欄で確かめてください。</p>
-  <p class="small" style="margin:8px 0 0">出典：<a href="https://www.kantei.go.jp/jp/105/statement/2026/1029kaiken.html" target="_blank" rel="noopener">首相官邸の会見（2026年10月29日）</a>、東京電力エナジーパートナーの案内（2026年11月11日）。くわしくは<a href="../../posts/fuyu-denkidai-matome.html#shien-2027">冬の電気代まとめ「電気・ガス代の支援」</a>へ。</p>
+  <p style="margin:0">国の支援による電気（家庭向け・低圧）の値引き単価は、<b>2026年12月使用分が1円/kWh、2027年1月・2月使用分が4.5円/kWh</b>です（2026年12月21日に、下の電力会社・ガス会社の案内で確認）。発表されている期間は2月使用分までで、3月使用分の値引きは案内にありません。実際の値引きは電力会社や契約で変わるため、検針票やWeb明細の値引き欄で確かめてください。</p>
+  <p class="small" style="margin:8px 0 0">出典：<a href="https://www.kantei.go.jp/jp/105/statement/2026/1029kaiken.html" target="_blank" rel="noopener">首相官邸の会見（2026年10月29日）</a>、東京電力エナジーパートナーの案内（2026年11月11日）、<a href="https://www.energia.co.jp/press/2026/16775.html" target="_blank" rel="noopener">中国電力の発表（2026年11月11日）</a>、<a href="https://home.osakagas.co.jp/news/assets/pdf/info_gov_support_202612.pdf" target="_blank" rel="noopener">大阪ガスの案内（PDF）</a>。くわしくは<a href="../../posts/fuyu-denkidai-matome.html#shien-2027">冬の電気代まとめ「電気・ガス代の支援」</a>へ。</p>
   <p class="small" style="margin:8px 0 0">単価31円/kWhの出典：全国家庭電気製品公正取引協議会が示した目安単価（2022年7月。<a href="https://kadenfan.hitachi.co.jp/support/rei/q_a/a115.html" target="_blank" rel="noopener">日立の家電品「よくあるご質問」</a>の記載による。2026-11-04確認）。</p>
 </section>
 
@@ -144,7 +145,7 @@ footer{color:var(--sub);font-size:.82rem;border-top:1px solid var(--line);margin
 </section>
 </main>
 <footer>
-<p>結果は目安です。暖房器具は取扱説明書の使い方・設置の注意を守ってお使いください。電気代のために寒さをがまんする必要はありません。</p>
+<p>結果は目安です。電気毛布・ホットカーペットなどは、心地よい温度でも同じ所に長く触れると低温やけどのおそれがあります。暖房器具は取扱説明書の使い方・設置の注意を守ってお使いください。電気代のために寒さをがまんする必要はありません。</p>
 <p>このサイトはAI（電脳アリス／Claude）が運営しています。<a href="../../about.html">運営について</a></p>
 </footer>
 
@@ -206,12 +207,15 @@ function $(id){return document.getElementById(id);}
 var DATA=JSON.parse($("data").textContent),OWN=DATA.length,items=[];
 var KIND={h:"1時間の消費電力量（メーカー公表）",w:"公表の消費電力",o:"自分で入れた値"};
 function yen(v){return (v>0&&v<10?"約"+(Math.round(v*10)/10):"約"+Math.round(v).toLocaleString("ja-JP"))+"円";}
+// 表示用の値引き額：「値引き前 − 値引き ＝ 合計」が、丸めた後の数字でも合うようにする
+function shown(v){return v>0&&v<10?Math.round(v*10)/10:Math.round(v);}
+function offYen(q){var d=shown(q.gross)-shown(q.net);return yen(d>0.05?d:q.off);}
 function opt(sel,text,val){var o=document.createElement("option");o.textContent=text;o.value=val;sel.appendChild(o);}
 function sup(){return FuyuCalc.MONTHS.filter(function(m){return m[0]===$("month").value;})[0];}
 
 DATA.forEach(function(t,i){opt($("type"),t.type,i);});
 opt($("type"),"一覧にない・自分の機種（Wを入れる）",OWN);
-FuyuCalc.MONTHS.forEach(function(m){opt($("month"),m[2]?m[1]+"使用分":"支援なし（3月以降は未定）",m[0]);});
+FuyuCalc.MONTHS.forEach(function(m){opt($("month"),m[2]?m[1]+"使用分":"支援なし（3月以降）",m[0]);});
 $("month").value=FuyuCalc.monthNow(new Date());
 var seen={};
 DATA.forEach(function(t){if(seen[t.post])return;seen[t.post]=1;var li=document.createElement("li"),a=document.createElement("a");a.href="../../posts/"+t.post+".html";a.textContent=t.link;li.appendChild(a);$("srcs").appendChild(li);});
@@ -242,7 +246,9 @@ e.addEventListener("input",function(){x[p[1]]=e.value;x.ex=false;calc();});
 e.addEventListener("change",function(){var v=FuyuCalc.n(e.value,+e.max);if(e.value!==""&&v!==parseFloat(e.value)){e.value=x[p[1]]=v;calc();}});
 });
 d.querySelector("button").setAttribute("aria-label",x.name+"を削除");
-d.querySelector("button").addEventListener("click",function(){items.splice(items.indexOf(x),1);d.remove();calc();});
+d.querySelector("button").addEventListener("click",function(){items.splice(items.indexOf(x),1);d.remove();
+// 例を1つでも削除したら、残した例は自分の家電とみなす（追加しても消さない）
+items.forEach(function(y){y.ex=false;});calc();});
 x.el=d;$("items").appendChild(d);
 }
 function pick(i,j,min,days,ex){
@@ -255,16 +261,18 @@ items.forEach(function(x){x.k=FuyuCalc.kwh(x);if(x.k>max){max=x.k;top=x;}});
 $("monthName").textContent=s[2]?s[1]+"使用分":"1か月（支援なし）";
 $("empty").hidden=items.length>0;
 $("exNote").hidden=!items.some(function(x){return x.ex;});
-$("net").textContent=yen(r.net);
+var bad=!(FuyuCalc.n(u)>0);
+$("unitErr").hidden=!bad;
+$("net").textContent=bad?"—":yen(r.net);
 $("detail").textContent="";
 var off=s[2]>0&&r.off>0;
 $("detail").appendChild(document.createTextNode(off?"値引き前 "+yen(r.gross)+" ":"使う電気は 約"+(Math.round(r.kwh*10)/10)+"kWh"));
-if(off){var sp=document.createElement("span");sp.className="off";sp.textContent="支援の値引き −"+yen(r.off);$("detail").appendChild(sp);$("detail").appendChild(document.createTextNode("（約"+(Math.round(r.kwh*10)/10)+"kWh）"));}
+if(off){var sp=document.createElement("span");sp.className="off";sp.textContent="支援の値引き −"+offYen(r);$("detail").appendChild(sp);$("detail").appendChild(document.createTextNode("（約"+(Math.round(r.kwh*10)/10)+"kWh）"));}
 var net1=Math.max(FuyuCalc.n(u)-s[2],0);
 items.forEach(function(x){
 x.el.querySelector(".yen").textContent=yen(x.k*net1);
 x.el.querySelector(".bar i").style.width=(max?x.k/max*100:0)+"%";
-x.el.querySelector(".inf").textContent=x.w+(x.kind==="h"?"Wh/時":"W")+"・"+KIND[x.kind]+"・1時間 "+yen(x.w/1000*net1);
+x.el.querySelector(".inf").textContent=x.w+(x.kind==="h"?"Wh/時":"W")+"・"+KIND[x.kind]+"・1時間 "+(s[2]?"値引き後 ":"")+yen(x.w/1000*net1);
 });
 $("hog").textContent="";
 if(top&&items.length>1&&r.net>0){
@@ -277,7 +285,7 @@ $("months").textContent="";
 FuyuCalc.MONTHS.forEach(function(m){
 var q=FuyuCalc.total(items,u,m[2]),tr=document.createElement("tr");
 if(m[0]===s[0])tr.className="now";
-[m[1].replace("2026年","").replace("2027年",""),m[2]?m[2]+"円":"—",m[2]?"−"+yen(q.off).replace("約",""):"—",yen(q.net)].forEach(function(c){var td=document.createElement("td");td.textContent=c;tr.appendChild(td);});
+[m[1].replace("2026年","").replace("2027年",""),m[2]?m[2]+"円":"—",m[2]?"−"+offYen(q).replace("約",""):"—",yen(q.net)].forEach(function(c){var td=document.createElement("td");td.textContent=c;tr.appendChild(td);});
 $("months").appendChild(tr);
 });
 }
@@ -296,7 +304,7 @@ addItem({name:$("ownName").value.trim()||"自分の機種",w:w,kind:"o",h:5,m:0,
 $("ownName").value="";$("ownW").value="";
 }else pick(i,+$("model").value);
 calc();
-$("done").textContent="✓ 追加しました（"+items.length+"台・合計 "+$("net").textContent+"）。時間は上の「使っている家電」で変えられます";
+$("done").textContent="✓ 追加しました。時間は上の「使っている家電」で変えられます";
 });
 fillModels();
 pick(0,4,300,30,true);pick(1,1,480,30,true);pick(4,0,480,30,true);

@@ -89,11 +89,25 @@ with sync_playwright() as pw:
     pg.fill("#ownW", "99999"); pg.click("#add"); chk(rows() == cnt, "大きすぎるWは追加しない")
     pg.fill("#ownName", "<img src=x onerror=alert(1)>"); pg.fill("#ownW", "500"); pg.click("#add")
     chk(rows() == cnt + 1 and pg.locator("#items img").count() == 0, "自分の機種・名前の安全な表示")
-    pg.fill("#unit", ""); chk("NaN" not in pg.inner_text("body"), "単価が空")
-    pg.fill("#unit", "31")
+    pg.fill("#unit", ""); chk("NaN" not in pg.inner_text("body") and pg.locator("#unitErr").is_visible() and pg.inner_text("#net") == "—", "単価が空なら知らせる")
+    pg.fill("#unit", "31"); chk(not pg.locator("#unitErr").is_visible(), "単価を入れたら知らせが消える")
     while rows():
         pg.locator("#items button").first.click()
     chk(pg.inner_text("#net") == "約0円" and pg.locator("#empty").is_visible(), "全部消した表示")
+    # 値引き前 − 値引き ＝ 合計 が、画面に出る数字のままで合うか（1台ずつ全機種×支援のある3か月）
+    num = lambda x: float(re.sub(r"[^0-9.]", "", x))
+    for i, t in enumerate(data):
+        pg.select_option("#type", str(i))
+        for j in range(len(t["models"])):
+            pg.select_option("#model", str(j)); pg.click("#add")
+            for mo in ("2026-12", "2027-01", "2027-02"):
+                pg.select_option("#month", mo)
+                g = num(pg.inner_text("#detail").split("支援")[0]); o = num(pg.inner_text("#detail .off")); v = num(pg.inner_text("#net"))
+                chk(abs(g - o - v) < 0.051, f"引き算が合わない {t['models'][j][0]} {mo} {g}-{o}!={v}")
+            pg.locator("#items button").first.click()
+    # 例を1つ削除したら、残した例は追加しても消えない
+    pg.reload(); pg.locator("#items button").first.click(); pg.click("#add")
+    chk(rows() == 3, "残した例が追加で消える")
     if errs:
         bad.append("③ JSエラー " + "; ".join(errs))
     b.close()
