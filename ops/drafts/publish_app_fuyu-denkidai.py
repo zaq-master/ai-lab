@@ -2,7 +2,7 @@
 
 使い方（リポジトリ直下で）：
   git pull --rebase
-  python3 ops/drafts/publish_app_fuyu-denkidai.py     # ツールを docs/apps へ置く＋既存記事9本から内部リンク
+  python3 ops/drafts/publish_app_fuyu-denkidai.py     # ツールを docs/apps へ置く＋既存記事11本から内部リンク
   python3 build.py && python3 ops/tests/fuyu_denkidai_app_test.py && python3 ops/tests/content_guard.py \
     && python3 ops/tests/mobile_check.py && python3 ops/check_affiliate.py && python3 ops/tests/site_health.py
   → 確認後 commit & push（push前に git pull --rebase）
@@ -39,6 +39,11 @@ STARTS = [
      f"\n充電式の湯たんぽと電気毛布を機種で選び、この冬の支援の値引きを入れた1か月分を出すなら{A}が使えます。\n"),
     ("denkidai-calculator.md", "- 暖房器具どうしを並べて比べるなら →",
      f"- 機種を選ぶだけで計算し、この冬の支援の値引きも入れるなら → {A}\n"),
+    # 12/21 16時に追加：ツールに値が入っているのに入口が無かった記事と、支援の話をしている記事
+    ("circulator-danbou-denkidai.md", "※1ヶ月の金額は、仕様表の消費電力で**8時間×30日",
+     f"\n👉 上の3機種を選んで、時間や日数を変えたり、この冬の支援の値引きを入れたりした1ヶ月の目安を出すなら → {A}\n"),
+    ("denki-moufu-kotatsu-denkidai-telework.md", "この冬は政府の電気・ガス料金の支援で、",
+     f"\n電気毛布や足元の暖房は、{A}で機種を選ぶと、支援の値引きを入れた1ヶ月の目安が出ます（こたつは入っていません）。\n"),
 ]
 
 
