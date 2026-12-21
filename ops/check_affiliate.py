@@ -7,7 +7,7 @@ from urllib.parse import unquote
 sys.path.insert(0,'ops'); from make_links import KEYWORDS
 P=json.load(open('content/products.json'))
 prob=[];used=set();nbtn=0
-for f in sorted(glob.glob('content/posts/*.md')):
+for f in sorted(glob.glob('content/posts/*.md')+glob.glob('docs/apps/*/index.html')):
     t=open(f).read()
     for m in re.finditer(r"<!--\s*products:\s*(.*?)\s*-->",t):
         for k in [x.strip() for x in m.group(1).split(',')]:
@@ -15,7 +15,7 @@ for f in sorted(glob.glob('content/posts/*.md')):
             if k not in P: prob.append((f,k,'枠が products.json に無い'))
             elif not P[k].get('html'): prob.append((f,k,'リンク空(非表示)'))
             else: nbtn+=1
-    if True:
+    if f.endswith('.md'):  # ツール（docs/apps）は build.py が枠を展開した後のHTMLなので直書き扱いにしない
         for u in re.findall(r'https?://[^\s"\)]*(?:moshimo|hb\.afl\.rakuten|item\.rakuten|search\.rakuten)[^\s"\)]*',t): prob.append((f,u[:80],'本文に直書きリンク'))
 for k,v in P.items():
     if k=='_help':continue

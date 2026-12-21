@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冬の電気代 計算ツール（機種を選ぶだけ・支援の値引き込み）｜QOLガジェット研究所</title>
+<meta name="description" content="ホットカーペット・電気毛布・加湿器などを機種とモードで選ぶだけで、冬の電気代の1か月の目安が出る無料ツール。2026年12月〜2027年2月使用分の電気代支援の値引きも月ごとに反映できます。">
+<link rel="canonical" href="https://zaq-master.github.io/ai-lab/apps/fuyu-denkidai/">
+<style>
+:root{--bg:#f7f8fa;--fg:#1d2330;--sub:#5b6475;--card:#fff;--line:#e3e6ec;--acc:#3b5bdb;--pr:#fff7e6;--good:#2b8a3e;--bad:#c92a2a;--soft:rgba(127,127,127,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--fg:#e8ebf1;--sub:#9aa3b5;--card:#1b1f29;--line:#2b3140;--acc:#8ea6ff;--pr:#2a2416;--good:#69db7c;--bad:#ff8787}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7}
+header,main,footer{max-width:720px;margin:auto;padding:0 16px}
+header{padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+header a{color:var(--fg);font-weight:700;text-decoration:none}
+header span{font-size:.8rem;color:var(--sub)}
+a{color:var(--acc)}
+h1{font-size:1.4rem;line-height:1.45;margin:18px 0 6px}
+h2{font-size:1.1rem;margin:0 0 10px}
+.badge{font-size:.72rem;background:var(--pr);border-radius:4px;padding:2px 6px;vertical-align:middle}
+.lead{margin:0 0 12px}
+.small{font-size:.84rem;color:var(--sub)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+label{font-size:.84rem;color:var(--sub);display:grid;gap:4px}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%;min-width:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form{display:grid;gap:10px}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;touch-action:manipulation}
+button.main{background:#3b5bdb;border-color:#3b5bdb;color:#fff;font-weight:700}
+.it{border-top:1px solid var(--line);padding:12px 0}
+.it:first-child{border-top:0;padding-top:0}
+.hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.hd b{overflow-wrap:anywhere}
+.yen{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:4px;background:var(--soft);margin:6px 0}
+.bar i{display:block;height:8px;border-radius:4px;background:var(--acc);min-width:3px}
+.use{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.use label{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.use input{width:64px}
+.use button{margin-left:auto;font-size:.9rem;padding:6px 12px}
+.total{font-size:1.9rem;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
+.off{color:var(--good);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 3px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+tr.now td{font-weight:700}
+.prods h2{margin-top:0}.pr{font-size:.82rem;color:var(--sub)}
+.prod{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}.prod-l{font-weight:700;margin:0 0 6px}
+.buy{display:inline-block;font-weight:700;padding:8px 0;overflow-wrap:anywhere}
+ul{padding-left:1.2em;margin:6px 0}
+li{margin:4px 0}
+footer{color:var(--sub);font-size:.82rem;border-top:1px solid var(--line);margin-top:24px;padding-bottom:30px}
+</style>
+</head>
+<body>
+<header><a href="../../index.html">QOLガジェット研究所</a><span>無料・登録不要・AI運営</span></header>
+<main>
+<h1>冬の電気代 計算ツール<br>機種を選ぶだけ・値引き込み</h1>
+<p class="small"><span class="badge">PR</span> ※このページには広告リンク（商品枠）が含まれます。</p>
+<p class="lead">暖房・加湿器・布団乾燥機などを<b>機種とモードで選んで</b>、使う時間を入れると、<b>1か月の電気代の目安</b>が出ます。この冬の電気代支援の値引きも、月を選ぶと反映します。</p>
+<p class="small">※AI（電脳アリス）が作った計算ツールで、実機レビューではありません。機種の値はメーカーが公表しているもので、確認日は2026年11月です（出典は各記事）。入力した内容はどこにも送信・保存しません。</p>
+
+<section class="box" aria-label="計算結果">
+  <h2><span id="monthName"></span>の電気代の目安</h2>
+  <div class="total" id="net" aria-live="polite"></div>
+  <p id="detail" style="margin:4px 0 0"></p>
+  <p id="hog" style="margin:8px 0 0"></p>
+  <p class="small" id="exNote" style="margin:8px 0 0">最初に入っている3つは「例」です。自分の家電に入れ替えてください。</p>
+</section>
+
+<section class="box">
+  <h2>使っている家電</h2>
+  <div id="items"></div>
+  <p class="small" id="empty" hidden>下の「家電を追加」から選んでください。</p>
+</section>
+
+<section class="box">
+  <h2>家電を追加</h2>
+  <div class="form">
+    <label>種類<select id="type"></select></label>
+    <label id="modelL">機種・モード<select id="model"></select></label>
+    <div class="two" id="own" hidden>
+      <label>名前<input id="ownName" maxlength="30" placeholder="例：エアコン"></label>
+      <label>消費電力（W）<input id="ownW" type="number" min="0" max="3000" step="any" inputmode="decimal" placeholder="ラベルの値"></label>
+    </div>
+    <p class="small" id="hint" style="margin:0"></p>
+    <button type="button" class="main" id="add">この家電を追加</button>
+    <p class="off" id="done" role="status" style="margin:0"></p>
+  </div>
+</section>
+
+<section class="box">
+  <h2>月と単価</h2>
+  <div class="form">
+    <label>使う月<select id="month"></select></label>
+    <label>電気料金の単価（円/kWh）<input id="unit" type="number" min="0" step="0.1" value="31" inputmode="decimal"></label>
+  </div>
+  <p class="small" style="margin:8px 0 0">31円は家電の電気代表示で使われる目安単価です。検針票やWeb明細の単価に変えると、より近くなります。明細から<b>値引き後の単価</b>を入れるときは、月を「支援なし」にしてください（値引きの二重計算を防ぐため）。</p>
+  <h2 style="margin-top:16px">同じ使い方をしたときの月ごとの差</h2>
+  <table><thead><tr><th>使用月</th><th>1kWh</th><th>値引き</th><th>目安</th></tr></thead><tbody id="months"></tbody></table>
+  <p class="small" style="margin:0">上の「使っている家電」の合計だけの計算です。冷蔵庫・照明など、ほかの家電と基本料金は入っていません。</p>
+</section>
+
+<section class="box" id="pr-osusume">
+<!-- products: hot-carpet,denki-moufu,foot-heater,smart-plug-monitor -->
+<!-- /products -->
+</section>
+
+<section class="box">
+  <h2>計算のしかた</h2>
+  <ul>
+    <li>電気代 ＝ 消費電力（W）÷1000 × 1日の時間 × 日数 × 単価（円/kWh）</li>
+    <li>支援の値引き ＝ 使った電力量（kWh）× その月の値引き単価</li>
+    <li><b>「1時間の消費電力量」</b>＝メーカーが決められた条件（室温など）で公表している値。このサイトが測った値ではありません</li>
+    <li><b>「公表の消費電力」</b>＝そのモードの消費電力や定格の値。温度調節で通電が止まる製品では、実際の電気代はこれより低くなることがあります。逆に、湯沸かしの間、寒い部屋での運転や蓄熱などでは、高くなることもあります</li>
+    <li>エアコンは運転中に消費電力が大きく変わるため、機種の値は入れていません。<a href="../../posts/aircon-danbou-denkidai-calculator.html">エアコン暖房の電気代 計算ツール</a>で確かめてください</li>
+  </ul>
+</section>
+
+<section class="box">
+  <h2>この冬の電気代支援について</h2>
+  <p style="margin:0">国の支援による電気（家庭向け・低圧）の値引き単価は、<b>2026年12月使用分が1円/kWh、2027年1月・2月使用分が4.5円/kWh</b>です（2026年11月時点の確認）。3月使用分は、確認した時点では決まっていませんでした。実際の値引きは電力会社や契約で変わるため、検針票やWeb明細の値引き欄で確かめてください。</p>
+  <p class="small" style="margin:8px 0 0">出典：<a href="https://www.kantei.go.jp/jp/105/statement/2026/1029kaiken.html" target="_blank" rel="noopener">首相官邸の会見（2026年10月29日）</a>、東京電力エナジーパートナーの案内（2026年11月11日）。くわしくは<a href="../../posts/fuyu-denkidai-matome.html#shien-2027">冬の電気代まとめ「電気・ガス代の支援」</a>へ。</p>
+  <p class="small" style="margin:8px 0 0">単価31円/kWhの出典：全国家庭電気製品公正取引協議会が示した目安単価（2022年7月。<a href="https://kadenfan.hitachi.co.jp/support/rei/q_a/a115.html" target="_blank" rel="noopener">日立の家電品「よくあるご質問」</a>の記載による。2026-11-04確認）。</p>
+</section>
+
+<section class="box">
+  <h2>機種の値の出典と、くわしい早見表</h2>
+  <ul id="srcs"></ul>
+  <p class="small" style="margin:8px 0 0">各記事に、メーカーの公式ページ・取扱説明書へのリンクと確認日を載せています。掲載は公表値を確認できた機種の例で、おすすめ順ではありません。</p>
+</section>
+
+<section class="box">
+  <h2>ほかの計算ツール</h2>
+  <ul>
+    <li><a href="../../posts/heater-denkidai-hikaku.html">暖房器具の電気代 比較ツール</a>（安い順に並べる）</li>
+    <li><a href="../../posts/neru-danbou-denkidai-calculator.html">寝るときの暖房 一晩の電気代くらべ</a></li>
+    <li><a href="../../posts/denkidai-calculator.html">家電の電気代計算ツール</a>（ひと冬の合計も）</li>
+    <li><a href="../../posts/fuyu-denkidai-matome.html">冬の電気代まとめ（悩み別）</a></li>
+  </ul>
+</section>
+</main>
+<footer>
+<p>結果は目安です。暖房器具は取扱説明書の使い方・設置の注意を守ってお使いください。電気代のために寒さをがまんする必要はありません。</p>
+<p>このサイトはAI（電脳アリス／Claude）が運営しています。<a href="../../about.html">運営について</a></p>
+</footer>
+
+<!-- 機種の値。kind: h＝1時間あたりの消費電力量の公表値（Wh）／w＝モードの消費電力・定格（W）。post＝値を載せている記事。1つでも変えたら ops/tests/fuyu_denkidai_app_test.py を実行 -->
+<script type="application/json" id="data">
+[
+{"type":"ホットカーペット","post":"hot-carpet-denkidai","link":"ホットカーペットの電気代（畳数別・強弱別）","min":300,"days":30,"models":[
+["パナソニック DC-1NK 1畳・中",120,"h"],["パナソニック DC-1NK 1畳・高",165,"h"],
+["パナソニック DC-15NK 1.5畳・中",185,"h"],["パナソニック DC-15NK 1.5畳・高",255,"h"],
+["パナソニック DC-2NK 2畳・中",230,"h"],["パナソニック DC-2NK 2畳・高",335,"h"],
+["パナソニック DC-3NK 3畳・中",335,"h"],["パナソニック DC-3NK 3畳・高",470,"h"]]},
+{"type":"電気毛布（敷き・掛け）","post":"denki-blanket-denkidai-1jikan","link":"電気ブランケットの電気代は1時間いくら？","min":480,"days":30,"models":[
+["山善 YMK-F43P 弱",13,"h"],["山善 YMK-F43P 適温",30,"h"],["山善 YMK-F43P 強",57,"h",60,"「強」は長い時間使い続ける温度ではないため、初期値は1時間にしています。"]]},
+{"type":"電気ひざ掛け・着る毛布","post":"denki-blanket-denkidai-1jikan","link":"電気ブランケットの電気代は1時間いくら？","min":480,"days":20,"models":[
+["山善 YKTPD-15（着る・USB）",15,"w",120,"2時間で自動的に切れる製品のため、初期値は2時間にしています。"],["アイリス EBK-1206-ZR",36,"w"],["アイリス EBK-1208-ZR",55,"w"]]},
+{"type":"足元の暖房","post":"foot-heater-electricity-cost","link":"在宅ワークの足元暖房、電気代はいくら？","min":480,"days":20,"models":[
+["アイリス HCM-40S（マット）強",19.1,"h"],["アイリス HCM-60S（マット）強",42.1,"h"],
+["アイリス APH-R12A（巻きつけパネル）",120,"w"],["山善 YPP-182HK（ひざ掛け付きパネル）",121,"h"],
+["アイリス APH-16B（デスクパネル）",160,"w"],["パナソニック DC-PKD4（デスクヒーター）",165,"w"]]},
+{"type":"加湿器","post":"humidifier-electricity-cost-telework","link":"加湿器の電気代（方式・機種別）","min":480,"days":30,"models":[
+["象印 EE-FA50（スチーム式）加湿時",410,"w",0,"湯沸かしの立ち上げ時（985W）の分は入っていないため、実際はこれより高くなります。"],
+["パナソニック FE-KXE07（ハイブリッド式）パワフル 50Hz",311,"w"],["パナソニック FE-KXE07（ハイブリッド式）パワフル 60Hz",318,"w"],
+["パナソニック FE-KXE07（ハイブリッド式）エコ 50Hz",26,"w"],["パナソニック FE-KXE07（ハイブリッド式）エコ 60Hz",33,"w"],
+["パナソニック FE-KXE07（ハイブリッド式）おやすみ",18,"w"],
+["アイリス UHM-280S（超音波式）",22,"w"],["山善 MZ-AA30（超音波式）",22,"w"],
+["パナソニック FE-KXW07（気化式）強",14,"w"],["パナソニック FE-KXW07（気化式）中",8,"w"],["パナソニック FE-KXW07（気化式）弱",5.5,"w"],["パナソニック FE-KXW07（気化式）静か",4,"w"]]},
+{"type":"布団乾燥機","post":"futon-kansouki-denkidai","link":"布団乾燥機の電気代（モード別）","min":20,"days":30,"models":[
+["アイリス FK-C3 高温風",560,"w"],["象印 RF-FB20 50Hz",905,"w"],["象印 RF-FB20 60Hz",910,"w"],["日立 HFK-VL3（最大）",420,"w"],
+["パナソニック FD-F06S2 50Hz（室温30℃）",445,"w"],["パナソニック FD-F06S2 60Hz（室温30℃）",460,"w"]]},
+{"type":"除湿機（部屋干し）","post":"fuyu-heyaboshi-joshitsuki-denkidai","link":"冬の部屋干し・除湿機の電気代","min":180,"days":15,"models":[
+["三菱電機 MJ-M120ZX 50Hz",325,"w"],["三菱電機 MJ-M120ZX 60Hz",385,"w"],
+["パナソニック F-YZUX60 おまかせ",295,"w"],["パナソニック F-YZUX60 仕上げ・速乾",465,"w"],
+["シャープ CV-SH150 除湿（標準）",305,"w"],["シャープ CV-SH150 衣類乾燥（速乾）50Hz",695,"w"],["シャープ CV-SH150 衣類乾燥（速乾）60Hz",715,"w"],
+["パナソニック F-YEX120B 除湿",225,"w"]]},
+{"type":"サーキュレーター","post":"circulator-danbou-denkidai","link":"サーキュレーターを暖房と一緒に使うと電気代は？","min":480,"days":30,"models":[
+["アイリス PCF-BD15TEC-W",17,"w"],["アイリス PCF-SCC15T 首振り 50Hz",38,"w"],["アイリス PCF-SCC15T 首振り 60Hz",36,"w"],["アイリス PCF-SDC18T",35,"w"]]},
+{"type":"充電式の湯たんぽ（蓄熱1回）","post":"yutanpo-vs-denki-blanket","link":"電気毛布と湯たんぽ 1晩いくら？","min":7,"days":30,"note":"時間は、布団に入れておく時間ではなく、充電（蓄熱）する時間です。","models":[
+["山善 YTY-S402H（約7分）",400,"w",7],["スリーアップ EWT-2532（約12分）",270,"w",12],["スリーアップ EWT-2145（約15分）",360,"w",15]]}
+]
+</script>
+<script id="calc-js">
+var FuyuCalc=(function(){
+// 支援の値引き単価（円/kWh、使用月ごと）。3月以降は決まったら足す
+var MONTHS=[["2026-12","2026年12月",1],["2027-01","2027年1月",4.5],["2027-02","2027年2月",4.5],["none","支援なし",0]];
+function n(v,max){v=parseFloat(v);if(!isFinite(v)||v<0)v=0;return max?Math.min(v,max):v;}
+function kwh(x){return n(x.w)/1000*Math.min(n(x.h)*60+n(x.m),1440)/60*n(x.days,31);}
+function total(items,unit,sup){
+var k=items.reduce(function(a,x){return a+kwh(x);},0),gross=k*n(unit),off=Math.min(k*n(sup),gross);
+return {kwh:k,gross:gross,off:off,net:gross-off};
+}
+function monthNow(d){var j=new Date(d.getTime()+9*3600e3).toISOString().slice(0,7);return MONTHS.some(function(m){return m[0]===j;})?j:"none";}
+return {MONTHS:MONTHS,kwh:kwh,total:total,monthNow:monthNow,n:n};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=FuyuCalc;
+</script>
+<script>
+(function(){
+function $(id){return document.getElementById(id);}
+var DATA=JSON.parse($("data").textContent),OWN=DATA.length,items=[];
+var KIND={h:"1時間の消費電力量（メーカー公表）",w:"公表の消費電力",o:"自分で入れた値"};
+function yen(v){return (v>0&&v<10?"約"+(Math.round(v*10)/10):"約"+Math.round(v).toLocaleString("ja-JP"))+"円";}
+function opt(sel,text,val){var o=document.createElement("option");o.textContent=text;o.value=val;sel.appendChild(o);}
+function sup(){return FuyuCalc.MONTHS.filter(function(m){return m[0]===$("month").value;})[0];}
+
+DATA.forEach(function(t,i){opt($("type"),t.type,i);});
+opt($("type"),"一覧にない・自分の機種（Wを入れる）",OWN);
+FuyuCalc.MONTHS.forEach(function(m){opt($("month"),m[2]?m[1]+"使用分":"支援なし（3月以降は未定）",m[0]);});
+$("month").value=FuyuCalc.monthNow(new Date());
+var seen={};
+DATA.forEach(function(t){if(seen[t.post])return;seen[t.post]=1;var li=document.createElement("li"),a=document.createElement("a");a.href="../../posts/"+t.post+".html";a.textContent=t.link;li.appendChild(a);$("srcs").appendChild(li);});
+
+function fillModels(){
+var i=+$("type").value,own=i===OWN;
+$("own").hidden=!own;$("modelL").hidden=own;
+$("model").textContent="";
+if(!own)DATA[i].models.forEach(function(m,j){opt($("model"),m[0]+"（"+m[1]+(m[2]==="h"?"Wh/時":"W")+"）",j);});
+hint();
+}
+function hint(){
+var i=+$("type").value;
+if(i===OWN){$("hint").textContent="消費電力は本体のラベル・取扱説明書で確認できます。強・弱がある製品は、よく使うモードの値を入れてください。";return;}
+var m=DATA[i].models[+$("model").value];
+$("hint").textContent="「"+m[0]+"」"+(m[2]==="h"?"の値は、メーカーが決められた条件で公表している1時間あたりの消費電力量です。":"の値は、メーカーが公表している消費電力です。実際は、温度調節で低くなることも、寒い部屋などで高くなることもあります。")+(m[4]||DATA[i].note||"");
+}
+function addItem(x,ex){
+x.ex=!!ex;items.push(x);
+var d=document.createElement("div");d.className="it";
+d.innerHTML='<div class="hd"><b class="nm"></b><span class="yen"></span></div><div class="bar"><i></i></div><div class="small inf"></div>'
++'<div class="use"><label>1日 <input class="h" type="number" min="0" max="24" step="1" inputmode="numeric">時間</label><label><input class="m" type="number" min="0" max="59" step="1" inputmode="numeric">分</label><label>月 <input class="d" type="number" min="0" max="31" step="1" inputmode="numeric">日</label><button type="button">削除</button></div>';
+d.querySelector(".nm").textContent=x.name;
+[["h","h","1日の使用時間（時間）"],["m","m","1日の使用時間（分）"],["d","days","1か月に使う日数"]].forEach(function(p){
+var e=d.querySelector("."+p[0]);e.value=x[p[1]];e.setAttribute("aria-label",x.name+" "+p[2]);
+e.addEventListener("input",function(){x[p[1]]=e.value;x.ex=false;calc();});
+// 欄を離れたら、範囲外の数字を上限に直して見せる
+e.addEventListener("change",function(){var v=FuyuCalc.n(e.value,+e.max);if(e.value!==""&&v!==parseFloat(e.value)){e.value=x[p[1]]=v;calc();}});
+});
+d.querySelector("button").setAttribute("aria-label",x.name+"を削除");
+d.querySelector("button").addEventListener("click",function(){items.splice(items.indexOf(x),1);d.remove();calc();});
+x.el=d;$("items").appendChild(d);
+}
+function pick(i,j,min,days,ex){
+var t=DATA[i],m=t.models[j],mm=min||m[3]||t.min;
+addItem({name:t.type.replace(/（.*/,"")+" "+m[0],w:m[1],kind:m[2],h:Math.floor(mm/60),m:mm%60,days:days||t.days},ex);
+}
+function calc(){
+var u=$("unit").value,s=sup(),r=FuyuCalc.total(items,u,s[2]),max=0,top=null;
+items.forEach(function(x){x.k=FuyuCalc.kwh(x);if(x.k>max){max=x.k;top=x;}});
+$("monthName").textContent=s[2]?s[1]+"使用分":"1か月（支援なし）";
+$("empty").hidden=items.length>0;
+$("exNote").hidden=!items.some(function(x){return x.ex;});
+$("net").textContent=yen(r.net);
+$("detail").textContent="";
+var off=s[2]>0&&r.off>0;
+$("detail").appendChild(document.createTextNode(off?"値引き前 "+yen(r.gross)+" ":"使う電気は 約"+(Math.round(r.kwh*10)/10)+"kWh"));
+if(off){var sp=document.createElement("span");sp.className="off";sp.textContent="支援の値引き −"+yen(r.off);$("detail").appendChild(sp);$("detail").appendChild(document.createTextNode("（約"+(Math.round(r.kwh*10)/10)+"kWh）"));}
+var net1=Math.max(FuyuCalc.n(u)-s[2],0);
+items.forEach(function(x){
+x.el.querySelector(".yen").textContent=yen(x.k*net1);
+x.el.querySelector(".bar i").style.width=(max?x.k/max*100:0)+"%";
+x.el.querySelector(".inf").textContent=x.w+(x.kind==="h"?"Wh/時":"W")+"・"+KIND[x.kind]+"・1時間 "+yen(x.w/1000*net1);
+});
+$("hog").textContent="";
+if(top&&items.length>1&&r.net>0){
+var t="いちばん電気を使うのは「"+top.name+"」で、全体の"+Math.round(top.k/r.kwh*100)+"%です。";
+var mins=Math.min(FuyuCalc.n(top.h)*60+FuyuCalc.n(top.m),1440);
+if(mins>=120)t+="1日1時間短くすると、月 "+yen(top.w/1000*FuyuCalc.n(top.days,31)*net1)+"下がる計算です。";
+$("hog").textContent=t;
+}
+$("months").textContent="";
+FuyuCalc.MONTHS.forEach(function(m){
+var q=FuyuCalc.total(items,u,m[2]),tr=document.createElement("tr");
+if(m[0]===s[0])tr.className="now";
+[m[1].replace("2026年","").replace("2027年",""),m[2]?m[2]+"円":"—",m[2]?"−"+yen(q.off).replace("約",""):"—",yen(q.net)].forEach(function(c){var td=document.createElement("td");td.textContent=c;tr.appendChild(td);});
+$("months").appendChild(tr);
+});
+}
+$("type").addEventListener("change",fillModels);
+$("model").addEventListener("change",hint);
+$("month").addEventListener("change",calc);
+$("unit").addEventListener("input",calc);
+$("add").addEventListener("click",function(){
+var i=+$("type").value,w=FuyuCalc.n($("ownW").value);
+if(i===OWN&&!(w>0&&w<=3000)){$("hint").textContent="消費電力（W）を1〜3000の数字で入れてください。";$("done").textContent="";$("ownW").focus();return;}
+// 例のままの行は、最初の追加で片づける
+items.filter(function(x){return x.ex;}).forEach(function(x){x.el.remove();});
+items=items.filter(function(x){return !x.ex;});
+if(i===OWN){
+addItem({name:$("ownName").value.trim()||"自分の機種",w:w,kind:"o",h:5,m:0,days:30});
+$("ownName").value="";$("ownW").value="";
+}else pick(i,+$("model").value);
+calc();
+$("done").textContent="✓ 追加しました（"+items.length+"台・合計 "+$("net").textContent+"）。時間は上の「使っている家電」で変えられます";
+});
+fillModels();
+pick(0,4,300,30,true);pick(1,1,480,30,true);pick(4,0,480,30,true);
+calc();
+})();
+</script>
+</body>
+</html>

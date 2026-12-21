@@ -476,12 +476,23 @@ TOOLS = [
     ("posts/kashitsu-ryo-calculator.html", "加湿量計算", "部屋に合う加湿器のmL/hを計算"),
     ("posts/winter-heating-shindan.html", "冬の寒さ対策診断", "5問で最初に試す対策がわかる"),
     ("posts/smart-remote-count-shindan.html", "スマートリモコン台数診断", "6問で必要台数がわかる"),
+    ("apps/fuyu-denkidai/", "冬の電気代 計算（機種を選ぶだけ）", "暖房・加湿器の機種別。支援の値引きを月ごとに反映"),
     ("apps/sub-check/", "サブスク見直しチェッカー", "月額・年額を一覧にして固定費を見直す"),
 ]
 
 
 APP_CATEGORY = {"sub-check": "FinanceApplication"}  # schema.org の applicationCategory（無ければ UtilitiesApplication）
 APP_MARK = ("<!-- og:auto（build.py が生成。手で編集しない） -->", "<!-- /og:auto -->")
+
+
+def app_products(f):
+    """手書きの無料ツールの <!-- products: key1,key2 -->〜<!-- /products --> の間を、products.json の商品枠で毎回作り直す。
+    リンクの正本は products.json のまま（ツール側に書き写さない）。目印が無いツールは何も変えない。"""
+    s = f.read_text(encoding="utf-8")
+    s2 = re.sub(r"(<!-- products: ([^>]*?) -->\n).*?(<!-- /products -->)",
+                lambda m: m.group(1) + product_box(re.match(r"(.*)", m.group(2))) + "\n" + m.group(3), s, flags=re.S)
+    if s2 != s:
+        f.write_text(s2, encoding="utf-8")
 
 
 def app_meta(f):
@@ -626,6 +637,7 @@ def main():
     # 無料ツール（docs/apps/<名前>/index.html、手書きのHTML）も sitemap に載せる
     for f in sorted((OUT / "apps").glob("*/index.html")):
         rel = f.relative_to(OUT).as_posix()
+        app_products(f)
         app_meta(f)
         urls.append((page_url(rel), git_date(f) or newest))
     # SNS画像の元HTML・IG素材ページ（docs/sns/**/*.html）は検索に出さない（sitemapにも入れない）

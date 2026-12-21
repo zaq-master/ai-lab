@@ -237,6 +237,8 @@ BROWSER_PAGES = ["index.html", "apps/sub-check/index.html", "posts/denkidai-calc
                  "posts/kashitsu-ryo-calculator.html",
                  "posts/winter-heating-shindan.html", "posts/smart-remote-count-shindan.html",
                  "posts/fuyu-denkidai-matome.html"]
+if (DOCS / "apps/fuyu-denkidai/index.html").exists():  # 公開後だけ点検する（2026-12-21 追加）
+    BROWSER_PAGES.append("apps/fuyu-denkidai/index.html")
 
 JS = r"""
 const { chromium } = require('playwright');
