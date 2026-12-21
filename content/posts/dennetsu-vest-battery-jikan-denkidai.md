@@ -68,6 +68,8 @@ category: 季節家電
 - 寒い屋外や強モードでは、**この表より短くなることがあります**。余裕をもった容量を選びましょう
 - 「強で通勤の往復＋昼休み」のように使い方を分けて足し算すると、必要な容量が見えてきます
 
+電熱ベストを着て屋外に長くいる日は、スマホの電池も寒さで一時的に減りやすくなることがあります。iPhone・Pixel・AQUOSの公式の動作温度と、冷えたときの対処は[寒い場所でスマホの電池が減るのはなぜ？](smartphone-samusa-battery.html)にまとめています。
+
 <div id="pr-osusume"></div>
 
 <!-- products: heated-vest,mobile-battery-10000,charger-30w -->
