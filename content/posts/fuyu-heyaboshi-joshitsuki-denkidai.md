@@ -36,6 +36,8 @@ category: 季節家電
 
 👉 自分の除湿機の消費電力で計算したいときは、[家電の電気代計算ツール](denkidai-calculator.html)に数値を入れるだけで、1日・1ヶ月の目安が出せます。
 
+👉 この記事の機種（CD-H1024を除く）を選んで、この冬の支援の値引きを入れた1ヶ月の目安を出すなら → [冬の電気代 計算ツール](../apps/fuyu-denkidai/)
+
 <div id="pr-osusume"></div>
 
 <!-- products: joshitsuki-compressor,joshitsuki-desiccant,joshitsuki-hybrid -->

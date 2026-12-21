@@ -135,6 +135,7 @@ A. 計算式は同じです。待機時の消費電力（W）が仕様表に書�
 ## 関連記事
 - エアコン暖房だけを計算するなら → [エアコン暖房の電気代 計算ツール](aircon-danbou-denkidai-calculator.html)
 - 暖房器具どうしを並べて比べるなら → [暖房器具の電気代 比較ツール](heater-denkidai-hikaku.html)
+- 機種を選ぶだけで計算し、この冬の支援の値引きも入れるなら → [冬の電気代 計算ツール](../apps/fuyu-denkidai/)
 - 何から対策するか迷ったら → [冬の寒さ対策診断（5問）](winter-heating-shindan.html)
 - 足元暖房の種類ごとの考え方と早見表 → [在宅ワークの足元暖房、電気代はいくら？](foot-heater-electricity-cost.html)
 - ホットカーペットを畳数・強弱別に見るなら → [ホットカーペットの電気代 早見表](hot-carpet-denkidai.html)

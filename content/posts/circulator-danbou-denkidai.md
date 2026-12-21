@@ -83,6 +83,8 @@ category: 季節家電
 
 ※1ヶ月の金額は、仕様表の消費電力で**8時間×30日、同じ値のまま動いた場合**の計算です（例：17W ÷ 1000 × 240時間 × 31円 ＝ 約126円）。仕様表の値は主に最大の運転での値で、弱運転のときの消費電力は公式ページに書かれていないため、この記事では弱運転の金額は計算していません。
 
+👉 上の3機種を選んで、時間や日数を変えたり、この冬の支援の値引きを入れたりした1ヶ月の目安を出すなら → [冬の電気代 計算ツール](../apps/fuyu-denkidai/)
+
 出典：アイリスオーヤマ公式「[サーキュレーターアイ 上下左右首振りタイプ](https://www.irisohyama.co.jp/products/electrical-appliances/seasonal-appliances/circulator/ball-type/powerful-compact-circulator-up-down-left-and-right-swing-type)」「[サーキュレーターアイ DC JET ～30・45畳](https://www.irisohyama.co.jp/products/electrical-appliances/seasonal-appliances/circulator/ball-type/circulator-ai-dc-jet-30-tatami-mats)」。仕様は変更されることがあるので、買う前に最新の公式ページ・販売ページで確認してください。
 
 仕様表を読むときのポイント：
