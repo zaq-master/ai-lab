@@ -92,12 +92,13 @@ def jst_today():
 
 # 期限つき文言の目印 → 表示する最終日（JST）。過ぎたら「目印コメント＋次の1段落」を次のビルドで自動的に出さない
 # （手作業の削除が遅れても、終わったセールの案内が残らないようにする保険。元の .md は消さない）
-EXPIRE = {"marathon-2026-11": "2026-11-11T01:59", "blackfriday-2026-11": "2026-11-25T01:59", "xmas-2026": "2026-12-26T09:59", "supersale-2026-12": "2026-12-11T01:59", "nenmatsu-2026": "2026-12-31"}  # 公式の終了 11/11(水)01:59（11/8 13時深掘りで楽天公式と照合）／BF 11/25(水)01:59（11/16 03時監査で公式キャンペーンページと照合）／クリスマス特集2026 12/26(土)09:59（11/22 楽天公式 event.rakuten.co.jp/xmas/special/point/ と照合）
+EXPIRE = {"marathon-2026-11": "2026-11-11T01:59", "blackfriday-2026-11": "2026-11-25T01:59", "xmas-2026": "2026-12-26T09:59", "supersale-2026-12": "2026-12-11T01:59", "thanks-2026-12": "2026-12-24T01:59", "nenmatsu-2026": "2026-12-31"}  # 公式の終了 11/11(水)01:59（11/8 13時深掘りで楽天公式と照合）／BF 11/25(水)01:59（11/16 03時監査で公式キャンペーンページと照合）／クリスマス特集2026 12/26(土)09:59（11/22 楽天公式 event.rakuten.co.jp/xmas/special/point/ と照合）
+# thanks-2026-12＝楽天大感謝祭 12/19(土)20:00〜12/24(木)01:59（2026-12-22 03時深掘りで楽天公式 event.rakuten.co.jp/campaign/thanks/ と照合）
 # nenmatsu-2026＝セールではなく「年末」の言い回しの期限（12/31いっぱい。日付だけ＝その日の終わりまで。時刻を書くと content_guard が「23:59」の直書きを誤検知するため）。1/1 0:00以降のビルドで「年末の〜」を外した表示に切り替える（2026-12-11 19時深掘り ペンネ。定時ビルド 1/1 00:05 JST あり）
 
 
 # 開始時刻（JST）。<!-- started:TAG --> の段落と front matter の started_* を「開始〜EXPIRE の期限」の間だけ使う（開催中の表示）
-STARTS = {"blackfriday-2026-11": "2026-11-19T20:00", "supersale-2026-12": "2026-12-04T20:00"}  # 楽天BF公式の開始 11/19(木)20:00
+STARTS = {"blackfriday-2026-11": "2026-11-19T20:00", "supersale-2026-12": "2026-12-04T20:00", "thanks-2026-12": "2026-12-19T20:00"}  # 楽天BF公式の開始 11/19(木)20:00
 
 
 def jst_now():
@@ -167,11 +168,12 @@ def after_line(md, slug, now=None):
     同じ位置の AFTER への1行（日付・倍率なし）に差し替える。特集ページ自身・合間の外は何もしない（strip_expired が従来どおり消す）。
     検索から来た人の記事末の入口が終了後に0本になるため（2026-12-10 19時深掘り ペンネ）。"""
     target = AFTER[0].split("/")[-1]
-    gap = until_passed(SALE[3], now) and not until_passed(AFTER[3], now)
+    gap = until_passed(EXPIRE[GAP_TAG], now) and not until_passed(AFTER[3], now)
     if not gap or slug == target.rsplit(".", 1)[0] or not (ROOT / "content" / "posts" / (target.rsplit(".", 1)[0] + ".md")).exists():
         return md
-    pat = r"<!--\s*" + re.escape(SALE_ON[0]) + r"[^>]*-->\n((?:.+\n?)*)\n*"
-    line = f'<p class="after-bar"><a href="{target}">{html.escape(AFTER[1])}</a></p>\n\n'
+    label = f"{SALE_ON[1]}（{sale_end_short()}まで）" if ongoing(SALE_ON[0], now) else AFTER[1]  # 次のセールの開催中は「合間」と書かない
+    pat = r"<!--\s*" + re.escape(GAP_TAG) + r"[^>]*-->\n((?:.+\n?)*)\n*"
+    line = f'<p class="after-bar"><a href="{target}">{html.escape(label)}</a></p>\n\n'
     return re.sub(pat, lambda m: line if re.search(r"\]\(" + re.escape(target) + r"\)", m.group(1)) else m.group(0), md)
 
 
@@ -180,7 +182,8 @@ def ended_description(meta, today=None):
     同じ形で ended_title（期限後のタイトル）、started_description／started_title（開催中だけ）も使える。URL（slug）は変わらない。"""
     for key in ("title", "description"):
         # ended_title_2／ended_description_2 … 2段目の切替（例：12/26 クリスマス後 → 1/1 年明け後）。後ろの段ほど優先（2026-12-11 追加）
-        for phase, hit, sfx in (("started", ongoing, ""), ("ended", expired, ""), ("ended", expired, "_2")):
+        for phase, hit, sfx in (("started", ongoing, ""), ("ended", expired, ""), ("ended", expired, "_2"), ("started", ongoing, "_2")):  # started_*_2＝前のセールの ended_* が残る記事で、次のセールの開催中だけ上書き（2026-12-22）
+           
             v = meta.get(f"{phase}_{key}{sfx}", "")
             if "|" in v:
                 tag, text = v.split("|", 1)
@@ -446,26 +449,29 @@ def related(x, posts, n=3):
 HUB = ("posts/fuyu-denkidai-matome.html", "冬の電気代まとめ",
        "暖房・加湿・エアコン自動化の電気代を、悩み別に記事とツールで整理")
 # 期間限定の特集（4つ目＝表示する最終日 JST。過ぎたら次のビルドで自動的に消える）
-SALE = ("posts/rakuten-supersale-fuyu-memo.html", "楽天スーパーSALE前の冬ガジェット買い物メモ【PR】",
-        "12/4 20:00〜12/11 01:59。電気代で選ぶ暖房・加湿器など", "2026-12-11T01:59")
+SALE = ("posts/rakuten-supersale-fuyu-memo.html", "楽天大感謝祭前の冬ガジェット買い物メモ【PR】",
+        "12/19 20:00〜12/24 01:59。電気代で選ぶ暖房・加湿器など", "2026-12-24T01:59")
+# 記事末の「SALEの買い物メモ」1行に付いている目印（after_line がこの目印の段落を差し替える。SALE を次のセールに替えても変えない）
+GAP_TAG = "supersale-2026-12"
 # 開催中（STARTS の開始〜SALE の最終時刻）だけ SALE の見出し・説明をこちらに差し替える（タグ, 見出し, 説明）
-SALE_ON = ("supersale-2026-12", "楽天スーパーSALE開催中：冬ガジェット買い物メモ【PR】",
-           "開催中です（12/11 01:59まで）。電気代で選ぶ暖房・加湿器など")
+SALE_ON = ("thanks-2026-12", "楽天大感謝祭開催中：冬ガジェット買い物メモ【PR】",
+           "開催中です（12/24 01:59まで）。電気代で選ぶ暖房・加湿器など")
 # SALE（スーパーSALE）終了後〜次のセール記事を公開するまで、トップに出す「合間」の案内（日付は書かない。最後の要素＝保険の表示最終日）
 # リンク先は終了後の表示（ended_title／ended 段落）に対応済みのSS記事（2026-11-29 ペンネ：BF記事・BFの文言から差し替え）
 AFTER = ("posts/rakuten-supersale-fuyu-memo.html", "セールの合間の冬ガジェット買い物メモ【PR】",
-         "楽天スーパーSALEは終了。次の大型セールの日程は楽天市場の公式発表のあとに載せます。今のうちに電気代で候補を決めておけます",
+         "楽天スーパーSALEと大感謝祭は終了。次の大型セールの日程は楽天市場の公式発表のあとに載せます。今のうちに電気代で候補を決めておけます",
          "2026-12-31")
 # 合間の期間（SALE終了後）だけ、AFTER の下に出す冬ギフトの入口（最後の要素＝表示最終日。クリスマス特集2026の期限 12/26 09:59 に合わせる）
 GIFT = ("posts/telework-gadget-present-erabikata.html#_2", "クリスマス・年末に贈る冬ガジェットの選び方【PR】",
         "相手の悩み別の早見表と、楽天市場のクリスマス特集への案内。価格は楽天で確認",
         "2026-12-26T09:59")
+# 前回：スーパーSALE（同じページ、2026-12-04T20:00〜2026-12-11T01:59）
 # 前回：BF（posts/rakuten-blackfriday-memo.html、2026-11-19T20:00〜2026-11-25T01:59）
 # 前回：マラソン（posts/rakuten-marathon-fuyu-kaden-list.html、〜2026-11-11T01:59）
 # 4つ目の要素（任意）＝表示する最終日（JST、この日まで先頭に出す。過ぎたら次のビルドで自動的に消える）
 TOOLS = [
-    ("posts/rakuten-supersale-point-calculator.html", "楽天スーパーSALE 買いまわり計算（非公式）",
-     "何ショップで何倍か・あと何ショップかの目安。条件は楽天公式で確認", "2026-12-11T01:59"),
+    ("posts/rakuten-supersale-point-calculator.html", "楽天大感謝祭 買いまわり計算（非公式）",
+     "何ショップで何倍か・あと何ショップかの目安。条件は楽天公式で確認", "2026-12-24T01:59"),
     ("posts/rakuten-marathon-point-calculator.html", "楽天お買い物マラソン 買いまわり計算（非公式）",
      "何店舗で何倍か・あと何店舗かの目安。条件は楽天公式で確認", "2026-11-11T01:59"),
     ("posts/denkidai-calculator.html", "電気代計算", "W数と時間で1日・1ヶ月・ひと冬の目安"),
@@ -587,6 +593,7 @@ def hub_block():
     elif ok(AFTER[0]) and until_passed(SALE[3]) and live(AFTER):
         hub = (f'<a class="hub-main" href="{AFTER[0]}"><span class="badge">買い物メモ</span><b>{html.escape(AFTER[1])}</b>'
                f'<span>{html.escape(AFTER[2])} →</span></a><div style="height:10px"></div>') + hub
+    if until_passed(EXPIRE[GAP_TAG]) and ('class="badge">買い物メモ' in hub or 'class="badge">期間限定' in hub):  # 大感謝祭の開催中もギフトの入口は残す
         if ok(GIFT[0].split("#")[0]) and live(GIFT):
             hub = hub.replace('<div style="height:10px"></div>',
                               f'<div style="height:10px"></div><a class="hub-main" href="{GIFT[0]}"><span class="badge">ギフト</span>'
