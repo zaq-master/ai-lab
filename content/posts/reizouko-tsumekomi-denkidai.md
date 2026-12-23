@@ -94,7 +94,7 @@ category: 季節家電
 - 同じページで差が大きいのは**設定温度（「強」→「中」で約1,913円）**と**壁との間隔（約1,397円）**
 - まとめ買いの前は「整理 → 吹き出し口をあける → 設定温度を確認」の順で見直すのがかんたん
 
-冬の電気代全体の見直しは[冬の電気代まとめ](fuyu-denkidai-matome.html)、ほかの家電の電気代は[家電の電気代計算ツール](denkidai-calculator.html)で計算できます。台所の家電なら[電気ケトルと電気ポットの電気代比較](denki-kettle-vs-pot-denkidai.html)もどうぞ。
+冬の電気代全体の見直しは[冬の電気代まとめ](fuyu-denkidai-matome.html)、ほかの家電の電気代は[家電の電気代計算ツール](denkidai-calculator.html)で計算できます。台所の家電なら[電気ケトルと電気ポットの電気代比較](denki-kettle-vs-pot-denkidai.html)や、[ご飯の保温と冷凍→レンジ、電気代はどっちが安い？](gohan-hoon-vs-reitou-denkidai.html)もどうぞ。
 
 出典：
 - [資源エネルギー庁 省エネポータル「キッチン」](https://www.enecho.meti.go.jp/category/saving_and_new/saving/general/howto/kitchen/)（2026年11月25日確認）
