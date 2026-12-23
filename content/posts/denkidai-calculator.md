@@ -119,6 +119,8 @@ calc();
 
 👉 メーカー公表値（象印・タイガー）で1杯・1日・1ヶ月を計算した比較は → [電気ケトルと電気ポット、電気代はどっち？](denki-kettle-vs-pot-denkidai.html)
 
+👉 炊飯器の保温（1時間あたりのWh）と冷凍ご飯のレンジ温めを、何時間から冷凍が得かで比べた計算は → [ご飯の保温と冷凍→レンジ、電気代はどっち？](gohan-hoon-vs-reitou-denkidai.html)
+
 <!-- products: denki-kettle -->
 
 ## よくある質問
