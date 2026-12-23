@@ -27,7 +27,7 @@ ended_description: blackfriday-2026-11|【2026年11月19日〜25日の楽天ブ�
 <!-- ended:blackfriday-2026-11 -->
 ## 今回のセールについて
 【2026年11月19日〜25日の楽天ブラックフライデーは終了しました】下の選び方は次のセールでもそのまま使えます。<br>
-クリスマス・年末の贈り物を選ぶなら[相手の悩み別の早見表](telework-gadget-present-erabikata.html#_2)へ。
+人への贈り物を選ぶなら[相手の悩み別の早見表](telework-gadget-present-erabikata.html#_2)へ。
 
 <!-- before:supersale-2026-12 -->
 次の楽天スーパーSALEは12/4（金）20:00〜。日程と買う前のメモは[楽天スーパーSALE前の冬ガジェット買い物メモ](rakuten-supersale-fuyu-memo.html)へ。
@@ -96,7 +96,7 @@ ended_description: blackfriday-2026-11|【2026年11月19日〜25日の楽天ブ�
 | エアコン暖房の電気代 | [エアコン暖房 計算ツール](aircon-danbou-denkidai-calculator.html) |
 | 冬の部屋干し | [除湿機の電気代](fuyu-heyaboshi-joshitsuki-denkidai.html) |
 | 外出・通勤の寒さ | [電熱ベストとモバイルバッテリー](dennetsu-vest-battery-jikan-denkidai.html) |
-| 人への贈り物（クリスマス・年末） | [在宅ワークの人へのプレゼント：悩み別の早見表](telework-gadget-present-erabikata.html#_2) |
+| 人への贈り物 | [在宅ワークの人へのプレゼント：悩み別の早見表](telework-gadget-present-erabikata.html#_2) |
 
 <div id="bf-picks"></div>
 
