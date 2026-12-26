@@ -92,13 +92,14 @@ def jst_today():
 
 # 期限つき文言の目印 → 表示する最終日（JST）。過ぎたら「目印コメント＋次の1段落」を次のビルドで自動的に出さない
 # （手作業の削除が遅れても、終わったセールの案内が残らないようにする保険。元の .md は消さない）
-EXPIRE = {"marathon-2026-11": "2026-11-11T01:59", "blackfriday-2026-11": "2026-11-25T01:59", "xmas-2026": "2026-12-26T09:59", "supersale-2026-12": "2026-12-11T01:59", "thanks-2026-12": "2026-12-24T01:59", "nenmatsu-2026": "2026-12-31"}  # 公式の終了 11/11(水)01:59（11/8 13時深掘りで楽天公式と照合）／BF 11/25(水)01:59（11/16 03時監査で公式キャンペーンページと照合）／クリスマス特集2026 12/26(土)09:59（11/22 楽天公式 event.rakuten.co.jp/xmas/special/point/ と照合）
+EXPIRE = {"marathon-2026-11": "2026-11-11T01:59", "blackfriday-2026-11": "2026-11-25T01:59", "xmas-2026": "2026-12-26T09:59", "supersale-2026-12": "2026-12-11T01:59", "thanks-2026-12": "2026-12-24T01:59", "nenmatsu-2026": "2026-12-31", "shinshun-2027": "2027-01-03T23:59"}  # 公式の終了 11/11(水)01:59（11/8 13時深掘りで楽天公式と照合）／BF 11/25(水)01:59（11/16 03時監査で公式キャンペーンページと照合）／クリスマス特集2026 12/26(土)09:59（11/22 楽天公式 event.rakuten.co.jp/xmas/special/point/ と照合）
 # thanks-2026-12＝楽天大感謝祭 12/19(土)20:00〜12/24(木)01:59（2026-12-22 03時深掘りで楽天公式 event.rakuten.co.jp/campaign/thanks/ と照合）
+# shinshun-2027＝楽天「新春ポイントアップ祭」1/1(金)00:00〜1/3(日)23:59（エントリー 12/26 10:00〜。2026-12-26 12:05 楽天公式 event.rakuten.co.jp/newyear/campaign/pointup/ と照合。公式に「未確定」注記あり→12/30 12:00に再確認）
 # nenmatsu-2026＝セールではなく「年末」の言い回しの期限（12/31いっぱい。日付だけ＝その日の終わりまで。時刻を書くと content_guard が「23:59」の直書きを誤検知するため）。1/1 0:00以降のビルドで「年末の〜」を外した表示に切り替える（2026-12-11 19時深掘り ペンネ。定時ビルド 1/1 00:05 JST あり）
 
 
 # 開始時刻（JST）。<!-- started:TAG --> の段落と front matter の started_* を「開始〜EXPIRE の期限」の間だけ使う（開催中の表示）
-STARTS = {"blackfriday-2026-11": "2026-11-19T20:00", "supersale-2026-12": "2026-12-04T20:00", "thanks-2026-12": "2026-12-19T20:00"}  # 楽天BF公式の開始 11/19(木)20:00
+STARTS = {"blackfriday-2026-11": "2026-11-19T20:00", "supersale-2026-12": "2026-12-04T20:00", "thanks-2026-12": "2026-12-19T20:00", "shinshun-2027": "2027-01-01T00:00"}  # 楽天BF公式の開始 11/19(木)20:00
 
 
 def jst_now():
@@ -146,7 +147,7 @@ def strip_expired(md, today=None):
         if isinstance(_ln, datetime.date) and not isinstance(_ln, datetime.datetime):
             _ln = datetime.datetime.combine(_ln, datetime.time(23, 59, 59))
         _end = datetime.datetime.fromisoformat(EXPIRE[tag]) if "T" in EXPIRE[tag] else None
-        is_last = bool(_end) and ongoing(tag, _ln) and _ln >= datetime.datetime.combine(_end.date() - datetime.timedelta(days=1), datetime.time(0, 0))
+        is_last = bool(_end) and ongoing(tag, _ln) and _ln >= datetime.datetime.combine(_end.date() - datetime.timedelta(days=1 if _end.hour < 6 else 0), datetime.time(0, 0))
         md = re.sub(lastday, (lambda m: m.group(1) + "\n") if is_last else "", md)
         # <!-- before:TAG -->＋次の段落 … 開始前だけ出す（「次のセールは〇日〜」の1行など。開催中・終了後は消す）2026-11-29追加
         before = r"<!--\s*before:" + re.escape(tag) + r"[^>]*-->\n((?:.+\n?)*)\n*"
@@ -449,13 +450,14 @@ def related(x, posts, n=3):
 HUB = ("posts/fuyu-denkidai-matome.html", "冬の電気代まとめ",
        "暖房・加湿・エアコン自動化の電気代を、悩み別に記事とツールで整理")
 # 期間限定の特集（4つ目＝表示する最終日 JST。過ぎたら次のビルドで自動的に消える）
-SALE = ("posts/rakuten-supersale-fuyu-memo.html", "楽天大感謝祭前の冬ガジェット買い物メモ【PR】",
-        "12/19 20:00〜12/24 01:59。電気代で選ぶ暖房・加湿器など", "2026-12-24T01:59")
+SALE = ("posts/rakuten-supersale-fuyu-memo.html", "楽天 新春ポイントアップ祭（1/1〜1/3）前の冬ガジェット買い物メモ【PR】",
+        "1/1 0:00〜1/3 23:59。エントリーは受付中（エントリー前の買い物は対象外）。電気代で選ぶ暖房・加湿器など", "2027-01-03T23:59")
+# 前回：大感謝祭（同じページ、2026-12-19T20:00〜2026-12-24T01:59）
 # 記事末の「SALEの買い物メモ」1行に付いている目印（after_line がこの目印の段落を差し替える。SALE を次のセールに替えても変えない）
 GAP_TAG = "supersale-2026-12"
 # 開催中（STARTS の開始〜SALE の最終時刻）だけ SALE の見出し・説明をこちらに差し替える（タグ, 見出し, 説明）
-SALE_ON = ("thanks-2026-12", "楽天大感謝祭開催中：冬ガジェット買い物メモ【PR】",
-           "開催中です（12/24 01:59まで）。電気代で選ぶ暖房・加湿器など")
+SALE_ON = ("shinshun-2027", "楽天新春ポイントアップ祭開催中：冬ガジェット買い物メモ【PR】",
+           "開催中です（1/3 23:59まで）。電気代で選ぶ暖房・加湿器など")
 # SALE（スーパーSALE）終了後〜次のセール記事を公開するまで、トップに出す「合間」の案内（日付は書かない。最後の要素＝保険の表示最終日）
 # リンク先は終了後の表示（ended_title／ended 段落）に対応済みのSS記事（2026-11-29 ペンネ：BF記事・BFの文言から差し替え）
 AFTER = ("posts/rakuten-supersale-fuyu-memo.html", "セールの合間の冬ガジェット買い物メモ【PR】",
@@ -549,7 +551,7 @@ def sale_last_day(now=None):
     """SALE の終了時刻の「前日0:00〜終了」なら True（最終日の表示に切り替える。2026-11-24 06:00 自走回で追加）"""
     now = now or jst_now()
     end = datetime.datetime.fromisoformat(SALE[3])
-    start = datetime.datetime.combine(end.date() - datetime.timedelta(days=1), datetime.time(0, 0))
+    start = datetime.datetime.combine(end.date() - datetime.timedelta(days=1 if end.hour < 6 else 0), datetime.time(0, 0))  # 23:59終了は当日だけ最終日（2026-12-26 新春で追加）
     return start <= now and not until_passed(SALE[3], now)
 
 
