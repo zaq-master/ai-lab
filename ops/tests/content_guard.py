@@ -87,6 +87,8 @@ def date_patterns(tag):
 
 
 ONGOING = re.compile(r"開催中")
+TIME_ONLY = re.compile(r"終了日時「\d{1,2}:\d\d」")
+OTHER_DATE = re.compile(r"\d{1,2}月\d{1,2}日|(?<![\d/])\d{1,2}/\d{1,2}(?![\d/])")
 YEAR = re.compile(r"20\d\d年")
 
 
@@ -157,9 +159,13 @@ def check_expiry_text(name, raw, now=None):
             continue
         if in_code or i in skip:
             continue
+        if l.lstrip().startswith(("<style", "<script")):
+            continue  # 画面に出ないCSS・JSの行（grid-column:1/3 を「1/3」と誤検知したため。2026-12-26 16:05 追加）
         for tags, x in hits(l):
             if YEAR.search(l) and tags & (has_ended | gone) and x != "「開催中」":
                 continue  # 終了告知のある記事・期限切れ後の、年つきの記録（公式日程の表・出典の日付など）
+            if TIME_ONLY.search(x) and OTHER_DATE.search(l) and not any(p.search(l) for t in tags for p in pats[t][:3]):
+                continue  # 時刻だけ一致し、同じ行の日付は別の日（「2027年2月28日(日)23:59まで」のポイント有効期限など。2026-12-26 16:05 追加）
             found.append((start + i + 1, x, l))
     return found
 
@@ -284,6 +290,11 @@ def selftest():
     expect("before:別の名前（未登録のタグ）は目印にならない", check("x", fm + f"\n<!-- before:nosuch-tag -->\n{mo}/{da}までの話\n"), True)
     expect("ended_description で差し替わる description", check("x", f"---\ntitle: t\ndescription: セール（{mo}/{da}まで）\nended_description: {tag}|終了しました\n---\n本文\n"), False)
     expect("似た数字（{0}/{1}0・1{2}）は誤検知しない".format(mo, da, hm_s), check("x", fm + f"\n{mo}/{da}0 と 1{hm_s} と {mo}/{da}5\n" if hm else fm + f"\n{mo}/{da}0\n"), False)
+
+    expect("CSSの行（grid-column:{0}/{1}）は誤検知しない".format(mo, da), check("x", fm + f"\n<style>#c td{{{{grid-column:{mo}/{da}}}}}</style>\n"), False)
+    expect("時刻だけ一致・同じ行の日付は別の日", check("x", fm + f"\nポイントの有効期限は2027年2月28日(日){hm_s}までです\n"), False)
+    expect("時刻と期限の日付が同じ行なら検出", check("x", fm + f"\n{mo}月{da}日(水){hm_s}まで\n"), True)
+    expect("時刻だけ（日付なし）は検出", check("x", fm + f"\n本日{hm_s}まで\n"), bool(hm))
 
     print("② 電気代の単価前提")
     bad = fm + "\n## 1時間の電気代\n\n消費電力75Wなので、1時間で**約2.3円**です。\n"
