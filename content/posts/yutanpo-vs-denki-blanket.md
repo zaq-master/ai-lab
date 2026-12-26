@@ -150,6 +150,9 @@ A. **製品ごとの取扱説明書の指示に従ってください**。この�
 
 充電式の湯たんぽと電気毛布を機種で選び、この冬の支援の値引きを入れた1か月分を出すなら[冬の電気代 計算ツール](../apps/fuyu-denkidai/)が使えます。
 
+<!-- shinshun-2027（1/3 23:59まで表示・過ぎたらbuildで消える。2026-12-26 18時追加） -->
+楽天の新春ポイントアップ祭（2027年1/1（金）0:00〜1/3（日）23:59・エントリーが必要）で電気毛布や湯たんぽを検討するなら、条件と「何にいくらまで使うか」の決め方を[冬ガジェットの買い物メモ（広告リンクあり）](rakuten-supersale-fuyu-memo.html)にまとめています。
+
 数値の出典（2026-11-24確認）：
 - 山善「[電気掛敷毛布 YMK-F43P／YMK-MF41 取扱説明書（PDF）](https://yamazenbizcom.jp/client_info/YAMAZEN/itemimage/manual/XP703.pdf)」（定格消費電力75W、1時間あたりの消費電力量 強 約57Wh・適温 約30Wh・弱 約13Wh。日本電機工業会の測定方法。電気代は室温15℃・綿ふとん中で5時間運転の平均消費電力量を27円/kWhで算出。「強」は予熱用、寝るときは低めの温度に）
 - アイリスオーヤマ公式「[電気かけしき毛布 商品ページ](https://www.irisohyama.co.jp/products/electrical-appliances/seasonal-appliances/electric-blanket/threshold-blankets/hang-lay-blankets/)」（EHB-FR1813B-DT：定格消費電力60W、1時間あたりの電気代0.7円＝20℃の環境で「弱」・31円/kWh）
