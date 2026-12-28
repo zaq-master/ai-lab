@@ -145,6 +145,7 @@ A. 計算式は同じです。待機時の消費電力（W）が仕様表に書�
 - 寝るときの暖房を一晩で比べるなら → [寝るときの暖房 一晩の電気代くらべ](neru-danbou-denkidai-calculator.html)
 - 電力を見える化するなら → [スマートプラグの選び方](smart-plug-guide.html)
 - エアコンをスマホで操作して切り忘れを防ぐ → [賃貸でエアコン2台をスマホ操作](smart-remote-rental-two-aircon.html)
+- 卓上IHで鍋をするときの火力（W）別・時間別の電気代を見るなら → [卓上IHとカセットコンロ、鍋1回いくら？](nabe-ih-vs-cassette-denkidai.html)
 
 <!-- blackfriday-2026-11（11/25 01:59まで表示・過ぎたらbuildで消える） -->
 楽天ブラックフライデー（11/19（木）20:00〜11/25（水）1:59）で冬の家電を検討するなら、ここで出した電気代の目安を使って候補を絞れる[楽天ブラックフライデーの買う前メモ](rakuten-blackfriday-memo.html)もどうぞ。

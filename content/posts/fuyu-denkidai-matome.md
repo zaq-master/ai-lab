@@ -83,6 +83,7 @@ category: 季節家電
 | 帰省で家を空ける前に消し忘れを防ぎたい | [帰省中の電気の消し忘れをスマホで確認](kisei-rusu-smartplug.html) |
 | 在宅でお湯を何度も沸かす（ケトルとポット） | [電気ケトルと電気ポットの電気代はどっちが安い？](denki-kettle-vs-pot-denkidai.html) |
 | 余ったご飯を保温するか冷凍するか迷う | [ご飯の保温と冷凍→レンジ温め、電気代はどっち？](gohan-hoon-vs-reitou-denkidai.html) |
+| 冬の鍋、卓上IHとカセットコンロの1回分を出したい | [卓上IHとカセットコンロ、鍋1回いくら？](nabe-ih-vs-cassette-denkidai.html) |
 | 実際に何kWh使ったか知りたい | [スマートプラグの選び方](smart-plug-guide.html) |
 
 <div id="pr-osusume"></div>

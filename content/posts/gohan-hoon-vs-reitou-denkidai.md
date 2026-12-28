@@ -73,6 +73,8 @@ category: 季節家電
 
 お湯を沸かす家電でも同じように「時間でかかるか、回数でかかるか」で差が出ます。[電気ケトルと電気ポットの電気代比較](denki-kettle-vs-pot-denkidai.html) もあわせてどうぞ。冬の家電全体の電気代は [冬の電気代まとめ](fuyu-denkidai-matome.html) にまとめています。
 
+冬の鍋を卓上IHとカセットコンロのどちらでするか迷ったら、火力（W）と時間で1回分を出す[卓上IHとカセットコンロ、鍋1回いくら？](nabe-ih-vs-cassette-denkidai.html)もどうぞ。
+
 ### 出典（2026年11月23日確認）
 
 - [パナソニック 炊飯器 SR-A110D 仕様](https://panasonic.jp/suihan/products/SR-A110D/spec.html)

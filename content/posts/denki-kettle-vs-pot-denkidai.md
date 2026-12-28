@@ -117,6 +117,7 @@ A. W数が大きいと短い時間で沸くため、**同じ量なら電力量�
 
 ## 関連記事
 - W数と時間を入れて計算するなら → [家電の電気代計算ツール](denkidai-calculator.html)
+- 冬の鍋で卓上IHとカセットコンロの1回分を比べるなら → [卓上IHとカセットコンロ、鍋1回いくら？](nabe-ih-vs-cassette-denkidai.html)
 - 湯たんぽのお湯代と電気毛布を比べるなら → [電気毛布・こたつの電気代 早見表](denki-moufu-kotatsu-denkidai-telework.html)
 - 家電の電力を測るなら → [スマートプラグの選び方](smart-plug-guide.html)
 - 同じ台所の冷蔵庫、詰め込みすぎ・設定温度で年間いくら変わるかは → [冷蔵庫の詰め込みすぎで電気代はいくら変わる？](reizouko-tsumekomi-denkidai.html)
