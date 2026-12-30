@@ -77,6 +77,7 @@ category: 季節家電
 | 電熱ベストをモバイルバッテリーで使いたい | [電熱ベストは何時間もつ？（バッテリー容量別）](dennetsu-vest-battery-jikan-denkidai.html) |
 | 電気をほとんど使わずに寒さ対策したい | [窓・湯たんぽ・電熱ベストの節](#denki-sukunai) |
 | 部屋が乾燥する | [加湿器の電気代](humidifier-electricity-cost-telework.html)／[加湿量 計算ツール](kashitsu-ryo-calculator.html) |
+| トイレの便座の電気代を減らしたい | [トイレの便座（温水洗浄便座）冬の電気代、ふた・温度設定でいくら変わる？](benza-denkidai.html) |
 | 冬の部屋干しで除湿機を使う | [除湿機の電気代（方式別・1回あたりの計算例）](fuyu-heyaboshi-joshitsuki-denkidai.html) |
 | まとめ買いで冷蔵庫がパンパン | [冷蔵庫の詰め込みすぎで電気代はいくら変わる？](reizouko-tsumekomi-denkidai.html) |
 | エアコンの切り忘れ・帰宅前の暖房 | [スマートリモコンの選び方](smart-remote-guide.html) ほか |

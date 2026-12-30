@@ -141,6 +141,7 @@ A. 計算式は同じです。待機時の消費電力（W）が仕様表に書�
 - 何から対策するか迷ったら → [冬の寒さ対策診断（5問）](winter-heating-shindan.html)
 - 足元暖房の種類ごとの考え方と早見表 → [在宅ワークの足元暖房、電気代はいくら？](foot-heater-electricity-cost.html)
 - ホットカーペットを畳数・強弱別に見るなら → [ホットカーペットの電気代 早見表](hot-carpet-denkidai.html)
+- トイレの温水洗浄便座（ふた・温度設定）で年間の電気代がどれだけ変わるかは → [トイレの便座（温水洗浄便座）冬の電気代、ふた・温度設定でいくら変わる？](benza-denkidai.html)
 - 着る毛布・ひざ掛けタイプなら → [電気ブランケットの電気代は1時間いくら？](denki-blanket-denkidai-1jikan.html)
 - 寝るときの暖房を一晩で比べるなら → [寝るときの暖房 一晩の電気代くらべ](neru-danbou-denkidai-calculator.html)
 - 電力を見える化するなら → [スマートプラグの選び方](smart-plug-guide.html)

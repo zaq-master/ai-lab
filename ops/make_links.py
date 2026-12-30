@@ -68,6 +68,7 @@ KEYWORDS = {
     "desk-heater": "デスクヒーター パネル 足元",
     "non-fryer": "ノンフライヤー 電気",
     "printer-ink": "プリンター 年賀状",
+    "benza-cover": "便座カバー 洗える",
 }
 
 

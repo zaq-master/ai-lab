@@ -183,6 +183,7 @@ A. よく使うモードの値で計算するのが目安です。強と弱を�
 - そもそも何から対策するか迷ったら → [冬の寒さ対策診断（5問）](winter-heating-shindan.html)
 - 足元暖房の種類ごとの考え方と早見表 → [在宅ワークの足元暖房、電気代はいくら？](foot-heater-electricity-cost.html)
 - 電力を見える化するなら → [スマートプラグの選び方](smart-plug-guide.html)
+- 冬に電気が増えやすいトイレの便座（ふた・温度設定）の電気代は → [トイレの便座（温水洗浄便座）冬の電気代、ふた・温度設定でいくら変わる？](benza-denkidai.html)
 - 暖房中に窓が結露するなら → [窓の結露対策（露点の早見表・賃貸でできる窓断熱）](telework-ketsuro-taisaku-roten.html)
 - 窓ぎわが寒いなら → [窓の断熱シートは賃貸でも使える？（貼れないガラスと選び方表）](mado-danetsu-sheet-chintai-ketsuro.html)
 - 窓や玄関のすき間風が気になるなら → [すきまテープの選び方（貼る場所別の早見表・賃貸の注意）](sukima-tape-erabikata-chintai.html)
