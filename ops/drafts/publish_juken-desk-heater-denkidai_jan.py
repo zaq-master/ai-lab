@@ -9,7 +9,7 @@
   → 確認後 commit & push（push前に git pull --rebase）。ops/make_links.py・content/products.json・逆リンク先の記事も一緒に commit
 やること：下書き ops/drafts/article_juken-desk-heater-denkidai_draft.md → content/posts/juken-desk-heater-denkidai.md（先頭・末尾のメモを消し、date を公開日に）、
   商品枠 desk-heater（KEYWORDS は 2026-12-08 に追加済み（同じキーワードなら何もしない）。products.json に枠を足して make_links を実行）、
-  逆リンク1か所：足元暖房の記事（foot-heater-electricity-cost）：「冬の電気代・寒さ対策の記事とツールは、…一覧にしています。」の直後に空行＋1段落（リンク追加だけなので相手の記事の updated は変えない）。
+  逆リンク2か所：足元暖房の記事（foot-heater-electricity-cost）と寝るときの暖房の記事（neru-danbou-denkidai-calculator）：「冬の電気代・寒さ対策の記事とツールは、…一覧にしています。」の直後に空行＋1段落（リンク追加だけなので相手の記事の updated は変えない）。
 止まる条件は ops/drafts/jan_publish_lib.py の先頭と手順書 ops/drafts/publish_steps_2027-01_jan5.md。
 """
 import datetime, pathlib, sys
@@ -29,6 +29,11 @@ CFG = dict(
          "冬の電気代・寒さ対策の記事とツールは、悩み別に[冬の電気代まとめ](fuyu-denkidai-matome.html)で一覧にしています。",
          "after",
          "\n受験生の勉強部屋で、夜の時間割（3・5・8時間）と試験前の日数でいくらになるかは、[受験生の勉強部屋 デスクヒーターは1日いくら？](juken-desk-heater-denkidai.html)で計算しています。"),
+        # 2027-01-01 05:05 追加（03:10監査NG1：下書きTODOは逆リンク2本）
+        ("neru-danbou-denkidai-calculator.md",
+         "冬の電気代・寒さ対策の記事とツールは、悩み別に[冬の電気代まとめ](fuyu-denkidai-matome.html)で一覧にしています。",
+         "after",
+         "\n寝る前の勉強時間に机の足元を温める電気代は、[受験生の勉強部屋 デスクヒーターは1日いくら？](juken-desk-heater-denkidai.html)で時間割ごとに計算しています。"),
     ],
 )
 
