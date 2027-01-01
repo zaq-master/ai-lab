@@ -49,3 +49,5 @@
 - ① OK → owner_ok_message.md の「返事が来たら」どおり（次のPC回で1号から、ops/products/routeB_pc_checklist.md）。だめ → シート共有の5分作業を1回だけ案内。
 - ② OK（入れた）→ 次のPC回で反映を確認し、log と ops/drafts の手順書の6番をIG分だけ✅。
 - ③ OK → 11/3 ③の手順（URLプレフィックス→HTMLタグの1行をSlackへ）を案内。だめ → noteやX経由の外部リンクづくりを続ける。
+
+> 追記（2027-01-01 13:09深掘り）：Amazon提携は 2026-11-04 に否認されていた（Gmailの通知で判明）。詳細 ops/audit/2027-01-01_1315_amazon_denied.md

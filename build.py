@@ -634,7 +634,7 @@ def main():
                 "url": CFG["base_url"] + "/", "inLanguage": "ja", "publisher": ORG}]
     newest = max((d for _, d in urls), default=jst_today().isoformat())
     urls.append((page(CFG["site_name"], site_desc, hero, "index.html", "", "website", site_img, site_ld), newest))
-    for name in ["about"]:
+    for name in ["about", "privacy"]:  # 固定ページ（記事一覧・記事数・RSSには入れない。sitemap には載せる）privacy＝プライバシーポリシー・免責事項（2027-01-01 Amazon再申請の準備）
         src = (ROOT / "content" / f"{name}.md").read_text(encoding="utf-8")
         t = src.splitlines()[0].lstrip("# ")
         # description：見出し・リンク記法を除いた本文の冒頭（タイトルの繰り返しにしない）
