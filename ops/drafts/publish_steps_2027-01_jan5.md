@@ -8,27 +8,30 @@
 - ✅ **解決済み（12/10計画回で決定、同日ペンネが下書きに反映）**：①カーボンの日立旧2機種 → 案A（機種は残し、商品枠を「W数別の早見表」の後ろへ移す＋直前に「おすすめ順や販売中の機種の一覧ではありません」の1行）②受験生の期間の表 → 案C（「1月6日〜15日の10日間（例）」に変更・数字を再計算）③公開日 → 案X（下の表）。変更記録：ops/drafts/jan_decisions_applied_2026-12-10.md
 
 ## ✅ 決定：1月の公開日（12/10計画回・案X）
+
+> ⚠️ **2027-01-01 月次で変更：1月に出すのは1/4・1/7・1/14の3本だけ。** ノンフライヤー（元1/12）・カーボン（元1/19）・窓用ヒーター（元1/21）は**2月以降に延期＝1/11・1/12・1/18・1/19・1/20・1/21の回は公開しない**。延期3本のスクリプトは jan_publish_lib の日付範囲（1/1〜1/31）のため2月の日付では止まる→2月の公開日を決めた回で feb_publish_lib に切替（ops/audit/2027-01-01_1010_deferred_deps.md）
+
 | 公開日 | 記事 | 前日の回で確認だけ | 当日（11:00の制作回）の本番 |
 |---|---|---|---|
 | 2027-01-04（月） | 受験生の勉強部屋 | 1/3：`python3 ops/drafts/publish_juken-desk-heater-denkidai_jan.py --date 2027-01-04 --check` | `python3 ops/drafts/publish_juken-desk-heater-denkidai_jan.py --date 2027-01-04` |
 | 2027-01-07（木） | 凍結防止ヒーター | 1/6：`python3 ops/drafts/publish_touketsu-heater-denkidai_jan.py --date 2027-01-07 --check` | `python3 ops/drafts/publish_touketsu-heater-denkidai_jan.py --date 2027-01-07` |
-| 2027-01-12（火） | ノンフライヤー | 1/11：`python3 ops/drafts/publish_nonfryer-denkidai_jan.py --date 2027-01-12 --check` | `python3 ops/drafts/publish_nonfryer-denkidai_jan.py --date 2027-01-12` |
+| **延期**（元 1/12・2月以降） | ノンフライヤー | 1/11：`python3 ops/drafts/publish_nonfryer-denkidai_jan.py --date 2027-01-12 --check` | `python3 ops/drafts/publish_nonfryer-denkidai_jan.py --date 2027-01-12` |
 | 2027-01-14（木） | 靴乾燥機 | 1/13：`python3 ops/drafts/publish_kutsu-kansouki-denkidai_jan.py --date 2027-01-14 --check` | `python3 ops/drafts/publish_kutsu-kansouki-denkidai_jan.py --date 2027-01-14` |
-| 2027-01-19（火） | カーボン・ハロゲン | 1/18：`python3 ops/drafts/publish_carbon-heater-denkidai_jan.py --date 2027-01-19 --check` | `python3 ops/drafts/publish_carbon-heater-denkidai_jan.py --date 2027-01-19` |
+| **延期**（元 1/19・2月以降） | カーボン・ハロゲン | 1/18：`python3 ops/drafts/publish_carbon-heater-denkidai_jan.py --date 2027-01-19 --check` | `python3 ops/drafts/publish_carbon-heater-denkidai_jan.py --date 2027-01-19` |
 
 - 本番のあとは下の「使い方」どおり build → 4つのチェック → commit & push（push前に `git pull --rebase`）
 - 前日の回で `--check` と下書きメモの「公開前TODO」（出典の開き直し・確認日の更新）を済ませる。開けなかった出典の確認日は書き換えない
 - 受験生が1/4に失敗したら1/5・1/6に出し直してよい（期間の表は「1月6日〜15日」なので直さなくてよい）。**1/7以降になったら**、公開日〜1/15の日数で表を差し替える（数字は jan_decisions_memo_2026-12-09_19.md の要判断2の表）。1/15を過ぎたら出さない（スクリプトが止める）
-- 週2本まで：1/4〜1/10＝受験生・凍結、1/11〜1/17＝ノンフライヤー・靴、1/18〜1/24＝カーボン＋窓用ヒーター（1/21候補、下の6本目・別担当）
+- 週2本まで：1/4〜1/10＝受験生・凍結、1/11〜1/17＝靴だけ（ノンフライヤーは2月以降に延期）、1/18〜1/24＝なし（カーボン・窓用ヒーターは2月以降に延期）※1/1月次で変更
 - 決定の通し確認（2026-12-10、作業用コピー）：結果は ops/drafts/jan_decisions_applied_2026-12-10.md
 
 ## スクリプト（5本＋共通部分）
-| 記事 | スクリプト | 商品枠（KEYWORDS のキーワード） | 逆リンク（相手の記事に1か所） |
+| 記事 | スクリプト | 商品枠（KEYWORDS のキーワード） | 逆リンク（相手の記事に1か所ずつ。2027-01-01 10:40 実態に合わせた） |
 |---|---|---|---|
-| 凍結防止ヒーター | `ops/drafts/publish_touketsu-heater-denkidai_jan.py` | touketsu-heater（登録済み） | 帰省の消し忘れ（kisei-rusu-smartplug） |
-| 受験生の勉強部屋 | `ops/drafts/publish_juken-desk-heater-denkidai_jan.py` | desk-heater（登録済み） | 足元暖房（foot-heater-electricity-cost） |
+| 凍結防止ヒーター | `ops/drafts/publish_touketsu-heater-denkidai_jan.py` | touketsu-heater（登録済み） | **2か所**：帰省の消し忘れ（kisei-rusu-smartplug）＋冬の電気代まとめ（fuyu-denkidai-matome：早見表の「帰省で家を空ける前に…」の行の直後に表の1行。1/1 10:40 追加） |
+| 受験生の勉強部屋 | `ops/drafts/publish_juken-desk-heater-denkidai_jan.py` | desk-heater（登録済み） | **2か所**：足元暖房（foot-heater-electricity-cost）＋寝るときの暖房（neru-danbou-denkidai-calculator。1/1 05:05 追加） |
 | ノンフライヤー | `ops/drafts/publish_nonfryer-denkidai_jan.py` | non-fryer（登録済み） | ケトルとポット（denki-kettle-vs-pot-denkidai） |
-| 靴乾燥機 | `ops/drafts/publish_kutsu-kansouki-denkidai_jan.py` | kutsu-kansouki「靴乾燥機 タイマー」（**スクリプトが追加**） | 冬の部屋干し（fuyu-heyaboshi-joshitsuki-denkidai） |
+| 靴乾燥機 | `ops/drafts/publish_kutsu-kansouki-denkidai_jan.py` | kutsu-kansouki「靴乾燥機 タイマー」（**スクリプトが追加**） | **2か所**：冬の部屋干し（fuyu-heyaboshi-joshitsuki-denkidai）＋布団乾燥機（futon-kansouki-denkidai：「電気毛布・部屋干しとの使い分け」の最後の箇条の直後に1行。1/1 10:40 追加） |
 | カーボン・ハロゲン | `ops/drafts/publish_carbon-heater-denkidai_jan.py` | carbon-heater「カーボンヒーター 首振り」（**スクリプトが追加**） | 暖房比較ツール（heater-denkidai-hikaku） |
 
 共通部分は `ops/drafts/jan_publish_lib.py`（これだけ実行しても何もしない。5本のスクリプトと同じフォルダに置いたままにする）。
@@ -47,7 +50,7 @@ python3 build.py && python3 ops/tests/content_guard.py && python3 ops/tests/mobi
 - commit 前（build 後のチェックで1つでもNG）：`git checkout -- content ops/make_links.py && git clean -fd content/posts` のあと `git status` で変更0を確認 → `python3 build.py` で元の状態を作り直す。直してからスクリプトをやり直す
 - push 後に公開ページで問題が見つかった：`git revert <その公開のcommit>` → `python3 build.py` → `git pull --rebase` → push。消すのではなく取り消しの commit を足す
 
-スクリプトがやること：下書き → content/posts/<記事名>.md（先頭と末尾のメモを消し、products の目印1個だけ残す。date を公開日に）→ KEYWORDS に無ければ1行足す → products.json に枠を足す → make_links 実行（ログイン不要）→ 逆リンク1か所。
+スクリプトがやること：下書き → content/posts/<記事名>.md（先頭と末尾のメモを消し、products の目印1個だけ残す。date を公開日に）→ KEYWORDS に無ければ1行足す → products.json に枠を足す → make_links 実行（ログイン不要）→ 逆リンク（記事ごとに1〜2か所。上の表）。
 
 ## 止まる条件（止まったら何も書きかえない）
 - `--date` が無い（**必須**）／形がおかしい／2027-01-01〜2027-01-31 の外
@@ -65,7 +68,7 @@ python3 build.py && python3 ops/tests/content_guard.py && python3 ops/tests/mobi
 - 商品枠が KEYWORDS に**別のキーワードで**登録済み（上書きしない）
 - make_links の後に正しいリンク（a_id=5877487・同じキーワード）が入らない → make_links.py・products.json・記事を全部元に戻す
 - 逆リンクの位置の行が見つからないときは**止めずに飛ばし**、手で足す文を表示する（記事の公開は止めない）
-- 本文の確認日が「2026年12月確認」「2026-12-09確認」のままなら、OKのあとに注意を表示（止めない）
+- 本文の確認日が「2026-11-04確認」「2026年12月確認」「2026-12-09確認」などのままなら、OKのあと（`--check` でも）に**全部の種類と件数**を注意に表示（止めない。2027-01-01 10:40 から。それまでは最初の1つだけ出ていた）
 
 止まることは作業用コピーで全部確かめた：日付なし・範囲外（12/31・2/1・形違い）・早すぎ・要判断・本文のTODO・本文途中のコメント・別キーワード登録・リンク先なし・【PR】なし・make_links 失敗（元に戻ることも確認）・二重実行。
 
@@ -97,7 +100,7 @@ python3 build.py && python3 ops/tests/content_guard.py && python3 ops/tests/mobi
   - 窓の断熱シート（mado-danetsu-sheet-chintai-ketsuro）：「## 注意点」の「- 窓の対策だけで寒さが取れないときは、…」の直後に1行
   - 窓の結露対策（telework-ketsuro-taisaku-roten）：「賃貸で「どれなら元に戻せるか」…」の段落の直後に空行＋1段落
   - どちらも電気代の計算を案内するだけ（暖かい・結露が減る等の効果は書かない）
-- 公開日：**1/21（木）候補**（12/10計画回。商品枠とW数照合が先。1/25〜29 の週も可、と書いていたが、その週は2月の候補（恵方巻 1/27ごろ・バレンタイン）で2本になったので、動かすなら恵方巻かバレンタインの日も決め直す。2026-12-10 カンサ追記：ops/drafts/publish_steps_2027-02_feb3.md の「追加2本」）
+- 公開日：**延期（1/1月次で2月以降。1/21は公開しない）**／旧案：1/21（木）候補（12/10計画回。商品枠とW数照合が先。1/25〜29 の週も可、と書いていたが、その週は2月の候補（恵方巻 1/27ごろ・バレンタイン）で2本になったので、動かすなら恵方巻かバレンタインの日も決め直す。2026-12-10 カンサ追記：ops/drafts/publish_steps_2027-02_feb3.md の「追加2本」）
 
 **実行（公開日の当日、リポジトリ直下で）**
 ```

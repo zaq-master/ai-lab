@@ -177,11 +177,14 @@ def run(c, latest=None):
             skipped.append(f"{f}（位置の行が見つからない。手で足す文：{add.strip()}）")
             continue
         new[f] = r
-    old = OLD_CHECKED.findall(s)
+    # 2027-01-01 10:40 ペンネ：古い確認日は最初の1つだけでなく全部（種類ごとの件数つき）を表示する（10:10カンサ監査 注意3）
+    found = OLD_CHECKED.findall(s)
+    old = "・".join(f"「{x}」{found.count(x)}か所" for x in dict.fromkeys(found))
+    old_msg = f"\n注意：本文の確認日が古いまま：{old}（公開日に出典を開き直せたものだけ、その日付に直してから commit。開けなかった出典は書き換えない）" if old else ""
     if check_only:
         print(f"確認OK（何も書きかえていない）：{dst.name}・date {pd}・商品枠 {key}（KEYWORDS{'に追加予定' if new_mk else 'は登録済み'}・"
               f"products.json{'に追加予定' if need_pj else 'は登録済み'}）・逆リンク{len(new)}か所 {list(new)}"
-              + (f"\n注意：逆リンクを飛ばす予定：{skipped}" if skipped else ""))
+              + (f"\n注意：逆リンクを飛ばす予定：{skipped}" if skipped else "") + old_msg)
         return
     orig = {f: (P / f).read_text(encoding="utf-8") for f in new}
     try:
@@ -211,6 +214,5 @@ def run(c, latest=None):
            f"＋逆リンク{len(new)}か所（{'・'.join(new) or 'なし'}）。下書き（ops/drafts）は残しています")
     if skipped:
         msg += f"\n注意：逆リンクを飛ばしました：{skipped}"
-    if old:
-        msg += f"\n注意：本文の確認日が「{old[0]}」のまま（公開日に出典を開き直したら、その日付に直してから commit）"
+    msg += old_msg
     print(msg)
