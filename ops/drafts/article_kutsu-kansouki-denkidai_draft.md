@@ -37,23 +37,23 @@ category: 季節家電
 単価の出典：全国家庭電気製品公正取引協議会が示した目安単価（約31円/kWh、2022年7月現在。メーカーの案内ページの記載による）。メーカーの案内ページ：日立の家電品 よくあるご質問「[冷蔵庫の電気代、消費電力量の目安を教えてください。](https://kadenfan.hitachi.co.jp/support/rei/q_a/a115.html)」（2026-11-04確認）
 
 ## メーカー公表値で計算した早見表（1回あたり）
-消費電力・タイマーは、各メーカーの公式ページか取扱説明書に載っている値です（2026-12-09確認）。電気代は31円/kWhで、表示W数のまま動いたと仮定した**上限寄りの概算**です。
+消費電力・タイマーは、各メーカーの公式ページか取扱説明書に載っている値です（2027年1月確認）。電気代は31円/kWhで、表示W数のまま動いたと仮定した**上限寄りの概算**です。
 
 （表の金額の単位は円で、すべて約＝概算の値です）
 
 | 機種 | モード（W） | 30分 | 60分 | 120分 | 180分 |
 |---|---|---|---|---|---|
-| アイリスオーヤマ SD-C1／KSD-C2 | 標準（215W） | 3.3 | 6.7 | 13.3 | 20.0 |
-| アイリスオーヤマ KSD-C2 | 革靴（190W） | 2.9 | 5.9 | 11.8 | 17.7 |
-| アイリスオーヤマ KSD-C2 | 低騒音（180W） | 2.8 | 5.6 | 11.2 | 16.7 |
+| アイリスオーヤマ SD-C2／SD-C1／KSD-C2 | 標準（215W） | 3.3 | 6.7 | 13.3 | 20.0 |
+| アイリスオーヤマ SD-C2／KSD-C2 | 革靴（190W） | 2.9 | 5.9 | 11.8 | 17.7 |
+| アイリスオーヤマ SD-C2／KSD-C2 | 低騒音（180W） | 2.8 | 5.6 | 11.2 | 16.7 |
 
-アイリスオーヤマの3機種（SD-C1、脱臭くつ乾燥機 KSD-C2・SDO-C1）は、タイマーが**30・60・120・180分**の4段階です。SD-C1の公式ページは、標準モードの目安を「湿った靴は30分、洗った靴は120分」、革靴モードは30分としています。乾く時間は靴の素材やぬれ方で変わるので、目安として見てください。
+アイリスオーヤマの4機種（SD-C1、脱臭くつ乾燥機 SD-C2・KSD-C2・SDO-C1）は、タイマーが**30・60・120・180分**の4段階です。アイリスオーヤマ公式の靴乾燥機の一覧に載っているのは、現在 SD-C2（オゾン脱臭機能つき）です（2027年1月確認）。SD-C1の公式ページは、標準モードの目安を「湿った靴は30分、洗った靴は120分」、革靴モードは30分としています。乾く時間は靴の素材やぬれ方で変わるので、目安として見てください。
 
 | 機種 | 消費電力 | 3時間 | 6時間 | 9時間 |
 |---|---|---|---|---|
 | サンコー SMWASHSIV（片手に収まる温風式靴乾燥機） | 100W | 約9.3円 | 約18.6円 | 約27.9円 |
 
-サンコー SMWASHSIV は、タイマーが**3・6・9時間**の3段階です（取扱説明書による）。公式ページでは「完売」と表示され、再入荷の通知を受け付けるボタンがありました（2026-12-09確認）。W数が小さく長く動くタイプの例として載せています。
+サンコー SMWASHSIV は、タイマーが**3・6・9時間**の3段階です（取扱説明書による）。公式ページでは「完売」と表示され、再入荷の通知を受け付けるボタンがありました（2027年1月確認）。W数が小さく長く動くタイプの例として載せています。
 
 <div id="pr-osusume"></div>
 
@@ -128,7 +128,7 @@ A. 主に「単価」「運転時間」「W数（モード）」の前提の違�
 ## まとめ
 靴乾燥機の電気代は「W数×タイマー時間」で決まり、215Wで60分なら1回約6.7円、100Wで3時間なら約9.3円（31円/kWh、上限寄りの目安）。雨・雪の日だけ月10回使っても、この記事の例では月 約33〜133円です。手元の機種は、本体のW数とタイマーの時間をW数別の表に当てはめてみてください。
 
-出典（2026-12-09確認）：[アイリスオーヤマ くつ乾燥機 SD-C1](https://www.irisohyama.co.jp/kararie/shoes/product/)・[SD-C1 取扱説明書](https://www.irisohyama.co.jp/products/manual/pdf/273136.pdf)／[アイリスオーヤマ 脱臭くつ乾燥機 KSD-C2 取扱説明書](https://www.irisohyama.co.jp/products/manual/pdf/274499.pdf)／[アイリスオーヤマ 脱臭くつ乾燥機 SDO-C1 取扱説明書](https://www.irisohyama.co.jp/products/manual/pdf/273151.pdf)／[サンコー 片手に収まる温風式靴乾燥機（SMWASHSIV）](https://www.thanko.jp/view/item/000000004113)／[サンコー SMWASHSIV 取扱説明書](https://data.thanko.jp/download/manual/smwashsiv_man_web_01.pdf)
+出典（2027年1月確認。SD-C1の製品ページ・SD-C1とSDO-C1の取扱説明書は2026年12月確認）：[アイリスオーヤマ 脱臭くつ乾燥機 SD-C2](https://www.irisohyama.co.jp/kararie/shoes/deodorize/)・[SD-C2 取扱説明書](https://www.irisohyama.co.jp/products/manual/pdf/274498.pdf)／[アイリスオーヤマ くつ乾燥機 SD-C1](https://www.irisohyama.co.jp/kararie/shoes/normal/)・[SD-C1 取扱説明書](https://www.irisohyama.co.jp/products/manual/pdf/273136.pdf)／[アイリスオーヤマ 脱臭くつ乾燥機 KSD-C2 取扱説明書](https://www.irisohyama.co.jp/products/manual/pdf/274499.pdf)／[アイリスオーヤマ 脱臭くつ乾燥機 SDO-C1 取扱説明書](https://www.irisohyama.co.jp/products/manual/pdf/273151.pdf)／[サンコー 片手に収まる温風式靴乾燥機（SMWASHSIV）](https://www.thanko.jp/view/item/000000004113)／[サンコー SMWASHSIV 取扱説明書](https://data.thanko.jp/download/manual/smwashsiv_man_web_01.pdf)
 
 ## 関連記事
 - [布団乾燥機の電気代は1回いくら？](futon-kansouki-denkidai.html)
@@ -141,6 +141,7 @@ A. 主に「単価」「運転時間」「W数（モード）」の前提の違�
 - アイリスオーヤマ SD-C1（オゾン脱臭機能なし）：消費電力215W（標準モード）／タイマー30・60・120・180分／モード 標準・革靴・低騒音（低騒音は風量約半分で乾燥時間が延びる）／目安 湿った靴30分・洗った靴120分（標準）、革靴30分／2足同時（伸縮式ダブルノズル）／水滴は拭き取ってからセット → https://www.irisohyama.co.jp/kararie/shoes/product/ （同内容 https://www.irisohyama.co.jp/kararie/shoes/normal）
 - アイリスオーヤマ 脱臭くつ乾燥機 KSD-C2 取扱説明書：定格消費電力 標準215W／革靴190W／低騒音180W、温風 標準約50℃・革靴約40℃・低騒音約40℃、タイマー30・60・120・180分、熱に弱い靴・油や溶剤の付いたもの・水滴が落ちるものは乾燥させない、革靴は60分以上なら最初の30分で様子を見る → https://www.irisohyama.co.jp/products/manual/pdf/274499.pdf
 - アイリスオーヤマ 脱臭くつ乾燥機 SDO-C1 取扱説明書：KSD-C2と同じW数・温度・タイマー・注意 → https://www.irisohyama.co.jp/products/manual/pdf/273151.pdf
+- （2027-01-02 ペンネ追加）アイリスオーヤマ 脱臭くつ乾燥機 SD-C2：公式ページ「215W(標準モード),190W(革靴モード),180W(低騒音モード)」「30・60・120・180分」→ https://www.irisohyama.co.jp/kararie/shoes/deodorize/ ／取扱説明書：標準215W・革靴190W・低騒音180W、タイマー30・60・120・180分、温風 標準約50℃・革靴/低騒音約40℃ → https://www.irisohyama.co.jp/products/manual/pdf/274498.pdf ／公式の靴乾燥機一覧は SD-C2 のみ掲載（SD-C1・KSD-C2 の記載なし、販売終了の表示もなし）→ https://www.irisohyama.co.jp/products/electrical-appliances/home-appliances/dryer/shoes-dryer/ 。SD-C1 の公式ページ（kararie/shoes/normal/）は残っており、215W・30〜180分・目安30分/120分・2足同時の記載は一致、販売終了表示なし。照合表 ops/audit/2027-01-02_0315_kutsu_recheck.md
 - サンコー SMWASHSIV：消費電力100W、タイマー3・6・9時間、最高温度約70℃、公式ページは【完売】表示（再入荷通知ボタンあり）→ https://www.thanko.jp/view/item/000000004113 ／取扱説明書：100W、3・6・9時間、約70℃、革・合皮・ビニールの靴は耐熱温度を確認・70℃に耐えないものは使わない、油分・溶剤・漂白剤の付いたものは乾燥させない → https://data.thanko.jp/download/manual/smwashsiv_man_web_01.pdf
 - 布団乾燥機の数値（420〜905W、W数別表の30分 400W約6.2円・900W約14.0円）→ 既存記事 content/posts/futon-kansouki-denkidai.md の記載をそのまま使用（新しく調べていない）
 - 目安単価31円/kWh → 既存記事16本と同じ出典表記：https://kadenfan.hitachi.co.jp/support/rei/q_a/a115.html
