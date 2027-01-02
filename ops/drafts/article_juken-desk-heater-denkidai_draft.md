@@ -75,7 +75,7 @@ category: 季節家電
 夕食やお風呂で部屋を離れる時間は、そのぶん時間を引いて数えます。スイッチを切って離れれば、その時間の電気代はかかりません。
 
 ## メーカー公表値で計算した早見表（1日あたり）
-数値はすべて各メーカーの公式ページに載っている値です（2026年12月確認）。単価31円/kWhで計算しました。**おすすめ順ではなく**、電気代の幅をつかむための例です。
+数値はすべて各メーカーの公式ページに載っている値です（2027-01-02確認）。単価31円/kWhで計算しました。**おすすめ順ではなく**、電気代の幅をつかむための例です。
 
 （表の金額の単位は円で、すべて約＝概算の値です）
 
@@ -108,7 +108,7 @@ category: 季節家電
 
 ※期間の合計は、1日分を四捨五入せずに計算し、1円未満を四捨五入しています。
 
-「1月6日〜15日」は、大学入学共通テスト本試験（2027年1月16日・17日）の前日までの10日間を例にした日数です。残りの日数が違うときは、上の1日分×残りの日数で計算し直してください。日程は[大学入試センターの公式ページ](https://www.dnc.ac.jp/kyotsu/shiken_jouhou/r9/)で確認できます（2026年12月確認。追・再試験は1月23日・24日）。そのあとの入試まで使う場合は、日数を足して計算してください。
+「1月6日〜15日」は、大学入学共通テスト本試験（2027年1月16日・17日）の前日までの10日間を例にした日数です。残りの日数が違うときは、上の1日分×残りの日数で計算し直してください。日程は[大学入試センターの公式ページ](https://www.dnc.ac.jp/kyotsu/shiken_jouhou/r9/)で確認できます（2027-01-02確認。追・再試験は1月23日・24日）。そのあとの入試まで使う場合は、日数を足して計算してください。
 
 この冬は政府の電気・ガス料金の支援で、電気は2027年1月・2月使用分が1kWhあたり4.5円の値引きと発表されています（[くわしくはこちら](fuyu-denkidai-matome.html#shien-2027)）。単価を31−4.5＝26.5円/kWhとして計算し直すと、DC-PKD4（公表の1時間の電気代を26.5円/kWhに換算）を1日3時間で約13.3円、1か月の例（130時間）で約578円です。実際の金額は明細で確認してください。
 
@@ -156,7 +156,7 @@ A. 主に「単価」と「計算の前提」の違いです。この記事は31
 ## まとめ
 受験生の夜の勉強時間に足元暖房を使うと、1日3時間でホットマットは約1.3〜3.9円、デスク下パネルヒーターは約15.0〜15.6円（31円/kWh、メーカー公表値で計算）。共通テスト前日までの10日間（1月6日〜15日の例）でも、パネルヒーターで約156円までです。自分の時間割で「使う時間だけ」を数えて、W数別の表に当てはめてみてください。
 
-出典（各メーカー公式、2026年12月確認）：[アイリスオーヤマ ホットマット ベーシックタイプ（HCM-40S・HCM-60S）](https://www.irisohyama.co.jp/products/electrical-appliances/seasonal-appliances/for-feet-heating-appliances/hot-mat/hot-mat-basic-type)／[アイリスオーヤマ デスクパネルヒーター（APH-16B）](https://www.irisohyama.co.jp/products/electrical-appliances/seasonal-appliances/for-feet-heating-appliances/desk-heater/desk-panel-heater)／[パナソニック DC-PKD4 仕様](https://panasonic.jp/danbo/products/DC-PKD4/spec.html)（1時間の電気代 約5.2円は、メーカーが室温15℃・31円/kWhで示した値）／[大学入試センター 令和９年度試験](https://www.dnc.ac.jp/kyotsu/shiken_jouhou/r9/)
+出典（各メーカー公式・大学入試センター、2027-01-02確認）：[アイリスオーヤマ ホットマット ベーシックタイプ（HCM-40S・HCM-60S）](https://www.irisohyama.co.jp/products/electrical-appliances/seasonal-appliances/for-feet-heating-appliances/hot-mat/hot-mat-basic-type)／[アイリスオーヤマ デスクパネルヒーター（APH-16B）](https://www.irisohyama.co.jp/products/electrical-appliances/seasonal-appliances/for-feet-heating-appliances/desk-heater/desk-panel-heater)／[パナソニック DC-PKD4 仕様](https://panasonic.jp/danbo/products/DC-PKD4/spec.html)（1時間の電気代 約5.2円は、メーカーが室温15℃・31円/kWhで示した値）／[大学入試センター 令和９年度試験](https://www.dnc.ac.jp/kyotsu/shiken_jouhou/r9/)
 
 ## 関連記事
 - [足元暖房の電気代（パネルヒーター・足温器・ホットマット7機種）](foot-heater-electricity-cost.html)
